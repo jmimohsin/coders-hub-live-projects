@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    5,
+    9
+  ],
+  "goal": "Build a sales dashboard that reconciles paid orders and refunds by channel. All money is in cents.",
+  "nodes": [
+    "Order feed",
+    "Filter channel",
+    "Net sales",
+    "Order metrics"
+  ],
+  "notes": [
+    "Use channel, status, amount and refund in each row.",
+    "Apply the chosen channel before computing totals.",
+    "Subtract refunds from captured amounts only.",
+    "Divide by paid orders and show no average for an empty selection."
+  ],
+  "good": "amount-refund",
+  "bad": "amount+refund",
+  "reason": "Refunds reduce captured revenue.",
+  "design": [
+    "What belongs in average order value?",
+    "Paid order count",
+    "Unique product count",
+    "The denominator is orders even when one order contains many items."
+  ],
+  "extra": "Group by week and show the contribution from each channel.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all E-commerce Sales Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "Two paid orders total 4,000 cents with 500 refunded. What remains?",
+    "A web order captured 2,500 cents and refunded 500. What is net revenue?",
+    "The store has a 1,500-cent paid order and an 800-cent void. What counts?"
+  ]
+}

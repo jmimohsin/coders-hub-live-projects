@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    2,
+    10
+  ],
+  "goal": "Build a delivery pipeline that tests one immutable artifact before promoting it through a release gate.",
+  "nodes": [
+    "Build ID",
+    "Run tests",
+    "Review release",
+    "Promote build"
+  ],
+  "notes": [
+    "Read the artifact identity and test result from one build.",
+    "Stop when tests fail or belong to a different build.",
+    "Require approval for exactly the tested artifact.",
+    "Record the promoted ID for later rollback."
+  ],
+  "good": "tested!==build",
+  "bad": "tested===build",
+  "reason": "Block a mismatch between built and tested versions.",
+  "design": [
+    "Which artifact should production receive?",
+    "The approved build digest",
+    "A fresh build from the latest branch",
+    "Rebuilding after the test can change the deployed bits."
+  ],
+  "extra": "Create a workflow that uploads test logs even when a check fails.",
+  "companion": "Copy pipeline.yml into .github/workflows in a standalone repository with the two scripts at its root. Run manually to test and package the checked revision. Production promotion stays disabled.",
+  "prompts": [
+    "Build v7 passed tests and was approved as v7. What happens?",
+    "Build v7 carries a test result from v6. What happens?",
+    "Build v7 passed tests but only v6 has approval. What is next?"
+  ]
+}

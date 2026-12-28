@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    7,
+    8
+  ],
+  "goal": "Replay missed notifications after reconnecting and collapse duplicate deliveries.",
+  "nodes": [
+    "Event stream",
+    "Select inbox",
+    "Resume cursor",
+    "Deliver updates"
+  ],
+  "notes": [
+    "Each user has a monotonic sequence of events.",
+    "Only retain messages addressed to the current inbox.",
+    "Replay from the last acknowledged sequence in increasing order.",
+    "Use the sequence as a deduplication key before displaying messages."
+  ],
+  "good": "seq>after",
+  "bad": "seq>=after",
+  "reason": "The cursor already includes the last acknowledged event.",
+  "design": [
+    "When should the client persist its cursor?",
+    "After applying the update",
+    "Before receiving the message",
+    "An early acknowledgement can skip work on reconnect."
+  ],
+  "extra": "Connect two tabs with BroadcastChannel and replay missed events.",
+  "companion": "Run node server.mjs and open the printed loopback URL. The server streams ordered notifications as server-sent events, closing after the last message.",
+  "prompts": [
+    "Jo has sequence numbers 1, 3 and a duplicate 3. How many messages arrive on first connection?",
+    "After acknowledging 1, how many distinct messages remain at 3?",
+    "The cursor is 3 and the newest available sequence is 3. How many are replayed?"
+  ]
+}

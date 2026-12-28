@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    8,
+    11
+  ],
+  "goal": "Forecast month-end spend from daily costs and send a single alert per budget period.",
+  "nodes": [
+    "Daily spend",
+    "Forecast costs",
+    "Check budget",
+    "Alert decision"
+  ],
+  "notes": [
+    "Use only complete days and a budget in the same currency.",
+    "Project the average daily cost over this billing cycle.",
+    "Trigger at the budget threshold even on an exact match.",
+    "Suppress repeated alerts until the period changes."
+  ],
+  "good": "forecast>=budget",
+  "bad": "forecast<=budget",
+  "reason": "An alert means the forecast reaches or exceeds the limit.",
+  "design": [
+    "Which key prevents duplicate monthly alerts?",
+    "Account, month and threshold",
+    "Execution ID",
+    "A new execution still belongs to the same budget period."
+  ],
+  "extra": "Compare the linear forecast with a seven-day moving average.",
+  "companion": "Use handler.mjs beside main.mjs in a Node.js Lambda. Invoke with a daily-cost example and pass the returned alert to a separate notification step. Persist the sent flag by budget period after delivery.",
+  "prompts": [
+    "Ten dollars per day for 30 days meets the $300 threshold for the first time. What fires?",
+    "A daily average of $5.50 projects to $165 against $300. What is the status?",
+    "An over-budget forecast already triggered this month’s alert. What happens next?"
+  ]
+}

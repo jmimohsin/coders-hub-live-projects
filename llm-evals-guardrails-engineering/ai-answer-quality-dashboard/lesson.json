@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    4,
+    5
+  ],
+  "goal": "Build an answer quality dashboard using transparent exact-match checks and segment-level failure counts.",
+  "nodes": [
+    "Answer pairs",
+    "Normalize text",
+    "Score cases",
+    "Report quality"
+  ],
+  "notes": [
+    "Pair expected answers with candidate text and a segment.",
+    "Trim whitespace and normalize case without dropping meaningful digits.",
+    "Record incorrect cases by segment.",
+    "Report the sample size and leave empty evaluations unscored."
+  ],
+  "good": "clean(expected)!==clean(actual)",
+  "bad": "clean(expected)===clean(actual)",
+  "reason": "A mismatch belongs in the failure set.",
+  "design": [
+    "What can exact match miss?",
+    "Equivalent paraphrases",
+    "Different literal digits",
+    "Equivalent answers can use different words."
+  ],
+  "extra": "Group misses by segment and inspect examples before changing normalization.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all AI Answer Quality Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "One answer matches after trimming and the other has a wrong digit. What is accuracy?",
+    "The only difference is capitalization. What is accuracy after normalization?",
+    "No evaluation pairs were supplied. What should the report say?"
+  ]
+}

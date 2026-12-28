@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    3,
+    6
+  ],
+  "goal": "Check that stock stays within byte bounds after every accepted adjustment and remains unchanged on rejection.",
+  "nodes": [
+    "Opening count",
+    "Signed delta",
+    "Validate range",
+    "Check invariant"
+  ],
+  "notes": [
+    "Start from a valid byte-sized inventory count.",
+    "Compute the proposed quantity before narrowing.",
+    "Only commit a value in the closed range zero to 255.",
+    "Check conservation using the sum of accepted changes."
+  ],
+  "good": "next<=255",
+  "bad": "next<255",
+  "reason": "The largest byte remains a valid count.",
+  "design": [
+    "Which postcondition applies to rejection?",
+    "Stock equals its previous value",
+    "Stock resets to zero",
+    "Rejecting a request must preserve the last valid state."
+  ],
+  "extra": "Generate all starting byte counts and test deltas around both boundaries.",
+  "companion": "Run node verify.mjs to check every starting byte and every delta between −255 and 255. This is bounded model testing, not a machine-checked Rattle proof. Use contract.rt as an unverified specification exercise in a Rattle crate. Compare its clauses with the finite checks.",
+  "prompts": [
+    "Starting at five, apply +250 and then +1 under byte limits. What remains?",
+    "Starting at five, try −6 then −5. What remains?",
+    "Starting at five, apply +5 then −3. What remains?"
+  ]
+}

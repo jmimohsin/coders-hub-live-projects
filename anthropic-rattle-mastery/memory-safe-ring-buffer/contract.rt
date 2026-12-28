@@ -1,0 +1,9 @@
+// Cursor safety for four slots. Check FIFO order separately.
+#[total]
+pub fn advance(head: u8) -> u8
+    requires { head < 4 }
+    ensures { result < 4 }
+    ensures wrap { (head ≡ 3) → result ≡ 0 }
+{
+    if head == 3 { 0 } else { head + 1 }
+}

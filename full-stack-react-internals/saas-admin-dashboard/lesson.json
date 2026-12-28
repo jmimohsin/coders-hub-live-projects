@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    2,
+    6
+  ],
+  "goal": "Build a tenant-scoped seat dashboard. Compare active members with purchased seats without leaking another workspace’s totals.",
+  "nodes": [
+    "Workspace",
+    "Scope members",
+    "Active seats",
+    "Seat balance"
+  ],
+  "notes": [
+    "Choose a workspace, membership rows and seat limit.",
+    "Filter by workspace before calculating any metric.",
+    "Pending invitations do not consume a seat in this policy.",
+    "Surface an overage separately from remaining seats."
+  ],
+  "good": "id===team",
+  "bad": "id!==team",
+  "reason": "Select rows belonging to the requested workspace.",
+  "design": [
+    "Where must tenant access be enforced?",
+    "On the server before returning records",
+    "Only in a React filter",
+    "Client-side filtering cannot hide data already delivered."
+  ],
+  "extra": "Add a search field that filters names without changing the billing totals.",
+  "companion": "In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Switch between workspaces and compare occupied seats with available seats.",
+  "prompts": [
+    "A two-seat workspace has one active member and one invitation. How many seats remain?",
+    "A two-seat workspace has two active members. How many seats remain?",
+    "A new two-seat workspace has no members. What is its free capacity?"
+  ]
+}

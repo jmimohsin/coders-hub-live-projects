@@ -1,0 +1,58 @@
+# Order Management Backend
+
+Process order events with a state machine that prevents shipment before payment and cancellation after dispatch.
+
+[Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
+
+## Download just this project
+
+Copy this folder URL.
+
+```text
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/java-spring-boot-enterprise/order-management-backend
+```
+
+Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `java-spring-boot-enterprise/order-management-backend`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
+
+## Run the examples
+
+Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+
+```sh
+node test.mjs
+```
+
+This command checks the sample cases locally. It requires no accounts, API keys or package installation.
+
+| Example | Predict before running | Expected result |
+| :--- | :--- | :--- |
+| Early shipment | An unpaid order receives a shipment command. What state remains? | **New** |
+| Dispatched | A paid order ships and then receives a cancellation. What state remains? | **Shipped** |
+| Cancellation | A paid order is cancelled before dispatch. What action is due? | **Refund due** |
+
+## How it works
+
+1. **New order** — Create an unpaid order and an empty history.
+2. **Allowed moves** — Describe legal moves from each state.
+3. **Apply events** — Ignore invalid events while recording why they failed.
+4. **Audit history** — Expose both the final state and every attempted change.
+
+**Try a change.** Persist a version with each order to detect conflicting edits.
+
+<details>
+<summary>What should follow cancellation of a paid order?</summary>
+
+**A refund workflow** — The previous payment must be reconciled.
+
+</details>
+
+## Companion exercise
+
+[`Main.java`](./Main.java)
+
+Run java Main.java with JDK 17 or newer. Run the transition tests, then add a legal refund event to the enum and the transition table.
+
+## Related lessons
+
+- [Spring Data JPA & Hibernate Internals](https://coders-hub.com/courses/java-spring-boot-enterprise/spring-data-jpa-hibernate-internals)
+- [Database Transactions & ACID Isolation Levels](https://coders-hub.com/courses/java-spring-boot-enterprise/database-transactions-acid-isolation-levels)

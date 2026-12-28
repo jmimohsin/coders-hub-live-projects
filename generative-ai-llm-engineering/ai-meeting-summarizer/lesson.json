@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    7,
+    8
+  ],
+  "goal": "Turn a tagged meeting transcript into decisions and assigned tasks. Flag unowned work before sharing the minutes.",
+  "nodes": [
+    "Transcript",
+    "Find decisions",
+    "Assign owners",
+    "Review minutes"
+  ],
+  "notes": [
+    "Read one spoken note per row. Keep its original wording.",
+    "Use explicit labels to avoid treating a proposal as a decision.",
+    "Split each action at the first colon and preserve the rest of the task.",
+    "Count missing owners so a reviewer can resolve them before publication."
+  ],
+  "good": "!t.owner",
+  "bad": "t.owner",
+  "reason": "Count tasks whose owner field is empty.",
+  "design": [
+    "What should a reviewer check against the transcript?",
+    "Who agreed to each task",
+    "Only the sentence length",
+    "A fluent summary can assign the right task to the wrong person."
+  ],
+  "extra": "Preserve each note’s line number and export a reviewable Markdown checklist.",
+  "companion": "Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.",
+  "prompts": [
+    "Mia owns the notes but nobody owns translations. How many tasks need review?",
+    "Lee owns a task containing a time with a colon. How many tasks lack an owner?",
+    "Two actions have no names. How many tasks need an owner?"
+  ]
+}

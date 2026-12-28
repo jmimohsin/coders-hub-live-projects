@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    7,
+    8
+  ],
+  "goal": "Process order events with a state machine that prevents shipment before payment and cancellation after dispatch.",
+  "nodes": [
+    "New order",
+    "Allowed moves",
+    "Apply events",
+    "Audit history"
+  ],
+  "notes": [
+    "Create an unpaid order and an empty history.",
+    "Describe legal moves from each state.",
+    "Ignore invalid events while recording why they failed.",
+    "Expose both the final state and every attempted change."
+  ],
+  "good": "next??state",
+  "bad": "next??'New'",
+  "reason": "An invalid event must preserve the last valid state.",
+  "design": [
+    "What should follow cancellation of a paid order?",
+    "A refund workflow",
+    "Silent deletion",
+    "The previous payment must be reconciled."
+  ],
+  "extra": "Persist a version with each order to detect conflicting edits.",
+  "companion": "Run java Main.java with JDK 17 or newer. Run the transition tests, then add a legal refund event to the enum and the transition table.",
+  "prompts": [
+    "An unpaid order receives a shipment command. What state remains?",
+    "A paid order ships and then receives a cancellation. What state remains?",
+    "A paid order is cancelled before dispatch. What action is due?"
+  ]
+}

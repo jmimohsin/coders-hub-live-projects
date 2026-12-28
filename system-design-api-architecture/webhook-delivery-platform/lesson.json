@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    8,
+    11
+  ],
+  "goal": "Replay webhook delivery attempts and separate temporary failures from permanent errors.",
+  "nodes": [
+    "Queued event",
+    "Delivery result",
+    "Retry budget",
+    "Final queue"
+  ],
+  "notes": [
+    "Carry one event ID across attempts.",
+    "Acknowledge a successful HTTP response once.",
+    "Retry rate limits and server errors with a bounded delay.",
+    "Move exhausted deliveries aside for review."
+  ],
+  "good": "status<300",
+  "bad": "status<=500",
+  "reason": "Only a successful response acknowledges the delivery.",
+  "design": [
+    "Which key should a receiver deduplicate?",
+    "Stable event ID",
+    "Attempt timestamp",
+    "The same event may arrive several times after a lost response."
+  ],
+  "extra": "Add a retry-after delay and a dead-letter replay command.",
+  "companion": "Run node server.mjs and open the printed loopback URL. The sender posts to a loopback receiver that fails twice before accepting the event. Observe the retry delays.",
+  "prompts": [
+    "Two temporary failures precede a 204 response. Where does the event end up?",
+    "The first response is 400. What happens to this event?",
+    "Three server failures exhaust the budget. Where does the event go?"
+  ]
+}

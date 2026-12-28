@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    7,
+    8
+  ],
+  "goal": "Build a private intake gate for plain-text uploads. Keep rejected files out of the review queue.",
+  "nodes": [
+    "Upload metadata",
+    "Limit bytes",
+    "Check text",
+    "Quarantine"
+  ],
+  "notes": [
+    "Use only example text and a display name. Never use the filename as a storage path.",
+    "Measure encoded bytes so multibyte characters count correctly.",
+    "Require the allowed suffix and reject null bytes and path separators.",
+    "Only queue candidates for further review. This check does not certify a file as safe."
+  ],
+  "good": "bytes>limit",
+  "bad": "bytes<limit",
+  "reason": "Enforce the byte limit before accepting content.",
+  "design": [
+    "Where should pending uploads live?",
+    "Private storage under server-generated IDs",
+    "A public static directory",
+    "Unreviewed content should remain inaccessible to other users."
+  ],
+  "extra": "Stream to a temporary private directory with an enforced size ceiling.",
+  "companion": "Run python quarantine.py in a private directory. The test stores sample text under a random name, rejects non-text data and cleans up its temporary directory. This is a quarantine stage only.",
+  "prompts": [
+    "A five-byte note.txt meets the five-byte limit. Where does it go?",
+    "A small HTML file reaches a text-only gate. What happens?",
+    "Two four-byte emoji arrive under a five-byte limit. What happens?"
+  ]
+}

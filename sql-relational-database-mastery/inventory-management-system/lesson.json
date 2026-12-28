@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    5,
+    11
+  ],
+  "goal": "Reserve inventory exactly once per request and prevent stock from going negative.",
+  "nodes": [
+    "Stock ledger",
+    "Request IDs",
+    "Guard quantity",
+    "Commit stock"
+  ],
+  "notes": [
+    "Begin with a single SKU and its available quantity.",
+    "Check the request ID before applying any mutation.",
+    "Reject nonpositive, fractional and excessive reservations.",
+    "Record accepted IDs and the new quantity together in the SQL transaction."
+  ],
+  "good": "qty>remaining",
+  "bad": "qty>=remaining",
+  "reason": "A request may reserve the last unit.",
+  "design": [
+    "Where should the stock check happen?",
+    "Inside the guarded update",
+    "Only in a browser preview",
+    "Concurrent clients can observe the same stale balance."
+  ],
+  "extra": "Add a cancellation transaction that restores stock exactly once.",
+  "companion": "Open project.sql in a fresh SQLite database and run it as a script. Two identical requests and an oversell leave three units. Retry with an exact reservation of three.",
+  "prompts": [
+    "A two-unit reservation against five is replayed with the same ID. What remains?",
+    "A customer requests six of five available units. How many remain?",
+    "A single request reserves all five available units. How many remain?"
+  ]
+}

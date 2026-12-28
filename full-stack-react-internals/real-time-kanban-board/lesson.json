@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    2,
+    4
+  ],
+  "goal": "Apply live task movements to a Kanban board and ignore stale updates after reconnecting.",
+  "nodes": [
+    "Board state",
+    "Incoming move",
+    "Check revision",
+    "Render columns"
+  ],
+  "notes": [
+    "Index each task by a stable ID.",
+    "Read moves in arrival order, including duplicates.",
+    "Only apply a revision newer than the stored card.",
+    "Derive column contents from one current record per card."
+  ],
+  "good": "version>old.version",
+  "bad": "version<old.version",
+  "reason": "A lower revision is stale.",
+  "design": [
+    "What should React use as the card key?",
+    "Task ID",
+    "Current column position",
+    "A task can change position without changing identity."
+  ],
+  "extra": "Use BroadcastChannel to deliver moves between two open tabs.",
+  "companion": "In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Open two tabs on the same origin. Move a task in either tab to broadcast a revision. The sample uses in-memory updates and assumes a single writer at a time.",
+  "prompts": [
+    "T1 moves from To do to Doing at revision one. Where is it now?",
+    "Done at revision two arrives before Doing at revision one. Which state wins?",
+    "Only T2 moves. Where does the original T1 card remain?"
+  ]
+}

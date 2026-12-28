@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    3,
+    7
+  ],
+  "goal": "Build a prefix trie for autocomplete and rank matching words by frequency.",
+  "nodes": [
+    "Search terms",
+    "Build trie",
+    "Walk prefix",
+    "Rank matches"
+  ],
+  "notes": [
+    "Normalize case and keep each term’s observed count.",
+    "Create a child node for each character and index matching terms along the path.",
+    "Stop immediately if any character is missing.",
+    "Sort only the matching bucket and use alphabetical order for ties."
+  ],
+  "good": "b.count-a.count",
+  "bad": "a.count-b.count",
+  "reason": "The most frequent suggestion comes first.",
+  "design": [
+    "What costs extra memory in this trie?",
+    "Storing matches at each prefix",
+    "Lowercasing the query once",
+    "Caching matches speeds lookups by duplicating references along paths."
+  ],
+  "extra": "Cache only the top three candidates at each node.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all Autocomplete Search Engine scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "Cat has eight searches and cart has five. Which leads for Ca?",
+    "Only cart begins with CAR after case folding. What appears?",
+    "No term starts with z. What is displayed?"
+  ]
+}

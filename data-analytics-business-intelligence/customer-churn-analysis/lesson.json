@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    5,
+    6
+  ],
+  "goal": "Calculate monthly customer churn using only customers active on the first day.",
+  "nodes": [
+    "Customer dates",
+    "Opening cohort",
+    "Count exits",
+    "Churn rate"
+  ],
+  "notes": [
+    "Represent each membership by first active month and first inactive month.",
+    "Exclude later joiners and anyone who already left.",
+    "An exit belongs to this month if next month is the first inactive one.",
+    "An empty cohort has no measurable churn rate."
+  ],
+  "good": "start<=month",
+  "bad": "start>=month",
+  "reason": "Only customers already active at the opening belong in the denominator.",
+  "design": [
+    "Why exclude mid-period signups?",
+    "They were outside the original risk group",
+    "They all churn immediately",
+    "Adding new customers can conceal losses among existing customers."
+  ],
+  "extra": "Compare retention for two signup cohorts at the same account age.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all Customer Churn Analysis scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "One of two opening customers leaves during February. What is churn?",
+    "Both customers active in March remain through the month. What is churn?",
+    "How should a month with no opening customers be reported?"
+  ]
+}

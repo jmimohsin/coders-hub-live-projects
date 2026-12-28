@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    6,
+    8
+  ],
+  "goal": "Generate a grayscale thumbnail from an object event and prevent output files from triggering a second resize.",
+  "nodes": [
+    "Object event",
+    "Check prefix",
+    "Sample pixels",
+    "Write preview"
+  ],
+  "notes": [
+    "Use a small rectangular matrix of grayscale pixels as the source object.",
+    "Accept only the incoming prefix so thumbnails never loop.",
+    "Sample every second row and column with nearest-neighbor downscaling.",
+    "Write the result under a separate prefix and retain the original name."
+  ],
+  "good": "i%2===0",
+  "bad": "i%2===1",
+  "reason": "Keep the first pixel even for a one-pixel edge.",
+  "design": [
+    "Which trigger avoids recursion?",
+    "Only incoming objects",
+    "Every generated object",
+    "A write to the output prefix must never start the same job."
+  ],
+  "extra": "Encode the matrix as a PGM image and add a versioned output key.",
+  "companion": "For an AWS Lambda adapter package Pillow and boto3 with handler.py. Configure an incoming/ S3 event and restrict read and write permissions to the corresponding prefixes. The browser uses a pixel matrix. This adapter decodes actual PNGs.",
+  "prompts": [
+    "A three-by-three source keeps alternate rows and columns starting at zero. What size results?",
+    "What happens to the dimensions of a single pixel?",
+    "A thumbnail write triggers another event under thumb/. What happens?"
+  ]
+}

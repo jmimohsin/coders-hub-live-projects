@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    8,
+    11
+  ],
+  "goal": "Reconcile sandbox charges by idempotency key. Detect retries with a changed amount before touching the balance.",
+  "nodes": [
+    "Test charges",
+    "Lookup receipt",
+    "Compare amount",
+    "Settle once"
+  ],
+  "notes": [
+    "Use integer cents and synthetic request IDs only.",
+    "Retrieve a previous receipt by its request key.",
+    "Reject a reused key if the amount differs.",
+    "Record the first valid amount and total only accepted charges."
+  ],
+  "good": "prior===amount",
+  "bad": "prior!==amount",
+  "reason": "A replay has the same amount as the original.",
+  "design": [
+    "What should be unique per operation?",
+    "The idempotency key",
+    "The charge amount",
+    "Two customers can owe the same amount."
+  ],
+  "extra": "Test parallel submissions with a database uniqueness constraint.",
+  "companion": "Run java Main.java with JDK 17 or newer. Inspect how putIfAbsent handles retries in one process. The test verifies the final balance after concurrent requests. A durable service also needs transactional storage.",
+  "prompts": [
+    "The same 500-cent charge arrives twice under one key. What settles?",
+    "A 300-cent receipt is replayed with 420 under the same key. What settles?",
+    "Two independent keys carry 300 and 420 cents. What settles?"
+  ]
+}

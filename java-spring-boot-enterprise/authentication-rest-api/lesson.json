@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    6,
+    9
+  ],
+  "goal": "Implement the authorization layer of a REST API. Compare anonymous, authenticated and privileged requests.",
+  "nodes": [
+    "HTTP request",
+    "Verify session",
+    "Check role",
+    "HTTP status"
+  ],
+  "notes": [
+    "Take a session ID and a route from the request.",
+    "Resolve a trusted test session instead of accepting a caller-supplied role.",
+    "Require administrator privileges for the audit endpoint.",
+    "Distinguish an unknown session from a valid session without permission."
+  ],
+  "good": "role!=='admin'",
+  "bad": "role==='admin'",
+  "reason": "Reject non-administrators on the audit route.",
+  "design": [
+    "Why can a signed-in member get 403?",
+    "The route requires another permission",
+    "Their session is missing",
+    "Authentication and authorization answer different questions."
+  ],
+  "extra": "Replace fixture sessions with a Spring Security test principal and check each route.",
+  "companion": "Run java Main.java with JDK 17 or newer. The self-test starts a temporary loopback HTTP server, checks 401, 403 and 200 with synthetic bearer sessions, then shuts down. This is an authorization fixture, not a public identity provider.",
+  "prompts": [
+    "An unknown session requests the audit route. What status should it receive?",
+    "A signed-in member requests an admin audit. What status applies?",
+    "A verified admin requests the audit endpoint. What status applies?"
+  ]
+}

@@ -1,0 +1,58 @@
+# RAG Evaluation Pipeline
+
+Separate retrieval failures from unsupported citations in a small RAG evaluation suite.
+
+[Course](https://coders-hub.com/courses/llm-evals-guardrails-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
+
+## Download just this project
+
+Copy this folder URL.
+
+```text
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/llm-evals-guardrails-engineering/rag-evaluation-pipeline
+```
+
+Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `llm-evals-guardrails-engineering/rag-evaluation-pipeline`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
+
+## Run the examples
+
+Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+
+```sh
+node test.mjs
+```
+
+This command checks the sample cases locally. It requires no accounts, API keys or package installation.
+
+| Example | Predict before running | Expected result |
+| :--- | :--- | :--- |
+| Small K | The evidence ranks second and K is one. Which check fails first? | **Retrieval miss** |
+| Wrong citation | The correct document was retrieved but the response cites another. Which check fails? | **Citation miss** |
+| Grounded ID | Evidence, citation and expected answer agree. What is the verdict? | **Pass** |
+
+## How it works
+
+1. **Gold evidence** — Identify the document that contains the expected evidence.
+2. **Top K** — Keep only the first K retrieved IDs.
+3. **Check citation** — Check whether the cited ID matches the known evidence in that window.
+4. **Failure label** — Record answer correctness separately so lucky guesses remain visible.
+
+**Try a change.** Add a passage-level support review and compute retrieval recall at several K values.
+
+<details>
+<summary>Does matching a citation ID prove entailment?</summary>
+
+**No, inspect the actual passage** — A valid source can be quoted for a claim it never made.
+
+</details>
+
+## Companion exercise
+
+[`report.mjs`](./report.mjs)
+
+Run node report.mjs to produce a local HTML comparison of all RAG Evaluation Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Related lessons
+
+- [The RAG Triad: Context Relevance, Groundedness & Faithfulness](https://coders-hub.com/courses/llm-evals-guardrails-engineering/rag-triad-relevance-groundedness-faithfulness)
+- [Hallucination Detection & Claim Verification](https://coders-hub.com/courses/llm-evals-guardrails-engineering/hallucination-detection-claim-verification)

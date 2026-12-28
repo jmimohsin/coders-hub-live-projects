@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    3,
+    8
+  ],
+  "goal": "Fit a straight line to home sizes and prices in thousands. Separate the fitted trend from the prediction for a new home.",
+  "nodes": [
+    "Training pairs",
+    "Center values",
+    "Fit slope",
+    "Estimate price"
+  ],
+  "notes": [
+    "Keep the query home out of the training pairs.",
+    "Compute the mean area and mean price.",
+    "Divide covariance by area variance. Equal areas cannot identify a slope.",
+    "Predict from the mean and flag sizes outside the sample."
+  ],
+  "good": "size-x",
+  "bad": "size+x",
+  "reason": "Measure distance from the mean training area.",
+  "design": [
+    "Which examples estimate generalization error?",
+    "Unseen sales",
+    "The fitted points alone",
+    "Training error is optimistic when the model adapts to the sample."
+  ],
+  "extra": "Calculate mean absolute error on a held-out neighborhood.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all House Price Predictor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "Training prices rise from 250 to 350 between areas 100 and 150. Estimate the price at 125.",
+    "The fit adds two per unit and predicts 350 at 150. What does it predict at 200?",
+    "All training homes have identical areas. What does the fit report?"
+  ]
+}

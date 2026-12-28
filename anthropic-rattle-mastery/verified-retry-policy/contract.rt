@@ -1,0 +1,9 @@
+#[total]
+pub fn delay(wait: u8, cap: u16) -> u16
+    ensures { result ≤ cap }
+    ensures exact { (wait + wait ≤ cap) → result ≡ wait + wait }
+{
+    let wide = wait as u16;
+    let doubled = wide + wide;
+    if doubled > cap { cap } else { doubled }
+}

@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    4,
+    6
+  ],
+  "goal": "Check a bounded ring buffer against a reference queue and track the physical slots through wraparound.",
+  "nodes": [
+    "Fixed storage",
+    "Push or pop",
+    "Wrap index",
+    "Compare FIFO"
+  ],
+  "notes": [
+    "Allocate a fixed number of slots and start with an empty queue.",
+    "Allow removal only when occupied and insertion only when space remains.",
+    "Compute each physical slot modulo capacity.",
+    "Compare logical order with an independent queue after every operation."
+  ],
+  "good": "(head+size)%n",
+  "bad": "head+size",
+  "reason": "Wrap the tail at the storage boundary.",
+  "design": [
+    "Why track occupancy separately?",
+    "Head and tail can coincide at both extremes",
+    "It eliminates storage",
+    "A full and empty ring can have identical indices."
+  ],
+  "extra": "Enumerate push and pop sequences through length eight and verify every prefix.",
+  "companion": "Run node verify.mjs to explore every binary push/pop sequence up to eight operations at capacities one to four. This is bounded model testing, not a machine-checked Rattle proof. Use contract.rt as an unverified specification exercise in a Rattle crate. Compare its clauses with the finite checks.",
+  "prompts": [
+    "Push A and B, remove A, then push C into a two-slot ring. What is the FIFO order?",
+    "Push A, B and C without removing from a two-slot ring. Which items remain?",
+    "Pop from empty, push A and pop again. What remains?"
+  ]
+}

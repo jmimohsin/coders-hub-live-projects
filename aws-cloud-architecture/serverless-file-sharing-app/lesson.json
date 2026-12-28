@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    2,
+    6
+  ],
+  "goal": "Model a private file-sharing endpoint that issues short-lived download grants only to the intended recipient.",
+  "nodes": [
+    "Share request",
+    "Check recipient",
+    "Check expiry",
+    "Grant access"
+  ],
+  "notes": [
+    "Load a private object record and its designated reader.",
+    "Compare the authenticated identity with the stored grant.",
+    "Reject expired grants and cap the remaining download time.",
+    "Return a signing plan. A local decision alone cannot authorize storage access."
+  ],
+  "good": "ttl<=0",
+  "bad": "ttl<0",
+  "reason": "A grant expires at its exact deadline.",
+  "design": [
+    "Where does the recipient identity come from?",
+    "An authenticated session",
+    "A name in a query string",
+    "A requester can change a query parameter."
+  ],
+  "extra": "Add a server-side revocation flag before issuing new grants.",
+  "companion": "Use handler.py only behind an API Gateway JWT authorizer in a test account. Configure BUCKET and GRANT_TABLE, restrict the function to read the grants table and private objects, and store each grant under its id with reader, key and expires. Keep the returned URL private.",
+  "prompts": [
+    "Ada presents an active grant issued to Ada. What is the decision?",
+    "Sam presents an active grant issued to Ada. What is the decision?",
+    "Ada presents her grant at its exact expiry. What happens?"
+  ]
+}

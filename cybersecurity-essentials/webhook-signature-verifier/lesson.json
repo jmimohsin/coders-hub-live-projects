@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    2,
+    7
+  ],
+  "goal": "Verify a signed webhook with Web Crypto and reject stale deliveries. The shared key here is a public test fixture.",
+  "nodes": [
+    "Raw body",
+    "Test signature",
+    "Freshness",
+    "Verify bytes"
+  ],
+  "notes": [
+    "Preserve the exact JSON body including whitespace.",
+    "Sign a timestamp and body using the fixture sender.",
+    "Reject timestamps outside the five-minute tolerance.",
+    "Verify the received bytes with the platform HMAC implementation before parsing."
+  ],
+  "good": "stamp+'.'+received",
+  "bad": "stamp+'.'+body",
+  "reason": "Verify what arrived rather than the sender’s original copy.",
+  "design": [
+    "What else stops a repeated valid delivery inside the window?",
+    "An event ID ledger",
+    "Reformatting JSON",
+    "Freshness alone permits duplicate events during the allowed interval."
+  ],
+  "extra": "Cache accepted event IDs with expiry and test repeated delivery.",
+  "companion": "Run node server.mjs and open the printed loopback URL. The self-test signs a local event with a test key and posts it to the receiver. The receiver verifies the original bytes and checks the event ID.",
+  "prompts": [
+    "The fresh signed body arrives unchanged. What is the result?",
+    "Whitespace changes inside the received JSON. What is the result?",
+    "An unchanged event arrives 301 seconds after signing. What is the result?"
+  ]
+}

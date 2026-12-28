@@ -1,0 +1,26 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { examples, run } from "./main.mjs";
+const source = process.argv[2];
+const rows = source ? JSON.parse(await readFile(source, "utf8")) : examples;
+const escape = (text) =>
+  String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+const results = await Promise.all(
+  rows.map(async ([label, input]) => ({ label, ...(await run(input)) })),
+);
+const max = Math.max(1, ...results.map(({ result }) => parseFloat(result) || 0));
+const cards = results
+  .map(
+    ({ label, result, ...data }) => `<article>
+<h2>${escape(label)}</h2><strong>${escape(result)}</strong>
+${Number.isFinite(parseFloat(result)) ? '<meter min="0" max="' + max + '" value="' + Math.max(0, parseFloat(result)) + '"></meter>' : ""}
+<pre>${escape(JSON.stringify(data, null, 2))}</pre></article>`,
+  )
+  .join("");
+await writeFile(
+  "report.html",
+  `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Fraud Detection Model</title>
+<style>body{font:1rem system-ui;margin:5%;color:#142b49}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}article{border:1px solid #bed3ed;border-radius:16px;padding:18px;min-width:0}strong{display:block;font-size:2rem;color:#085ed3}pre{white-space:pre-wrap;overflow-wrap:anywhere}meter{width:100%}</style>
+<h1>Fraud Detection Model</h1><p>Audit errors · Use labels only to count flagged legitimate records and missed positives.</p><main>${cards}</main>`,
+  { flag: "wx" },
+);
+console.log("Created report.html. Rename it before the next run.");

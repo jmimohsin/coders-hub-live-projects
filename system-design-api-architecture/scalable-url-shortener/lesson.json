@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    4,
+    9
+  ],
+  "goal": "Build a short-link registry with collision handling and expiring redirects.",
+  "nodes": [
+    "Link request",
+    "Validate target",
+    "Reserve code",
+    "Resolve link"
+  ],
+  "notes": [
+    "Use an alias, HTTPS destination and expiry time.",
+    "Parse the destination before storing it.",
+    "Preserve the first mapping when a later write collides.",
+    "Resolve against a supplied clock and distinguish expired and missing keys."
+  ],
+  "good": "!store.has(key)",
+  "bad": "store.has(key)",
+  "reason": "Insert only an unused alias.",
+  "design": [
+    "What protects aliases across servers?",
+    "A unique database constraint",
+    "A separate local map per server",
+    "Two processes can race to claim one name."
+  ],
+  "extra": "Add a cache whose expiry never exceeds the link lifetime.",
+  "companion": "Run node server.mjs and open the printed loopback URL. Choose a sample alias to preview its HTTP status and target. Redirects stay in preview mode.",
+  "prompts": [
+    "An alias has two destinations. The first mapping is still active. Which HTTP status applies?",
+    "A known alias has passed its expiry time. Which status applies?",
+    "An alias was never registered. Which status applies?"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "chapter": [
+    6,
+    11
+  ],
+  "goal": "Gate model releases with paired regression checks, a latency budget and a hard safety veto.",
+  "nodes": [
+    "Paired cases",
+    "Check safety",
+    "Find regressions",
+    "Release verdict"
+  ],
+  "notes": [
+    "Evaluate the same examples on both versions.",
+    "Missing results or a failed safety check block release.",
+    "Identify every baseline pass that became a failure.",
+    "Require the latency ceiling as well as preserved quality."
+  ],
+  "good": "before&&!after",
+  "bad": "!before&&after",
+  "reason": "A regression loses a previous success.",
+  "design": [
+    "Why compare paired outcomes?",
+    "An improvement can hide another case’s regression",
+    "Averages identify each broken case",
+    "Equal summary scores can mask a newly broken critical example."
+  ],
+  "extra": "Require a minimum evaluation set and report failure IDs as CI artifacts.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all Automated AI Release Gate scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "All prior passes survive and latency equals the 500 ms ceiling. Safety passed. What is the verdict?",
+    "One improvement offsets one lost pass. What does the paired gate report?",
+    "The hard safety check fails despite good quality. What is the verdict?",
+    "The candidate passes every check except latency at 600 ms. What is the verdict?"
+  ]
+}

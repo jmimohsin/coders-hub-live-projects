@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    2,
+    8
+  ],
+  "goal": "Count distinct events inside a live time window. Compare late arrivals with duplicates.",
+  "nodes": [
+    "Event log",
+    "Window bounds",
+    "Deduplicate",
+    "Live count"
+  ],
+  "notes": [
+    "Use event IDs and event timestamps measured in seconds.",
+    "Include the current second and exclude the left endpoint.",
+    "Discard duplicates within the window by ID.",
+    "Expose the retained IDs alongside the headline count."
+  ],
+  "good": "time>now-width",
+  "bad": "time>=now-width",
+  "reason": "Exclude the boundary shared with the previous window.",
+  "design": [
+    "Which timestamp locates a delayed purchase in its original window?",
+    "Event time",
+    "Dashboard refresh time",
+    "Arrival order can differ from the order of events."
+  ],
+  "extra": "Add a grace period for late events and report revisions.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all Real-Time Event Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "Events arrive at 1, 5, 5 and 11. The two at 5 share an ID. How many distinct events fall in (0, 10]?",
+    "Events arrive at 1, 5, 5 and 11 seconds. How many remain in (5, 15]?",
+    "How many events remain in (11, 21] when the last one happened at 11?"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    4,
+    8
+  ],
+  "goal": "Evaluate a synthetic fraud classifier by moving its review threshold and counting missed cases and false alarms.",
+  "nodes": [
+    "Risk signals",
+    "Score records",
+    "Review queue",
+    "Audit errors"
+  ],
+  "notes": [
+    "Use a toy model with a new-device flag, transaction size and known label.",
+    "Apply a fixed logistic score without using the label.",
+    "Flag scores at or above the selected threshold.",
+    "Use labels only to count flagged legitimate records and missed positives."
+  ],
+  "good": "p>=threshold",
+  "bad": "p<=threshold",
+  "reason": "Higher scores indicate higher review priority.",
+  "design": [
+    "What can a high threshold increase?",
+    "Missed positives",
+    "The number of training rows",
+    "Raising the cutoff shrinks the flagged set."
+  ],
+  "extra": "Plot recall against review volume on a larger synthetic holdout.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all Fraud Detection Model scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "Scores are approximately 0.95, 0.50 and 0.12. How many meet a 0.50 cutoff?",
+    "How many scores among 0.95, 0.50 and 0.12 meet a 0.90 cutoff?",
+    "How many scores among 0.95, 0.50 and 0.12 meet a 0.10 cutoff?"
+  ]
+}

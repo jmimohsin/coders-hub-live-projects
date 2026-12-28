@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    6,
+    8
+  ],
+  "goal": "Build the session decision for a login flow using synthetic verifier outcomes and a second factor. Never enter real credentials.",
+  "nodes": [
+    "Login attempt",
+    "Rate limit",
+    "Verify factors",
+    "Session action"
+  ],
+  "notes": [
+    "Start with test outcomes from the identity provider.",
+    "Check the attempt budget before processing either factor.",
+    "Require both factors and use one failure message.",
+    "Rotate the session identifier only after successful verification."
+  ],
+  "good": "passwordOK&&secondFactorOK",
+  "bad": "passwordOK||secondFactorOK",
+  "reason": "Both checks must pass before a session is issued.",
+  "design": [
+    "Why rotate the session after login?",
+    "To separate anonymous and authenticated sessions",
+    "To store the password in the session",
+    "An anonymous identifier should not carry into an authenticated session."
+  ],
+  "extra": "Add a clock to expire the cooldown and test the exact boundary.",
+  "companion": "Run python login.py in an environment with argon2-cffi installed. This standalone example uses a randomly generated test password, a simulated second factor and an in-memory session. Do not use the demo as a public authentication service.",
+  "prompts": [
+    "Both factors succeed on the first attempt. What is the outcome?",
+    "The password is correct but the second factor is missing. What appears?",
+    "Five previous failures exhausted the budget. What appears even with valid factors?"
+  ]
+}

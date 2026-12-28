@@ -1,0 +1,68 @@
+// Interactive Route Planner · local training example
+export async function run(input) {
+  // Step 1 · Road network
+  const { roads, start, end } = input;
+  if (roads.some(([, , cost]) => cost < 0)) return { result: "Invalid cost" };
+  // Step 2 · Frontier
+  const queue = [[0, start, [start]]],
+    best = new Map([[start, 0]]);
+  // Step 3 · Relax edges
+  while (queue.length) {
+    queue.sort((a, b) => a[0] - b[0]);
+    const [time, at, path] = queue.shift();
+    if (time !== best.get(at)) continue;
+    if (at === end) return { result: time, path };
+    for (const [from, to, cost] of roads) {
+      const next = time + cost;
+      if (from === at && next < (best.get(to) ?? Infinity)) {
+        best.set(to, next);
+        queue.push([next, to, [...path, to]]);
+      }
+    }
+  }
+  // Step 4 · Best route
+  return { result: "Unreachable" };
+}
+
+// Step 5 · Check the examples
+export const examples = [
+  [
+    "To C",
+    {
+      start: "A",
+      end: "C",
+      roads: [
+        ["A", "C", 9],
+        ["A", "B", 2],
+        ["B", "C", 3],
+      ],
+    },
+    5,
+  ],
+  [
+    "To B",
+    {
+      start: "A",
+      end: "B",
+      roads: [
+        ["A", "C", 9],
+        ["A", "B", 2],
+        ["B", "C", 3],
+      ],
+    },
+    2,
+  ],
+  [
+    "To D",
+    {
+      start: "A",
+      end: "D",
+      roads: [
+        ["A", "C", 9],
+        ["A", "B", 2],
+        ["B", "C", 3],
+      ],
+    },
+    "Unreachable",
+  ],
+];

@@ -1,0 +1,8 @@
+#[total]
+pub fn withdraw(stock: u8, qty: u8) -> u8
+    ensures { result ≤ stock }
+    ensures rejected { (stock < qty) → result ≡ stock }
+    ensures accepted { (qty ≤ stock) → result + qty ≡ stock }
+{
+    if qty > stock { stock } else { stock - qty }
+}

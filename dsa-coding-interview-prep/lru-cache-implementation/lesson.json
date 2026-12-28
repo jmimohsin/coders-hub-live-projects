@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    3,
+    4
+  ],
+  "goal": "Implement a least-recently-used cache and trace exactly which key a read protects.",
+  "nodes": [
+    "Key requests",
+    "Find hits",
+    "Refresh order",
+    "Evict oldest"
+  ],
+  "notes": [
+    "Keep a map ordered from oldest to most recent.",
+    "Count a hit before moving its key.",
+    "Delete and reinsert each accessed key to update recency.",
+    "Evict the oldest entry only after crossing capacity."
+  ],
+  "good": "cache.size>input.capacity",
+  "bad": "cache.size>=input.capacity",
+  "reason": "A full cache is allowed until another key enters.",
+  "design": [
+    "Which key leaves after A, B, A, C at capacity two?",
+    "B",
+    "A",
+    "Reading A moves it behind B in recency order."
+  ],
+  "extra": "Implement the same operations with a hash map and a doubly linked list.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all LRU Cache Implementation scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "How many hits occur for A B A C A A with capacity two?",
+    "How many hits occur for A B A C A A with capacity one?",
+    "How many hits can a zero-capacity cache record?"
+  ]
+}

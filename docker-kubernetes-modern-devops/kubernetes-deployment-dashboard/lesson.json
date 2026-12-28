@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    6,
+    7
+  ],
+  "goal": "Summarize Kubernetes deployment snapshots and distinguish old ready replicas from a completed rollout.",
+  "nodes": [
+    "Deployment",
+    "Check freshness",
+    "Replica counts",
+    "Rollout status"
+  ],
+  "notes": [
+    "Read desired replicas and the controller’s status snapshot.",
+    "Treat an unobserved generation as pending.",
+    "Check updated, available and total replicas against the desired count.",
+    "Show remaining work and avoid reporting an old generation as healthy."
+  ],
+  "good": "status.updatedReplicas===n",
+  "bad": "status.updatedReplicas<=n",
+  "reason": "All desired replicas must run the new revision.",
+  "design": [
+    "Why inspect observedGeneration?",
+    "To detect stale status",
+    "To count container ports",
+    "The controller may still be reporting an earlier spec."
+  ],
+  "extra": "Render several deployments from a saved kubectl JSON export.",
+  "companion": "Run node dashboard.mjs with the example fixtures or pass a saved DeploymentList file as the first argument. Only use sanitized local exports.",
+  "prompts": [
+    "All three desired replicas are updated and available in the observed generation. What is the rollout status?",
+    "Three replicas are available but only one has the new image. What is the status?",
+    "The controller has yet to observe the latest spec. What is the status?"
+  ]
+}

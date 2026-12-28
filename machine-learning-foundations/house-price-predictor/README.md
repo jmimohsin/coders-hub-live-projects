@@ -1,0 +1,58 @@
+# House Price Predictor
+
+Fit a straight line to home sizes and prices in thousands. Separate the fitted trend from the prediction for a new home.
+
+[Course](https://coders-hub.com/courses/machine-learning-foundations) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
+
+## Download just this project
+
+Copy this folder URL.
+
+```text
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/machine-learning-foundations/house-price-predictor
+```
+
+Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `machine-learning-foundations/house-price-predictor`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
+
+## Run the examples
+
+Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+
+```sh
+node test.mjs
+```
+
+This command checks the sample cases locally. It requires no accounts, API keys or package installation.
+
+| Example | Predict before running | Expected result |
+| :--- | :--- | :--- |
+| Interpolation | Training prices rise from 250 to 350 between areas 100 and 150. Estimate the price at 125. | **300** |
+| Beyond sample | The fit adds two per unit and predicts 350 at 150. What does it predict at 200? | **450** |
+| Equal areas | All training homes have identical areas. What does the fit report? | **No variation** |
+
+## How it works
+
+1. **Training pairs** — Keep the query home out of the training pairs.
+2. **Center values** — Compute the mean area and mean price.
+3. **Fit slope** — Divide covariance by area variance. Equal areas cannot identify a slope.
+4. **Estimate price** — Predict from the mean and flag sizes outside the sample.
+
+**Try a change.** Calculate mean absolute error on a held-out neighborhood.
+
+<details>
+<summary>Which examples estimate generalization error?</summary>
+
+**Unseen sales** — Training error is optimistic when the model adapts to the sample.
+
+</details>
+
+## Companion exercise
+
+[`report.mjs`](./report.mjs)
+
+Run node report.mjs to produce a local HTML comparison of all House Price Predictor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Related lessons
+
+- [Linear Regression & Gradient Descent Animated](https://coders-hub.com/courses/machine-learning-foundations/linear-regression-gradient-descent-animated)
+- [Model Evaluation & The Confusion Matrix](https://coders-hub.com/courses/machine-learning-foundations/model-evaluation-confusion-matrix)

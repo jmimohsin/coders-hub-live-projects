@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    2,
+    8
+  ],
+  "goal": "Separate retrieval failures from unsupported citations in a small RAG evaluation suite.",
+  "nodes": [
+    "Gold evidence",
+    "Top K",
+    "Check citation",
+    "Failure label"
+  ],
+  "notes": [
+    "Identify the document that contains the expected evidence.",
+    "Keep only the first K retrieved IDs.",
+    "Check whether the cited ID matches the known evidence in that window.",
+    "Record answer correctness separately so lucky guesses remain visible."
+  ],
+  "good": "cited===gold",
+  "bad": "cited!==gold",
+  "reason": "A citation must identify the expected evidence.",
+  "design": [
+    "Does matching a citation ID prove entailment?",
+    "No, inspect the actual passage",
+    "Yes, IDs prove the claim",
+    "A valid source can be quoted for a claim it never made."
+  ],
+  "extra": "Add a passage-level support review and compute retrieval recall at several K values.",
+  "companion": "Run node report.mjs to produce a local HTML comparison of all RAG Evaluation Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "prompts": [
+    "The evidence ranks second and K is one. Which check fails first?",
+    "The correct document was retrieved but the response cites another. Which check fails?",
+    "Evidence, citation and expected answer agree. What is the verdict?"
+  ]
+}

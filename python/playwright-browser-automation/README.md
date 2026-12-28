@@ -1,0 +1,53 @@
+# Playwright Browser Automation
+
+Test a local checkout in Chromium, survive a layout change and capture evidence when the order fails.
+
+[Python Mastery](https://coders-hub.com/courses/python-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
+
+## Download just this project
+
+Copy this folder URL.
+
+```text
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python/playwright-browser-automation
+```
+
+Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `python/playwright-browser-automation`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
+
+## How it works
+
+Test page → Find button → Wait for status → Save evidence
+
+1. Load the built-in practice shop. No live storefront, account or payment is involved.
+2. Find Place order by accessible role and name, even when a wrapper moves it deeper.
+3. Click once and let the assertion retry while the receipt updates.
+4. If the expected confirmation never appears, keep the failure screenshot and trace.
+
+## Run from this directory
+
+Use Python 3.11+ in a fresh virtual environment. Install Playwright and its Chromium runtime. The local fixture is included in main.py. Create a virtual environment with `python -m venv .venv`. Activate it with `.venv\Scripts\Activate.ps1` on Windows PowerShell or `source .venv/bin/activate` on macOS and Linux.
+
+```sh
+python -m pip install "playwright>=1.51,<2"
+python -m playwright install chromium
+python main.py
+python main.py wrapped
+python -m unittest -v
+```
+
+Both layouts print PASS: Order confirmed. The test suite also checks an intentional failure.
+
+## Inspect a failed run
+
+Run python main.py broken to trigger the expected nonzero exit. Inspect artifacts/failure.png and run python -m playwright show-trace artifacts/trace.zip locally. Compare the pending text with the expected confirmation. Then rerun python main.py wrapped. If you use an installed Edge browser, add --channel msedge to the main.py commands.
+
+In CI, install Chromium with its system dependencies, run the tests and keep failure artifacts briefly with restricted access. A trace can contain page data. Only automate sites you own or have permission to test. Never repeat a real payment as a retry strategy.
+
+If Chromium is missing, run the browser install command using the same virtual environment.
+
+[Official reference](https://playwright.dev/python/docs/intro)
+
+## Related lessons
+
+- [Files, APIs and Automation](https://coders-hub.com/courses/python-mastery/files-apis-automation-scripts)
+- [Testing and Shipping](https://coders-hub.com/courses/python-mastery/packaging-testing-shipping-production)

@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    10,
+    11
+  ],
+  "goal": "Turn scheduled browser checks into incident alerts and capture the first useful failure trace.",
+  "nodes": [
+    "Check history",
+    "Failure streak",
+    "Open incident",
+    "Recovery"
+  ],
+  "notes": [
+    "Use ordered pass and fail results from scheduled runs.",
+    "Reset consecutive failures after a successful check.",
+    "Open one incident after two failures and record its trace name.",
+    "Close only an open incident when a passing result arrives."
+  ],
+  "good": "streak===2",
+  "bad": "streak>=2",
+  "reason": "Only the threshold crossing should open an incident.",
+  "design": [
+    "Why retain a trace?",
+    "To inspect the failing step",
+    "To retry indefinitely",
+    "The trace connects a failure to a browser action."
+  ],
+  "extra": "Schedule the local fixture in CI and retain only failed traces.",
+  "companion": "In a virtual environment run python -m pip install playwright and python -m playwright install chromium. Run python monitor.py to schedule three local checks, with an intentional failure on the second. Open trace-1.zip locally with playwright show-trace trace-1.zip.",
+  "prompts": [
+    "One failure is followed by a pass. Has an incident opened?",
+    "Three consecutive checks fail. What is the current status?",
+    "After two failures, the next check passes. What is the status?"
+  ]
+}

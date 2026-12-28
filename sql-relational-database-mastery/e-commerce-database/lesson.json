@@ -1,0 +1,35 @@
+{
+  "chapter": [
+    4,
+    5
+  ],
+  "goal": "Join orders and line items without counting cancelled purchases. Compare the result with a runnable SQLite schema.",
+  "nodes": [
+    "Order headers",
+    "Paid IDs",
+    "Join lines",
+    "Receipt total"
+  ],
+  "notes": [
+    "Store status once per order and unit price on each line.",
+    "Build a lookup of paid order IDs.",
+    "Join by order ID even when lines arrive out of order.",
+    "Sum quantity times historical price for the selected customer."
+  ],
+  "good": "qty*price",
+  "bad": "qty+price",
+  "reason": "Extend each line by its quantity before summing.",
+  "design": [
+    "What preserves the original sale amount?",
+    "Unit price at checkout",
+    "Today’s catalog price",
+    "Changing the catalog must leave historical receipts intact."
+  ],
+  "extra": "Add foreign keys for products and test a rejected orphan line.",
+  "companion": "Open project.sql in a fresh SQLite database and run it as a script. Ada’s paid order totals 70 cents across two lines. Sam’s totals 80.",
+  "prompts": [
+    "Ada bought two items at 30 cents and one at 10. Another order was void. How much did she pay?",
+    "Sam’s only line contains one 80-cent item. What is his total?",
+    "Jo has no paid orders. What does the dashboard return?"
+  ]
+}
