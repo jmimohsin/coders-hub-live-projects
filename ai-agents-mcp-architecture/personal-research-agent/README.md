@@ -60,7 +60,7 @@ Optional local model exercise. Start Ollama separately with an installed model, 
 
 Cut the tool budget to one. Check that every citation still refers to a page the agent actually read.
 
-[Read the documentation · MDN · Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
+[Read the documentation · MDN · Limiting the reading list with Array.slice](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice)
 
 ## Before shipping
 

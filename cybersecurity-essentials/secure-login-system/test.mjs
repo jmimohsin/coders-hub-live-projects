@@ -18,3 +18,15 @@ for (const passwordOK of [true, false])
     });
     assert.deepEqual(await run({ ...factors, attempts: 5 }), { result: "Wait", rotate: false });
   }
+
+// Missing verifier results and truthy strings must never create a session.
+const rejected = { result: "Try again", rotate: false };
+const verified = { passwordOK: true, secondFactorOK: true };
+assert.deepEqual(await run({ attempts: 0, passwordOK: false, secondFactorOK: true }), rejected);
+assert.deepEqual(await run({ attempts: 6, ...verified }), { result: "Wait", rotate: false });
+assert.deepEqual(await run({}), rejected);
+assert.deepEqual(await run(), rejected);
+assert.deepEqual(await run(verified), rejected);
+assert.deepEqual(await run({ attempts: -1, ...verified }), rejected);
+assert.deepEqual(await run({ attempts: 0, passwordOK: "false", secondFactorOK: true }), rejected);
+assert.deepEqual(await run({ attempts: 0, passwordOK: true }), rejected);

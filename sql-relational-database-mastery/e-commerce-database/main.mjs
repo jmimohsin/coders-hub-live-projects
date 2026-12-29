@@ -6,6 +6,11 @@ export async function run(input) {
   const paid = new Set(orders.filter((o) => o[1] === customer && o[2] === "paid").map((o) => o[0]));
   // Step 3 · Join lines
   const items = lines.filter(([id]) => paid.has(id));
+  // Unit price is the final price after discounts, in cents.
+  for (const [, qty, price] of items) {
+    if (!Number.isSafeInteger(qty) || qty < 1 || !Number.isSafeInteger(price) || price < 0)
+      throw new RangeError("Use positive whole quantities and nonnegative whole cents.");
+  }
   // Step 4 · Receipt total
   return {
     result: items.reduce((n, [, qty, price]) => n + qty * price, 0),

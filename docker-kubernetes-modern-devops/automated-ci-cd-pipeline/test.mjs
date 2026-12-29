@@ -14,3 +14,14 @@ for (const change of [{ passed: false }, { tested: "b" }, { tested: "b", approve
 }
 assert.deepEqual(await run({ ...candidate, approved: null }), { result: "Await approval" });
 assert.deepEqual(await run(candidate), { result: "Promote", artifact: "a" });
+
+// Even matching IDs cannot promote an unnamed artifact or a failed build.
+assert.deepEqual(await run({ ...candidate, approved: "previous" }), { result: "Await approval" });
+assert.deepEqual(await run({ ...candidate, passed: false }), { result: "Blocked" });
+assert.deepEqual(await run({ ...candidate, passed: "false" }), { result: "Blocked" });
+assert.deepEqual(await run({}), { result: "Blocked" });
+for (const id of ["", "   ", null, undefined]) {
+  assert.deepEqual(await run({ build: id, tested: id, approved: id, passed: true }), {
+    result: "Blocked",
+  });
+}

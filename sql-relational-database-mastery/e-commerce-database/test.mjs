@@ -30,3 +30,33 @@ assert.deepEqual(await run({ customer: "Ada", orders: [], lines: [] }), {
   lines: 0,
 });
 assert.equal((await run({ customer: "Ada", orders, lines: [[999, 1, 300]] })).result, 0);
+
+// Each entry represents a distinct receipt line, even at an identical price.
+const total = (lines) => run({ customer: "Ada", orders, lines });
+assert.deepEqual(
+  await total([
+    [1, 1, 25],
+    [1, 1, 25],
+  ]),
+  { result: 50, orders: 1, lines: 2 },
+);
+assert.deepEqual(await total([[1, 1, 0]]), { result: 0, orders: 1, lines: 1 });
+assert.equal((await total([[1, 10, 1]])).result, 10);
+assert.equal(
+  (
+    await total([
+      [1, 2, 75],
+      [1, 1, 0],
+    ])
+  ).result,
+  150,
+);
+for (const [qty, price] of [
+  [0, 1],
+  [-1, 5],
+  [1.5, 5],
+  [1, -1],
+  [1, 0.5],
+]) {
+  await assert.rejects(total([[1, qty, price]]), RangeError);
+}

@@ -1,7 +1,9 @@
 // Automated CI/CD Pipeline · local training example
 export async function run(input) {
   // Step 1 · Build ID
-  const { build, tested, passed, approved } = input;
+  const { build, tested, passed, approved } = input ?? {};
+  if (typeof build !== "string" || !build.trim() || typeof passed !== "boolean")
+    return { result: "Blocked" };
   // Step 2 · Run tests
   if (!passed || tested !== build) return { result: "Blocked" };
   // Step 3 · Review release

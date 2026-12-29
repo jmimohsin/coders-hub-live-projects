@@ -1,4 +1,6 @@
 {
+  "time": 20,
+  "level": "Beginner",
   "chapter": [
     3,
     6
@@ -33,8 +35,8 @@
     "The third note also covers solar. How many solar citations after three reads?"
   ],
   "reference": {
-    "label": "MDN · Set",
-    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+    "label": "MDN · Limiting the reading list with Array.slice",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/slice",
     "experiment": "Cut the tool budget to one. Check that every citation still refers to a page the agent actually read."
   }
 }
