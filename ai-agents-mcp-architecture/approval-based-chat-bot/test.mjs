@@ -6,3 +6,15 @@ for (const [name, input, expected] of examples) {
   assert.equal(output.result, expected, name);
   console.log(name, output);
 }
+
+// Approval covers one exact draft and cannot be replayed.
+const draft = { to: "Jo", text: "Ready" };
+const request = { draft, approved: { ...draft }, used: false };
+assert.deepEqual(await run(request), { result: "Queued", outbox: [draft] });
+for (const change of [{ text: "Changed" }, { to: "Lin" }]) {
+  assert.deepEqual(await run({ ...request, draft: { ...draft, ...change } }), {
+    result: "Review changes",
+  });
+}
+assert.deepEqual(await run({ ...request, used: true }), { result: "Needs approval" });
+assert.deepEqual(await run({ ...request, approved: null }), { result: "Needs approval" });
