@@ -13,12 +13,12 @@
   "notes": [
     "Keep each page separate so the citation survives extraction.",
     "Normalize case and split on word boundaries. Count repeated terms once.",
-    "Score a page by the distinct question terms it contains.",
+    "Score each page or chunk by distinct query terms. Keep the first match on ties.",
     "Abstain on zero overlap. The winning passage is a quote, not a generated answer."
   ],
-  "good": "b.score-a.score",
-  "bad": "a.score-b.score",
-  "reason": "Rank the strongest match first.",
+  "good": "score > best.score",
+  "bad": "score < best.score",
+  "reason": "Replace the best passage only if the new score is higher.",
   "design": [
     "Which input needs OCR first?",
     "A scanned page without text",

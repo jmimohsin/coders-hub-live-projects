@@ -4,6 +4,8 @@ Implement the authorization layer of a REST API. Compare anonymous, authenticate
 
 [Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/java-spring-boot-enterprise/projects/authentication-rest-api)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`Main.java`](./Main.java)
 
 Run java Main.java with JDK 17 or newer. The self-test starts a temporary loopback HTTP server, checks 401, 403 and 200 with synthetic bearer sessions, then shuts down. This is an authorization fixture, not a public identity provider.
+
+## Before shipping
+
+- [ ] Check anonymous and expired sessions separately from forbidden roles.
+- [ ] Test that missing routes return 404 for authenticated requests.
 
 ## Related lessons
 

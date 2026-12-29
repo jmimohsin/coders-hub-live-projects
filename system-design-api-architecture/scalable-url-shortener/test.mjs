@@ -25,3 +25,16 @@ assert.deepEqual(await run({ key: "go", links, now: 5 }), {
   rejected: ["go", "bad"],
 });
 assert.equal((await run({ key: "go", links: [], now: 0 })).result, 404);
+
+// A bad first claim must not reserve the alias. An HTTPS target can still win.
+const recovered = await run({
+  key: "go",
+  now: 0,
+  links: [
+    ["go", "http://example.org", 9],
+    ["go", original, 2],
+  ],
+});
+assert.equal(recovered.location, original);
+assert.deepEqual(recovered.rejected, ["go"]);
+assert.equal((await run({ key: "go", links, now: 11 })).location, null);

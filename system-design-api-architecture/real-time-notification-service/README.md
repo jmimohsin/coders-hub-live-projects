@@ -4,6 +4,8 @@ Replay missed notifications after reconnecting and collapse duplicate deliveries
 
 [Course](https://coders-hub.com/courses/system-design-api-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/system-design-api-architecture/projects/real-time-notification-service)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`server.mjs`](./server.mjs)
 
 Run node server.mjs and open the printed loopback URL. The server streams ordered notifications as server-sent events, closing after the last message.
+
+## Before shipping
+
+- [ ] Persist a cursor per recipient after delivery.
+- [ ] Test reconnects with duplicate and out-of-order events.
 
 ## Related lessons
 

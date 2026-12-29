@@ -7,7 +7,12 @@ export async function run(input) {
   // Step 3 · Count exits
   const lost = base.filter(([, end]) => end === month + 1).length;
   // Step 4 · Churn rate
+  const retention = Array.from(
+    { length: 4 },
+    (_, i) => base.filter(([, end]) => end === null || end > month + i).length,
+  );
   return {
+    retention,
     result: base.length ? Math.round((100 * lost) / base.length) + "%" : "No cohort",
     opening: base.length,
     lost,

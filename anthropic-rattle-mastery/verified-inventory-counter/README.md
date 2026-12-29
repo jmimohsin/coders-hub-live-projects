@@ -4,6 +4,8 @@ Check that stock stays within byte bounds after every accepted adjustment and re
 
 [Course](https://coders-hub.com/courses/anthropic-rattle-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/anthropic-rattle-mastery/projects/verified-inventory-counter)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`contract.rt`](./contract.rt) · [`verify.mjs`](./verify.mjs)
 
 Run node verify.mjs to check every starting byte and every delta between −255 and 255. This is bounded model testing, not a machine-checked Rattle proof. Use contract.rt as an unverified specification exercise in a Rattle crate. Compare its clauses with the finite checks. See the [Rattle contract reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts).
+
+## Before shipping
+
+- [ ] Record rejected adjustments with their starting inventory.
+- [ ] Reconcile the closing count against accepted changes only.
 
 ## Related lessons
 

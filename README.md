@@ -1,6 +1,8 @@
 # Coders Hub Live Projects
 
-**48 hands-on projects · 16 free courses · 3 projects per course**
+**3 Full Projects · 45 Interactive Labs · 16 free courses**
+
+[Browse all 48 practice projects](https://coders-hub.com/projects) by course or format. Full Projects include a Python build with setup instructions. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
 
 Pick a project, run its smallest working example, then change one input and see whether the tests still pass. Each folder stands on its own and links back to the [Coders Hub courses](https://coders-hub.com/courses) that teach the underlying ideas.
 
@@ -19,7 +21,7 @@ You can get a single project without cloning this repository or downloading the 
 Try it with the Telegram Alert Bot. Use the copy button in the corner of this block.
 
 ```text
-https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python/telegram-alert-bot
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python-mastery/telegram-alert-bot
 ```
 
 This repository is public. Leave the token field empty. A project URL contains `/tree/main/` and ends with the folder name. A link containing `/blob/` points to just one file.
@@ -28,10 +30,10 @@ This repository is public. Leave the token field empty. A project URL contains `
 
 | If you want to… | Start here | What you need |
 | :--- | :--- | :--- |
-| Build a bot without creating an account | [Telegram Alert Bot](./python/telegram-alert-bot) | Python 3.11+ |
+| Build a bot without creating an account | [Telegram Alert Bot](./python-mastery/telegram-alert-bot) | Python 3.11+ |
 | See an algorithm make a decision | [Interactive Route Planner](./dsa-coding-interview-prep/interactive-route-planner) | Node.js 22+ |
 | Practice database transactions | [Inventory Management System](./sql-relational-database-mastery/inventory-management-system) | SQLite for the SQL script |
-| Diagnose a flaky UI | [Playwright Browser Automation](./python/playwright-browser-automation) | Python 3.11+, Playwright and Chromium |
+| Diagnose a flaky UI | [Playwright Browser Automation](./python-mastery/playwright-browser-automation) | Python 3.11+, Playwright and Chromium |
 
 ### Python projects
 
@@ -44,9 +46,9 @@ python -m unittest -v
 
 The Telegram example reports one outage and one recovery. A repeated failure stays quiet. The Discord example changes a vote and shows the updated tally. Live bot connections require explicit setup and the `--live` flag.
 
-For Playwright, follow the [browser setup](./python/playwright-browser-automation#run-from-this-directory) first. Its checkout page is a local fixture.
+For Playwright, follow the [browser setup](./python-mastery/playwright-browser-automation#run-from-this-directory) first. Its checkout page is a local fixture.
 
-### All other courses
+### Interactive Labs
 
 The other 45 folders each contain a runnable JavaScript model of the core idea. From one folder, run the sample cases with Node.js 22 or newer.
 
@@ -54,12 +56,18 @@ The other 45 folders each contain a runnable JavaScript model of the core idea. 
 node test.mjs
 ```
 
+To replay your own inputs, copy the JSON from **Inspect or edit input** into a local file named `input.json` beside `main.mjs`. Use sample data and keep private files out of Git.
+
+```sh
+node --input-type=module -e "import { run } from './main.mjs'; import { readFileSync } from 'node:fs'; console.log(await run(JSON.parse(readFileSync('input.json','utf8'))))"
+```
+
 No npm installation or account is required for this command. For example, the [route planner](./dsa-coding-interview-prep/interactive-route-planner) finds a path costing **5** via B when the direct road costs **9**. Change the direct cost to **4** in `main.mjs`, predict the new route, then rerun the test. The failed assertion tells you which expected result needs review.
 
 | File | Purpose |
 | :--- | :--- |
 | `main.mjs` | The decision logic, inputs and expected results |
-| `test.mjs` | A local runner that checks the examples |
+| `test.mjs` | Local assertions for the examples, boundary cases and regressions |
 | `lesson.json` | The guided exercise, prediction prompts and repair hints used by Coders Hub |
 | Companion files | A second way to explore the project, such as a SQLite script, Java app, React component, HTML report generator or local server |
 | `README.md` | Setup, expected outputs, related lessons and an extension task |
@@ -74,9 +82,9 @@ Read the **Companion exercise** in each folder for additional dependencies. The 
 
 | Course | Project folder | What you’ll build or test |
 | :--- | :--- | :--- |
-| [Python Mastery](https://coders-hub.com/courses/python-mastery) | [Telegram Alert Bot](./python/telegram-alert-bot) | Send one alert per outage and another on recovery. |
-| [Python Mastery](https://coders-hub.com/courses/python-mastery) | [Discord Slash Command Bot](./python/discord-slash-command-bot) | Change a poll vote without counting the same voter twice. |
-| [Python Mastery](https://coders-hub.com/courses/python-mastery) | [Playwright Browser Automation](./python/playwright-browser-automation) | Test a checkout and inspect a failing browser trace. |
+| [Python Mastery](https://coders-hub.com/courses/python-mastery) | [Telegram Alert Bot](./python-mastery/telegram-alert-bot) | Send one alert per outage and another on recovery. |
+| [Python Mastery](https://coders-hub.com/courses/python-mastery) | [Discord Slash Command Bot](./python-mastery/discord-slash-command-bot) | Change a poll vote without counting the same voter twice. |
+| [Python Mastery](https://coders-hub.com/courses/python-mastery) | [Playwright Browser Automation](./python-mastery/playwright-browser-automation) | Test a checkout and inspect a failing browser trace. |
 | [Full-Stack React](https://coders-hub.com/courses/full-stack-react-internals) | [SaaS Admin Dashboard](./full-stack-react-internals/saas-admin-dashboard) | Calculate workspace seat usage. |
 | [Full-Stack React](https://coders-hub.com/courses/full-stack-react-internals) | [Real-Time Kanban Board](./full-stack-react-internals/real-time-kanban-board) | Ignore stale task moves across browser tabs. |
 | [Full-Stack React](https://coders-hub.com/courses/full-stack-react-internals) | [AI Chat Interface](./full-stack-react-internals/ai-chat-interface) | Stream a recorded reply and cancel obsolete work. |
@@ -156,8 +164,8 @@ Replace the last path with any project folder listed above.
 ```sh
 git clone --filter=blob:none --sparse https://github.com/jmimohsin/coders-hub-live-projects.git
 cd coders-hub-live-projects
-git sparse-checkout set python/telegram-alert-bot
-cd python/telegram-alert-bot
+git sparse-checkout set python-mastery/telegram-alert-bot
+cd python-mastery/telegram-alert-bot
 ```
 
 </details>

@@ -17,6 +17,8 @@ export async function run(input) {
           ? "Wrong answer"
           : "Pass",
     top,
+    retrieval: hit ? "Relevant passage found" : "Missing passage",
+    evidence: linked ? "Gold citation linked" : "No gold citation",
     correct: answer === expected,
   };
 }

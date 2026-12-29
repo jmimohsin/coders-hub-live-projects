@@ -20,3 +20,17 @@ class MonitorTest(unittest.TestCase):
         self.assertFalse(deliver(lambda: (429, {}), waits.append))
         self.assertEqual(len(waits), 3)
         self.assertFalse(deliver(lambda: (401, {}), waits.append))
+
+    def test_repeated_rate_limits_then_success(self):
+        replies = iter([(429, {"parameters": {"retry_after": 0}}),
+                        (429, {"parameters": {"retry_after": 9}}),
+                        (200, {"ok": True})])
+        waits = []
+        self.assertTrue(deliver(lambda: next(replies), waits.append))
+        self.assertEqual(waits, [1, 9])
+
+    def test_permanent_error_stops_retry(self):
+        replies = iter([(429, {}), (403, {})])
+        waits = []
+        self.assertFalse(deliver(lambda: next(replies), waits.append))
+        self.assertEqual(waits, [30])

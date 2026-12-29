@@ -4,6 +4,8 @@ Check a bounded ring buffer against a reference queue and track the physical slo
 
 [Course](https://coders-hub.com/courses/anthropic-rattle-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/anthropic-rattle-mastery/projects/memory-safe-ring-buffer)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`contract.rt`](./contract.rt) · [`verify.mjs`](./verify.mjs)
 
 Run node verify.mjs to explore every binary push/pop sequence up to eight operations at capacities one to four. This is bounded model testing, not a machine-checked Rattle proof. Use contract.rt as an unverified specification exercise in a Rattle crate. Compare its clauses with the finite checks. See the [Rattle contract reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts).
+
+## Before shipping
+
+- [ ] Compare every operation with a simple reference queue.
+- [ ] Test both wrap-around and overfill at capacity one.
 
 ## Related lessons
 

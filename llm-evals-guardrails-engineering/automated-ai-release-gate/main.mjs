@@ -7,7 +7,11 @@ export async function run(input) {
   // Step 3 · Find regressions
   const regressions = cases.filter(([before, after]) => before && !after).length;
   // Step 4 · Release verdict
-  return { result: regressions ? "Regression" : ms > 500 ? "Too slow" : "Ship", regressions, ms };
+  return {
+    result: regressions > (input.allowed ?? 0) ? "Regression" : ms > 500 ? "Too slow" : "Ship",
+    regressions,
+    ms,
+  };
 }
 
 // Step 5 · Check the examples

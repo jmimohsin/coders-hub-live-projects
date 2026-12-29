@@ -4,6 +4,8 @@ Implement a least-recently-used cache and trace exactly which key a read protect
 
 [Course](https://coders-hub.com/courses/dsa-coding-interview-prep) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/dsa-coding-interview-prep/projects/lru-cache-implementation)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all LRU Cache Implementation scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Before shipping
+
+- [ ] Replay a hot key between two cold requests.
+- [ ] Bound memory by value size as well as by key count.
 
 ## Related lessons
 

@@ -3,9 +3,15 @@ export async function run(input) {
   // Step 1 · Order feed
   const { orders, channel } = input;
   // Step 2 · Filter channel
-  const paid = orders.filter(([c, s]) => (channel === "all" || c === channel) && s === "paid");
+  const paid = orders.filter(
+    ([c, s]) =>
+      (channel === "all" || c === channel) && (s === "paid" || (input.includeVoid && s === "void")),
+  );
   // Step 3 · Net sales
-  const net = paid.reduce((n, [, , amount, refund]) => n + amount - refund, 0);
+  const net = paid.reduce(
+    (n, [, , amount, refund]) => n + amount - (input.ignoreRefunds ? 0 : refund),
+    0,
+  );
   // Step 4 · Order metrics
   return {
     result: net,

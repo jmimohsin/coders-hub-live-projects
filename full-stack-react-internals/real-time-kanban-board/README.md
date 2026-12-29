@@ -4,6 +4,8 @@ Apply live task movements to a Kanban board and ignore stale updates after recon
 
 [Course](https://coders-hub.com/courses/full-stack-react-internals) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/full-stack-react-internals/projects/real-time-kanban-board)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`App.jsx`](./App.jsx)
 
 In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Open two tabs on the same origin. Move a task in either tab to broadcast a revision. The sample uses in-memory updates and assumes a single writer at a time.
+
+## Before shipping
+
+- [ ] Persist the last server revision per card.
+- [ ] Test a rejected optimistic update during a reconnect.
 
 ## Related lessons
 

@@ -13,7 +13,16 @@ export async function run(input) {
     if (reasons.length) issues.push({ id, reasons });
   }
   // Step 4 · Quality report
-  return { result: issues.length, issues, accepted: input.rows.length - issues.length };
+  return {
+    result: issues.length,
+    issues,
+    accepted: input.rows.length - issues.length,
+    gate: !input.rows.length
+      ? "No data"
+      : issues.length > (input.tolerance ?? 0)
+        ? "Alert"
+        : "Pass",
+  };
 }
 
 // Step 5 · Check the examples

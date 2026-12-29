@@ -11,8 +11,12 @@ export async function run(input) {
   if (!variance) return { result: "No variation" };
   const slope = train.reduce((s, [a, p]) => s + (a - x) * (p - y), 0) / variance;
   // Step 4 · Estimate price
+  const baseline = Math.round(y + slope * (size - x));
+  const estimate = baseline + (input.location ?? 0) - (input.age ?? 0) * 2;
   return {
-    result: Math.round(y + slope * (size - x)),
+    result: estimate,
+    baseline,
+    residual: input.observed === undefined ? null : input.observed - estimate,
     slope,
     extrapolated: train.every(([a]) => a < size) || train.every(([a]) => a > size),
   };

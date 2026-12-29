@@ -4,6 +4,8 @@ Generate a grayscale thumbnail from an object event and prevent output files fro
 
 [Course](https://coders-hub.com/courses/aws-cloud-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/aws-cloud-architecture/projects/serverless-image-processor)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`handler.py`](./handler.py)
 
 For an AWS Lambda adapter package Pillow and boto3 with handler.py. Configure an incoming/ S3 event and restrict read and write permissions to the corresponding prefixes. The browser uses a pixel matrix. This adapter decodes actual PNGs.
+
+## Before shipping
+
+- [ ] Keep output prefixes outside the input trigger.
+- [ ] Enforce decoded image limits before allocating a thumbnail.
 
 ## Related lessons
 

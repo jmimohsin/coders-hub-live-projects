@@ -6,3 +6,23 @@ for (const [name, input, expected] of examples) {
   assert.equal(output.result, expected, name);
   console.log(name, output);
 }
+
+// Regression case · New members are missing on their start month and expired accounts linger. Repair both membership boundaries.
+const base = examples[0][1];
+const check1 = await run({ ...structuredClone(base), month: 0 });
+assert.equal(check1.result, "No cohort");
+const check2 = await run({ ...structuredClone(base), month: 3 });
+assert.equal(check2.result, "0%");
+assert.deepEqual(check2.opening, 2);
+const check3 = await run({ ...structuredClone(base), month: 2 });
+assert.equal(check3.result, "50%");
+assert.deepEqual(check3.retention, [2, 1, 1, 1]);
+const check4 = await run({
+  ...structuredClone(base),
+  members: [
+    [2, null],
+    [1, 2],
+  ],
+});
+assert.equal(check4.result, "0%");
+assert.deepEqual(check4.opening, 1);

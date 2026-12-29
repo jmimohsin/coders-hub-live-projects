@@ -4,6 +4,8 @@ Build a prefix trie for autocomplete and rank matching words by frequency.
 
 [Course](https://coders-hub.com/courses/dsa-coding-interview-prep) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/dsa-coding-interview-prep/projects/autocomplete-search-engine)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Autocomplete Search Engine scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Before shipping
+
+- [ ] Test equal frequencies with the intended locale.
+- [ ] Cap suggestions and measure latency with realistic prefixes.
 
 ## Related lessons
 

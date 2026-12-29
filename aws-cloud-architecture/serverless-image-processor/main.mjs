@@ -5,6 +5,9 @@ export async function run(input) {
   // Step 2 · Check prefix
   if (!key.startsWith("incoming/")) return { result: "Skipped" };
   // Step 3 · Sample pixels
+  if (!/\.(pgm|png|jpe?g)$/i.test(key)) return { result: "Unsupported" };
+  if (!pixels.length || !pixels[0].length || pixels.some((row) => row.length !== pixels[0].length))
+    return { result: "Invalid grid" };
   const half = (rows) => rows.filter((_, i) => i % 2 === 0);
   const image = half(pixels).map(half);
   // Step 4 · Write preview

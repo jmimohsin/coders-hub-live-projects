@@ -4,6 +4,8 @@ Reconstruct monthly recurring revenue from contracts, including annual billing a
 
 [Course](https://coders-hub.com/courses/sql-relational-database-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/sql-relational-database-mastery/projects/subscription-revenue-analytics)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`project.sql`](./project.sql)
 
 Open project.sql in a fresh SQLite database and run it as a script. Check the monthly totals of 30, 40, 40 and 10, then inspect each change.
+
+## Before shipping
+
+- [ ] Compare recurring revenue with invoiced cash separately.
+- [ ] Audit cancellations and upgrades at the end of each billing interval.
 
 ## Related lessons
 

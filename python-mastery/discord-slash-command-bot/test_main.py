@@ -14,3 +14,10 @@ class PollTest(unittest.TestCase):
     def test_unknown_button(self):
         with self.assertRaises(ValueError):
             Ballot().record(2, "Maybe")
+
+    def test_invalid_choice_preserves_existing_vote(self):
+        poll = Ballot()
+        poll.record(1, "No")
+        with self.assertRaises(ValueError):
+            poll.record(1, "")
+        self.assertEqual(poll.summary(), "Yes 0 | No 1")

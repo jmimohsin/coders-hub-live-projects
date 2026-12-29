@@ -4,6 +4,8 @@ Forecast month-end spend from daily costs and send a single alert per budget per
 
 [Course](https://coders-hub.com/courses/aws-cloud-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/aws-cloud-architecture/projects/cloud-cost-alert-system)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`handler.mjs`](./handler.mjs)
 
 Use handler.mjs beside main.mjs in a Node.js Lambda. Invoke with a daily-cost example and pass the returned alert to a separate notification step. Persist the sent flag by budget period after delivery.
+
+## Before shipping
+
+- [ ] Mark missing billing data separately from zero spend.
+- [ ] Deduplicate alerts by account and budget period.
 
 ## Related lessons
 

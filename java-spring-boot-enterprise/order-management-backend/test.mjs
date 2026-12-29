@@ -6,3 +6,15 @@ for (const [name, input, expected] of examples) {
   assert.equal(output.result, expected, name);
   console.log(name, output);
 }
+
+// Regression case · Paid cancellations skip refunds and rejected actions are recorded as accepted. Repair the transition and audit entry.
+const base = examples[0][1];
+const check1 = await run({ ...structuredClone(base), actions: [] });
+assert.equal(check1.result, "New");
+const check2 = await run({ ...structuredClone(base), actions: ["ship"] });
+assert.equal(check2.result, "New");
+assert.deepEqual(check2.history, [{ action: "ship", accepted: false }]);
+const check3 = await run({ ...structuredClone(base), actions: ["pay", "cancel", "cancel"] });
+assert.equal(check3.result, "Refund due");
+const check4 = await run({ ...structuredClone(base), actions: ["cancel", "ship"] });
+assert.equal(check4.result, "Cancelled");

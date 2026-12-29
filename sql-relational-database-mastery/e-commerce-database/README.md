@@ -4,6 +4,8 @@ Join orders and line items without counting cancelled purchases. Compare the res
 
 [Course](https://coders-hub.com/courses/sql-relational-database-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/sql-relational-database-mastery/projects/e-commerce-database)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`project.sql`](./project.sql)
 
 Open project.sql in a fresh SQLite database and run it as a script. Ada’s paid order totals 70 cents across two lines. Sam’s totals 80.
+
+## Before shipping
+
+- [ ] Reconcile the total against a receipt with two line items.
+- [ ] Verify that a customer with no orders still gets zero.
 
 ## Related lessons
 

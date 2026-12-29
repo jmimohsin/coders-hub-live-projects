@@ -3,13 +3,18 @@ export async function run(input) {
   // Step 1 · Board state
   const cards = new Map([["T1", { column: "To do", version: 0 }]]);
   // Step 2 · Incoming move
-  for (const [id, column, version] of input.moves) {
+  const moves = input.rejectLast ? input.moves.slice(0, -1) : input.moves;
+  for (const [id, column, version] of moves) {
     const old = cards.get(id);
     // Step 3 · Check revision
     if (!old || version > old.version) cards.set(id, { column, version });
   }
   // Step 4 · Render columns
-  return { result: cards.get("T1").column, board: Object.fromEntries(cards) };
+  return {
+    result: cards.get("T1").column,
+    board: Object.fromEntries(cards),
+    rolledBack: Boolean(input.rejectLast && input.moves.length),
+  };
 }
 
 // Step 5 · Check the examples

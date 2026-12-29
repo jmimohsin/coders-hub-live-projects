@@ -4,6 +4,8 @@ Build a delivery pipeline that tests one immutable artifact before promoting it 
 
 [Course](https://coders-hub.com/courses/docker-kubernetes-modern-devops) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/docker-kubernetes-modern-devops/projects/automated-ci-cd-pipeline)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`pipeline.yml`](./pipeline.yml)
 
 Copy pipeline.yml into .github/workflows in a standalone repository with the two scripts at its root. Run manually to test and package the checked revision. Production promotion stays disabled.
+
+## Before shipping
+
+- [ ] Bind tests and approvals to the same artifact digest.
+- [ ] Rehearse a rollback with a previously approved build.
 
 ## Related lessons
 

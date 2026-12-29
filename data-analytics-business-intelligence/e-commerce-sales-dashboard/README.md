@@ -4,6 +4,8 @@ Build a sales dashboard that reconciles paid orders and refunds by channel. All 
 
 [Course](https://coders-hub.com/courses/data-analytics-business-intelligence) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/data-analytics-business-intelligence/projects/e-commerce-sales-dashboard)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all E-commerce Sales Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Before shipping
+
+- [ ] Reconcile refunds against settled orders.
+- [ ] Compare channel totals with the consolidated report.
 
 ## Related lessons
 

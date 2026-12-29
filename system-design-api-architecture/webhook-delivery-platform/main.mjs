@@ -9,11 +9,16 @@ export async function run(input) {
     // Step 3 · Retry budget
     if (status !== 429 && status < 500) return { result: "Rejected", event, delays };
     if (delays.length === 2) break;
-    delays.push(2 ** delays.length);
+    delays.push((input.baseDelay ?? 1) * 2 ** delays.length);
   }
   // Step 4 · Final queue
   return {
-    result: delays.length === 2 && statuses.length >= 3 ? "Dead letter" : "Retry pending",
+    result:
+      delays.length === 2 && statuses.length >= 3
+        ? input.deadLetter === false
+          ? "Exhausted"
+          : "Dead letter"
+        : "Retry pending",
     event,
     delays,
   };

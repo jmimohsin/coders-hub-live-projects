@@ -4,15 +4,17 @@ Build a /poll command that lets teammates change their minds without counting an
 
 [Python Mastery](https://coders-hub.com/courses/python-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the full project on Coders Hub](https://coders-hub.com/courses/python-mastery/projects/discord-slash-command-bot)
+
 ## Download just this project
 
 Copy this folder URL.
 
 ```text
-https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python/discord-slash-command-bot
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python-mastery/discord-slash-command-bot
 ```
 
-Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `python/discord-slash-command-bot`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
+Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `python-mastery/discord-slash-command-bot`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
 ## How it works
 
@@ -43,6 +45,10 @@ Keep one gateway client running. This poll uses no message content intent and su
 Keep tokens out of source, screenshots and logs. If startup fails, verify the environment variable names and permissions without printing credentials. Rotate any exposed token.
 
 [Official reference](https://discord.com/developers/docs/interactions/receiving-and-responding)
+
+### Verify the command before inviting testers
+
+Check the bot and applications.commands scopes in a test server. Confirm the bot can see the intended channel and send messages there. Defer the interaction before slow work, then edit the original response. Compare an immediate response with a delayed acknowledgement in the browser lab. See [Discord interaction responses](https://docs.discord.com/developers/interactions/receiving-and-responding).
 
 ## Related lessons
 

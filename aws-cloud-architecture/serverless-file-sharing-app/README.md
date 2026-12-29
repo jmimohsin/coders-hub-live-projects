@@ -4,6 +4,8 @@ Model a private file-sharing endpoint that issues short-lived download grants on
 
 [Course](https://coders-hub.com/courses/aws-cloud-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/aws-cloud-architecture/projects/serverless-file-sharing-app)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`handler.py`](./handler.py)
 
 Use handler.py only behind an API Gateway JWT authorizer in a test account. Configure BUCKET and GRANT_TABLE, restrict the function to read the grants table and private objects, and store each grant under its id with reader, key and expires. Keep the returned URL private.
+
+## Before shipping
+
+- [ ] Verify the reader and object scope before signing.
+- [ ] Test the last valid second of a short grant.
 
 ## Related lessons
 

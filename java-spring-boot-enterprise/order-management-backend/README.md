@@ -4,6 +4,8 @@ Process order events with a state machine that prevents shipment before payment 
 
 [Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/java-spring-boot-enterprise/projects/order-management-backend)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`Main.java`](./Main.java)
 
 Run java Main.java with JDK 17 or newer. Run the transition tests, then add a legal refund event to the enum and the transition table.
+
+## Before shipping
+
+- [ ] Persist each order transition and its audit entry together.
+- [ ] Retry cancellation after a refund and inspect the ledger.
 
 ## Related lessons
 

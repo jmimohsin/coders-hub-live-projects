@@ -4,6 +4,8 @@ Generate a weekly KPI bulletin that distinguishes a missed target from missing o
 
 [Course](https://coders-hub.com/courses/data-analytics-business-intelligence) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/data-analytics-business-intelligence/projects/automated-kpi-reporting)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Automated KPI Reporting scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Before shipping
+
+- [ ] Publish an explicit freshness timestamp.
+- [ ] Keep incomplete periods out of the trend comparison.
 
 ## Related lessons
 

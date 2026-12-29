@@ -4,15 +4,17 @@ Monitor a health URL and send one Telegram alert when it fails and another when 
 
 [Python Mastery](https://coders-hub.com/courses/python-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the full project on Coders Hub](https://coders-hub.com/courses/python-mastery/projects/telegram-alert-bot)
+
 ## Download just this project
 
 Copy this folder URL.
 
 ```text
-https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python/telegram-alert-bot
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python-mastery/telegram-alert-bot
 ```
 
-Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `python/telegram-alert-bot`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
+Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `python-mastery/telegram-alert-bot`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
 ## How it works
 
@@ -43,6 +45,12 @@ Run a single worker with persistent storage for monitor-state.json. Each check w
 Keep tokens out of source, screenshots and logs. If startup fails, verify the environment variable names and permissions without printing credentials. Rotate any exposed token.
 
 [Official reference](https://core.telegram.org/bots/api#sendmessage)
+
+### Check the retry budget
+
+Use [the environment template](./.env.example) as a private checklist. The script reads environment variables and does not load this file automatically. Never put real tokens into the tracked example.
+
+Run `python -m unittest -v` to replay two rate limits followed by success. The fake clock records each requested wait. A permanent error stops the loop. [Telegram response parameters](https://core.telegram.org/bots/api#responseparameters) explain the retry field.
 
 ## Related lessons
 

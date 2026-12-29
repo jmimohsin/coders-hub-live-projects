@@ -4,6 +4,8 @@ Build a short-link registry with collision handling and expiring redirects.
 
 [Course](https://coders-hub.com/courses/system-design-api-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/system-design-api-architecture/projects/scalable-url-shortener)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`server.mjs`](./server.mjs)
 
 Run node server.mjs and open the printed loopback URL. Choose a sample alias to preview its HTTP status and target. Redirects stay in preview mode.
+
+## Before shipping
+
+- [ ] Check destination protocols on creation and on redirect.
+- [ ] Expire cached redirects no later than the link itself.
 
 ## Related lessons
 

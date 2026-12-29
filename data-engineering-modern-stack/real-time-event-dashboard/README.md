@@ -4,6 +4,8 @@ Count distinct events inside a live time window. Compare late arrivals with dupl
 
 [Course](https://coders-hub.com/courses/data-engineering-modern-stack) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/data-engineering-modern-stack/projects/real-time-event-dashboard)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Real-Time Event Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Before shipping
+
+- [ ] Record event time separately from ingestion time.
+- [ ] Test a replay that straddles consecutive windows.
 
 ## Related lessons
 

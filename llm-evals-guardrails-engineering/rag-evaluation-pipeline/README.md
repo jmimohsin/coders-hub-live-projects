@@ -4,6 +4,8 @@ Separate retrieval failures from unsupported citations in a small RAG evaluation
 
 [Course](https://coders-hub.com/courses/llm-evals-guardrails-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/llm-evals-guardrails-engineering/projects/rag-evaluation-pipeline)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all RAG Evaluation Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Before shipping
+
+- [ ] Track retrieval failures separately from unsupported answers.
+- [ ] Read cited passages to check that they actually support each claim.
 
 ## Related lessons
 

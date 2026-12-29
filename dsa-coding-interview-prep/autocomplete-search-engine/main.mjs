@@ -16,7 +16,11 @@ export async function run(input) {
   for (const ch of input.prefix.toLowerCase()) node = node?.next.get(ch);
   // Step 4 · Rank matches
   const hits = (node?.hits ?? []).sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
-  return { result: hits[0]?.word ?? "No match", suggestions: hits.slice(0, 3) };
+  return {
+    result: hits[0]?.word ?? "No match",
+    suggestions: hits.slice(0, input.k ?? 3),
+    depth: [...input.prefix].length,
+  };
 }
 
 // Step 5 · Check the examples

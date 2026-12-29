@@ -4,6 +4,8 @@ Assemble a streaming chat reply from recorded token events. Stop cancelled reque
 
 [Course](https://coders-hub.com/courses/full-stack-react-internals) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/full-stack-react-internals/projects/ai-chat-interface)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`App.jsx`](./App.jsx)
 
 In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Start and cancel a recorded stream, then begin another turn. The delay simulates token arrival without an AI service.
+
+## Before shipping
+
+- [ ] Cancel a slow request and retry before its final chunk arrives.
+- [ ] Check that retries cannot duplicate a submitted message.
 
 ## Related lessons
 

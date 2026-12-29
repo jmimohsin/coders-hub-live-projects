@@ -6,3 +6,28 @@ for (const [name, input, expected] of examples) {
   assert.equal(output.result, expected, name);
   console.log(name, output);
 }
+
+// Regression case · Age zero raises an issue and duplicate IDs are missed. Restore the lower bound and duplicate check.
+const base = examples[0][1];
+const check1 = await run({ ...structuredClone(base), rows: [] });
+assert.equal(check1.result, 0);
+assert.deepEqual(check1.gate, "No data");
+const check2 = await run({
+  ...structuredClone(base),
+  rows: [
+    ["a", 0],
+    ["a", 1],
+  ],
+});
+assert.equal(check2.result, 1);
+assert.deepEqual(check2.gate, "Alert");
+const check3 = await run({
+  ...structuredClone(base),
+  rows: [
+    ["a", null],
+    ["b", "7"],
+  ],
+  tolerance: 2,
+});
+assert.equal(check3.result, 2);
+assert.deepEqual(check3.gate, "Pass");

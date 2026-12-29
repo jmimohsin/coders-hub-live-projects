@@ -4,6 +4,8 @@ Compose a local lookup, price calculator and quote writer. Stop when a tool fail
 
 [Course](https://coders-hub.com/courses/ai-agents-mcp-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/ai-agents-mcp-architecture/projects/multi-tool-workflow-assistant)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`assistant.mjs`](./assistant.mjs)
 
 Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
+
+## Before shipping
+
+- [ ] Record every attempted tool in the budget.
+- [ ] Stop instead of issuing a partial quote when a lookup fails.
 
 ## Related lessons
 

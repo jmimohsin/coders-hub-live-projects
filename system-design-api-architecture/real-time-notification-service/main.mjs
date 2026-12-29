@@ -3,6 +3,7 @@ export async function run(input) {
   // Step 1 · Event stream
   const { events, user, after } = input;
   // Step 2 · Select inbox
+  const channels = [input.email ? "Email" : null, input.push ? "Push" : null].filter(Boolean);
   const inbox = events.filter((e) => e[1] === user);
   // Step 3 · Resume cursor
   const fresh = inbox.filter(([seq]) => seq > after).sort((a, b) => a[0] - b[0]);
@@ -10,6 +11,9 @@ export async function run(input) {
   const unique = new Map(fresh.map(([seq, , text]) => [seq, text]));
   return {
     result: unique.size,
+    deliveries: [...unique.keys()].flatMap((seq) =>
+      channels.map((channel) => channel + " #" + seq),
+    ),
     messages: [...unique.values()],
     cursor: fresh.at(-1)?.[0] ?? after,
   };

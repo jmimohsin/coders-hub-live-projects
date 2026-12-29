@@ -4,6 +4,8 @@ Replay webhook delivery attempts and separate temporary failures from permanent 
 
 [Course](https://coders-hub.com/courses/system-design-api-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/system-design-api-architecture/projects/webhook-delivery-platform)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`server.mjs`](./server.mjs)
 
 Run node server.mjs and open the printed loopback URL. The sender posts to a loopback receiver that fails twice before accepting the event. Observe the retry delays.
+
+## Before shipping
+
+- [ ] Keep the event ID stable across attempts.
+- [ ] Replay an exhausted event against an idempotent receiver.
 
 ## Related lessons
 

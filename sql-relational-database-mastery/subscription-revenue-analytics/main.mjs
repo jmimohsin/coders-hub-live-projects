@@ -5,9 +5,21 @@ export async function run(input) {
   // Step 2 · Active window
   const active = contracts.filter(([start, end]) => month >= start && month < end);
   // Step 3 · Normalize fees
-  const fees = active.map(([, , price, months]) => price / months);
+  const fees = active.map(([, , price, months], i) => {
+    const monthly = price / months;
+    if (i !== 0) return monthly;
+    if (input.change === "Churn") return 0;
+    return monthly * (input.change === "Upgrade" ? 2 : input.change === "Downgrade" ? 0.5 : 1);
+  });
+  const before = active.reduce((total, [, , price, months]) => total + price / months, 0);
+  const after = fees.reduce((a, b) => a + b, 0);
   // Step 4 · Monthly revenue
-  return { result: Math.round(fees.reduce((a, b) => a + b, 0)), active: fees.length, fees };
+  return {
+    result: Math.round(after),
+    delta: after - before,
+    active: fees.filter((v) => v > 0).length,
+    fees,
+  };
 }
 
 // Step 5 · Check the examples

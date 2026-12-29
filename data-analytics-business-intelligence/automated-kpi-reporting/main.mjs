@@ -3,6 +3,7 @@ export async function run(input) {
   // Step 1 · Daily counts
   const { daily, goal } = input;
   // Step 2 · Validate week
+  if ((input.hoursOld ?? 0) > 24) return { result: "Stale" };
   if (daily.length !== 7 || !daily.every(Number.isFinite)) return { result: "Incomplete" };
   // Step 3 · Compare target
   const total = daily.reduce((a, b) => a + b, 0),

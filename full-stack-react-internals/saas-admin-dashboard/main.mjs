@@ -7,11 +7,22 @@ export async function run(input) {
   // Step 3 · Active seats
   const used = visible.filter(([, state]) => state === "active").length;
   // Step 4 · Seat balance
+  const roles = { Jo: "Admin", Ali: "Member", Lin: "Member", Tia: "Admin" };
+  const matches = visible.filter(
+    ([, , name]) =>
+      (!input.role || input.role === "All" || roles[name] === input.role) &&
+      name.toLowerCase().includes((input.search ?? "").toLowerCase()),
+  );
+  const size = input.pageSize ?? 2;
+  const pages = Math.ceil(matches.length / size);
+  const page = Math.min(input.page ?? 1, Math.max(1, pages));
   return {
     result: Math.max(0, limit - used),
     used,
     overage: Math.max(0, used - limit),
-    members: visible.map((row) => row[2]),
+    page: pages ? page : 0,
+    pages,
+    members: matches.slice((page - 1) * size, page * size).map((row) => row[2]),
   };
 }
 

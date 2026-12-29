@@ -5,6 +5,7 @@ export async function run(input) {
   const n = spec.replicas;
   // Step 2 · Check freshness
   if (status.observedGeneration !== generation) return { result: "Pending" };
+  if (input.paused) return { result: "Paused", desired: n, available: status.availableReplicas };
   // Step 3 · Replica counts
   const ready =
     status.updatedReplicas === n && status.availableReplicas === n && status.replicas === n;

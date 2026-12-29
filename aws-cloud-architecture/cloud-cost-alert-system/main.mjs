@@ -8,7 +8,12 @@ export async function run(input) {
   // Step 3 · Check budget
   const over = forecast >= budget;
   // Step 4 · Alert decision
-  return { result: !over ? "Within budget" : sent ? "Suppressed" : "Alert", forecast, budget };
+  return {
+    result: !over ? "Within budget" : sent ? "Suppressed" : "Alert",
+    forecast,
+    budget,
+    spike: daily.length > 1 && daily.at(-1) > 2 * daily.at(-2),
+  };
 }
 
 // Step 5 · Check the examples

@@ -4,6 +4,8 @@ Build a private intake gate for plain-text uploads. Keep rejected files out of t
 
 [Course](https://coders-hub.com/courses/cybersecurity-essentials) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/cybersecurity-essentials/projects/secure-file-upload-service)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`quarantine.py`](./quarantine.py)
 
 Run python quarantine.py in a private directory. The test stores sample text under a random name, rejects non-text data and cleans up its temporary directory. This is a quarantine stage only.
+
+## Before shipping
+
+- [ ] Enforce limits before buffering content.
+- [ ] Store quarantined objects under generated identifiers outside public paths.
 
 ## Related lessons
 

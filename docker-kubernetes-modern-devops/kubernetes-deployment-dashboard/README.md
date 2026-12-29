@@ -4,6 +4,8 @@ Summarize Kubernetes deployment snapshots and distinguish old ready replicas fro
 
 [Course](https://coders-hub.com/courses/docker-kubernetes-modern-devops) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/docker-kubernetes-modern-devops/projects/kubernetes-deployment-dashboard)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`dashboard.mjs`](./dashboard.mjs)
 
 Run node dashboard.mjs with the example fixtures or pass a saved DeploymentList file as the first argument. Only use sanitized local exports.
+
+## Before shipping
+
+- [ ] Wait for the controller to observe the requested revision.
+- [ ] Watch unavailable replicas and rehearse rollback.
 
 ## Related lessons
 

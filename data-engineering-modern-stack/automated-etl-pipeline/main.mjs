@@ -14,6 +14,7 @@ export async function run(input) {
     warehouse.set(id, Math.round(Number(value) * 100));
   }
   // Step 4 · Reconcile
+  if (input.atomic && rejects.length) return { result: "Rolled back", records: 0, rejects };
   return {
     result: [...warehouse.values()].reduce((a, b) => a + b, 0),
     records: warehouse.size,

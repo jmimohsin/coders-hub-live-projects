@@ -4,6 +4,8 @@ Build the session decision for a login flow using synthetic verifier outcomes an
 
 [Course](https://coders-hub.com/courses/cybersecurity-essentials) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/cybersecurity-essentials/projects/secure-login-system)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`login.py`](./login.py)
 
 Run python login.py in an environment with argon2-cffi installed. This standalone example uses a randomly generated test password, a simulated second factor and an in-memory session. Do not use the demo as a public authentication service.
+
+## Before shipping
+
+- [ ] Test cooldown expiry using a controlled clock.
+- [ ] Invalidate the old session after authentication and verify that it stays invalid.
 
 ## Related lessons
 

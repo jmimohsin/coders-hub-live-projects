@@ -6,14 +6,22 @@ export async function run(input) {
   const words = (s) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
   const keys = [...words(question)].filter((w) => w.length > 2);
   // Step 3 · Rank pages
-  const hits = pages
-    .map((text, i) => {
+  const width = input.chunkWords;
+  let best;
+  for (const [i, page] of pages.entries()) {
+    const tokens = page.match(/\S+/gu) ?? [];
+    const chunks = [];
+    if (Number.isSafeInteger(width) && width > 0) {
+      for (let start = 0; start < tokens.length; start += width)
+        chunks.push(tokens.slice(start, start + width).join(" "));
+    } else chunks.push(page);
+    for (const text of chunks) {
       const bag = words(text);
-      return { page: i + 1, text, score: keys.filter((k) => bag.has(k)).length };
-    })
-    .sort((a, b) => b.score - a.score);
+      const score = keys.filter((k) => bag.has(k)).length;
+      if (!best || score > best.score) best = { page: i + 1, text, score };
+    }
+  }
   // Step 4 · Cite evidence
-  const best = hits[0];
   return best?.score
     ? { result: "Page " + best.page, quote: best.text, matches: best.score }
     : { result: "No evidence" };

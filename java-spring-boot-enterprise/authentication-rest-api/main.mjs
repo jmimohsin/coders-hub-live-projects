@@ -8,7 +8,7 @@ export async function run(input) {
     ["demo-b", "admin"],
   ]);
   const role = sessions.get(session);
-  if (!role) return { result: 401 };
+  if (!role || (input.age ?? 0) >= 300) return { result: 401 };
   // Step 3 · Check role
   if (path === "/audit" && role !== "admin") return { result: 403 };
   // Step 4 · HTTP status

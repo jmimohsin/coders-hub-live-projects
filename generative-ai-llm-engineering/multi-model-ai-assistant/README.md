@@ -4,6 +4,8 @@ Route a request to the cheapest model that meets its context and latency limits.
 
 [Course](https://coders-hub.com/courses/generative-ai-llm-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/generative-ai-llm-engineering/projects/multi-model-ai-assistant)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`assistant.mjs`](./assistant.mjs)
 
 Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
+
+## Before shipping
+
+- [ ] Reserve context for the response as well as the prompt.
+- [ ] Measure observed latency before setting a service target.
 
 ## Related lessons
 

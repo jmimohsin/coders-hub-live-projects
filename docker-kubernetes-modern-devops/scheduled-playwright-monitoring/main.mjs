@@ -5,7 +5,8 @@ export async function run(input) {
     open = false;
   const alerts = [];
   // Step 2 · Failure streak
-  input.passes.forEach((pass, i) => {
+  input.passes.forEach((observed, i) => {
+    const pass = !input.selectorBroken && (observed || (input.retry && input.recoversAt === i));
     streak = pass ? 0 : streak + 1;
     // Step 3 · Open incident
     if (streak === 2) {

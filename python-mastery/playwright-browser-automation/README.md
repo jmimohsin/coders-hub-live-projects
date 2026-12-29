@@ -4,15 +4,17 @@ Test a local checkout in Chromium, survive a layout change and capture evidence 
 
 [Python Mastery](https://coders-hub.com/courses/python-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the full project on Coders Hub](https://coders-hub.com/courses/python-mastery/projects/playwright-browser-automation)
+
 ## Download just this project
 
 Copy this folder URL.
 
 ```text
-https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python/playwright-browser-automation
+https://github.com/jmimohsin/coders-hub-live-projects/tree/main/python-mastery/playwright-browser-automation
 ```
 
-Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `python/playwright-browser-automation`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
+Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `python-mastery/playwright-browser-automation`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
 ## How it works
 
@@ -45,7 +47,14 @@ In CI, install Chromium with its system dependencies, run the tests and keep fai
 
 If Chromium is missing, run the browser install command using the same virtual environment.
 
-[Official reference](https://playwright.dev/python/docs/intro)
+[Official reference](https://playwright.dev/python-mastery/docs/intro)
+
+### Diagnose a failed CI run
+
+1. Run `python main.py broken` and keep its nonzero exit status.
+2. Save `artifacts/failure.png` and `artifacts/trace.zip` from that run with restricted access and short retention.
+3. Run `python -m playwright show-trace artifacts/trace.zip`. In the [trace viewer](https://playwright.dev/python/docs/trace-viewer), compare the click snapshot with the failed status assertion. The receipt is pending even though the click succeeded.
+4. Rerun the wrapped fixture to confirm that changing the wrapper alone leaves the role locator intact.
 
 ## Related lessons
 

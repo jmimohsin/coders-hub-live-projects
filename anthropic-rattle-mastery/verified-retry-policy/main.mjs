@@ -11,7 +11,15 @@ export async function run(input) {
     // Step 4 · Check contract
     if (delay !== Math.min(cap, 2 * wait)) failures.push({ wait, delay });
   }
-  return { result: failures[0]?.wait ?? "Pass", violations: failures.length };
+  const probe = input.wait ?? 128;
+  const wide = probe * 2;
+  return {
+    wide,
+    byte: wide % 256,
+    selected: Math.min(cap, wrap ? wide % 256 : wide),
+    result: failures[0]?.wait ?? "Pass",
+    violations: failures.length,
+  };
 }
 
 // Step 5 · Check the examples

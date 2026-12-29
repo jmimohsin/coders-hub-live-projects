@@ -4,6 +4,8 @@ Check a capped retry policy across every 8-bit delay and exhibit a counterexampl
 
 [Course](https://coders-hub.com/courses/anthropic-rattle-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/anthropic-rattle-mastery/projects/verified-retry-policy)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`contract.rt`](./contract.rt) · [`verify.mjs`](./verify.mjs)
 
 Run node verify.mjs to check every byte delay against each cap from 0 to 510. This is bounded model testing, not a machine-checked Rattle proof. Use contract.rt as an unverified specification exercise in a Rattle crate. Compare its clauses with the finite checks. See the [Rattle contract reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts).
+
+## Before shipping
+
+- [ ] Record a minimal counterexample for each broken policy.
+- [ ] Repeat the wide calculation across every cap with the companion checker.
 
 ## Related lessons
 

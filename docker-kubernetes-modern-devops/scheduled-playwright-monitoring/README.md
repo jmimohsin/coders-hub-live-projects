@@ -4,6 +4,8 @@ Turn scheduled browser checks into incident alerts and capture the first useful 
 
 [Course](https://coders-hub.com/courses/docker-kubernetes-modern-devops) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/docker-kubernetes-modern-devops/projects/scheduled-playwright-monitoring)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`monitor.py`](./monitor.py)
 
 In a virtual environment run python -m pip install playwright and python -m playwright install chromium. Run python monitor.py to schedule three local checks, with an intentional failure on the second. Open trace-1.zip locally with playwright show-trace trace-1.zip.
+
+## Before shipping
+
+- [ ] Retain a restricted trace for the first sustained failure.
+- [ ] Distinguish retries within a check from consecutive scheduled failures.
 
 ## Related lessons
 

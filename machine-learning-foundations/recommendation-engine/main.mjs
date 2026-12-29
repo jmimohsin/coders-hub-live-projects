@@ -9,7 +9,11 @@ export async function run(input) {
     .filter(([name]) => !seen.includes(name))
     .map(([name, tags]) => {
       const matches = [...profile].filter((t) => tags.includes(t));
-      return { name, matches, score: matches.length / new Set([...profile, ...tags]).size };
+      return {
+        name,
+        matches,
+        score: matches.length / Math.max(1, new Set([...profile, ...tags]).size),
+      };
     })
     .sort((a, b) => b.score - a.score);
   // Step 4 · Recommend

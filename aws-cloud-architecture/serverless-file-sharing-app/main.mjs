@@ -3,7 +3,7 @@ export async function run(input) {
   // Step 1 · Share request
   const { reader, grant, now } = input;
   // Step 2 · Check recipient
-  if (reader !== grant.reader) return { result: "Denied" };
+  if (reader !== grant.reader || !grant.key.startsWith("private/")) return { result: "Denied" };
   // Step 3 · Check expiry
   const ttl = Math.min(300, grant.expires - now);
   if (ttl <= 0) return { result: "Expired" };

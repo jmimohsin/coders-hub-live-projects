@@ -4,6 +4,8 @@ Reconcile sandbox charges by idempotency key. Detect retries with a changed amou
 
 [Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
+[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/java-spring-boot-enterprise/projects/payment-processing-sandbox)
+
 ## Download just this project
 
 Copy this folder URL.
@@ -51,6 +53,11 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`Main.java`](./Main.java)
 
 Run java Main.java with JDK 17 or newer. Inspect how putIfAbsent handles retries in one process. The test verifies the final balance after concurrent requests. A durable service also needs transactional storage.
+
+## Before shipping
+
+- [ ] Persist idempotency keys and receipts in one transaction.
+- [ ] Compare retries with the original amount before settling.
 
 ## Related lessons
 
