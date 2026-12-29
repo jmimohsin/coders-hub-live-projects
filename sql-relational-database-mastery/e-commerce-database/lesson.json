@@ -31,5 +31,10 @@
     "Ada bought two items at 30 cents and one at 10. Another order was void. How much did she pay?",
     "Sam’s only line contains one 80-cent item. What is his total?",
     "Jo has no paid orders. What does the dashboard return?"
-  ]
+  ],
+  "reference": {
+    "label": "SQLite · SELECT and joins",
+    "url": "https://www.sqlite.org/lang_select.html",
+    "experiment": "Add a second line item to a paid order and another to a cancelled order. Which one changes the customer’s total?"
+  }
 }

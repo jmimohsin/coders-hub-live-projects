@@ -31,5 +31,10 @@
     "An alias has two destinations. The first mapping is still active. Which HTTP status applies?",
     "A known alias has passed its expiry time. Which status applies?",
     "An alias was never registered. Which status applies?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · HTTP 410 Gone",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/410",
+    "experiment": "Resolve the same key one tick before expiry and at expiry. Compare the second response with a key that never existed."
+  }
 }

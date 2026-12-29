@@ -1,5 +1,7 @@
 # AI Answer Quality Dashboard
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering)
+
 Build an answer quality dashboard using transparent exact-match checks and segment-level failure counts.
 
 [Course](https://coders-hub.com/courses/llm-evals-guardrails-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all AI Answer Quality Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Change only capitalization and surrounding spaces, then change one word. Which difference survives normalization?
+
+[Read the documentation · OpenAI · Evaluation best practices](https://platform.openai.com/docs/guides/evaluation-best-practices)
 
 ## Before shipping
 

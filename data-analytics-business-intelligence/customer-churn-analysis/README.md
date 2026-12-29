@@ -1,5 +1,7 @@
 # Customer Churn Analysis
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=data-analytics-business-intelligence)
+
 Calculate monthly customer churn using only customers active on the first day.
 
 [Course](https://coders-hub.com/courses/data-analytics-business-intelligence) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Customer Churn Analysis scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Move a customer’s start month from the current month to the next one. Recalculate the opening cohort before computing the rate.
+
+[Read the documentation · PostgreSQL · Range bounds](https://www.postgresql.org/docs/current/rangetypes.html)
 
 ## Before shipping
 

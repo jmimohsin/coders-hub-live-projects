@@ -1,5 +1,7 @@
 # Serverless Image Processor
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=aws-cloud-architecture)
+
 Generate a grayscale thumbnail from an object event and prevent output files from triggering a second resize.
 
 [Course](https://coders-hub.com/courses/aws-cloud-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`handler.py`](./handler.py)
 
 For an AWS Lambda adapter package Pillow and boto3 with handler.py. Configure an incoming/ S3 event and restrict read and write permissions to the corresponding prefixes. The browser uses a pixel matrix. This adapter decodes actual PNGs.
+
+## Try one change
+
+Feed the output key back as a new event. Trace which check prevents another thumbnail from being created.
+
+[Read the documentation · AWS Lambda · Amazon S3 triggers](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
 
 ## Before shipping
 

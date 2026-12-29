@@ -31,5 +31,10 @@
     "The target is 20 and the seven observations total 20. What goes in the report?",
     "Sunday records zero and the week ends at 16 of 20. What is the verdict?",
     "Sunday’s observation is missing. Can the week be judged against the goal?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Array.reduce",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
+    "experiment": "Set the weekly goal equal to the observed total. Now remove one day and compare a missing observation with zero signups."
+  }
 }

@@ -31,5 +31,10 @@
     "Sales of 2.45 and 3 arrive with unique IDs. What is the total in cents?",
     "The same two-dollar sale is replayed. How many cents are loaded?",
     "One row is invalid and the other is 4.50. How many cents survive?"
-  ]
+  ],
+  "reference": {
+    "label": "SQLite · UPSERT",
+    "url": "https://www.sqlite.org/lang_upsert.html",
+    "experiment": "Replay an identical row with the same ID. Compare the warehouse total with a second run using a different ID."
+  }
 }

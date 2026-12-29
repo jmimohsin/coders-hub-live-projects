@@ -1,5 +1,7 @@
 # Webhook Signature Verifier
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=cybersecurity-essentials)
+
 Verify a signed webhook with Web Crypto and reject stale deliveries. The shared key here is a public test fixture.
 
 [Course](https://coders-hub.com/courses/cybersecurity-essentials) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`server.mjs`](./server.mjs)
 
 Run node server.mjs and open the printed loopback URL. The self-test signs a local event with a test key and posts it to the receiver. The receiver verifies the original bytes and checks the event ID.
+
+## Try one change
+
+Compare the original body with a version containing one extra space. Why can matching JSON values produce different verification results?
+
+[Read the documentation · GitHub · Validating webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries)
 
 ## Before shipping
 

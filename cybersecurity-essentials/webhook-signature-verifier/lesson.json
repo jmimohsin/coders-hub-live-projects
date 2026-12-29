@@ -31,5 +31,10 @@
     "The fresh signed body arrives unchanged. What is the result?",
     "Whitespace changes inside the received JSON. What is the result?",
     "An unchanged event arrives 301 seconds after signing. What is the result?"
-  ]
+  ],
+  "reference": {
+    "label": "GitHub · Validating webhook deliveries",
+    "url": "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries",
+    "experiment": "Compare the original body with a version containing one extra space. Why can matching JSON values produce different verification results?"
+  }
 }

@@ -31,5 +31,10 @@
     "Starting at five, apply +250 and then +1 under byte limits. What remains?",
     "Starting at five, try −6 then −5. What remains?",
     "Starting at five, apply +5 then −3. What remains?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Uint8Array",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array",
+    "experiment": "Try reaching 255 exactly, then adding one more unit. Compare rejecting the change with wrapping to zero."
+  }
 }

@@ -1,5 +1,7 @@
 # Personal Research Agent
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=ai-agents-mcp-architecture)
+
 Build a research agent that follows a local reading list, stops at a tool budget and cites each matching note.
 
 [Course](https://coders-hub.com/courses/ai-agents-mcp-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`assistant.mjs`](./assistant.mjs)
 
 Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
+
+## Try one change
+
+Cut the tool budget to one. Check that every citation still refers to a page the agent actually read.
+
+[Read the documentation · MDN · Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set)
 
 ## Before shipping
 

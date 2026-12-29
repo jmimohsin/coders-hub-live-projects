@@ -31,5 +31,10 @@
     "The unused approval matches the recipient and message. Where does the draft go?",
     "The message is unchanged but the recipient is different. What happens?",
     "An exact approval has already been consumed. What is required?"
-  ]
+  ],
+  "reference": {
+    "label": "OWASP · Transaction authorization",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html",
+    "experiment": "Keep the recipient fixed and edit just the message. The old approval should no longer queue the draft."
+  }
 }

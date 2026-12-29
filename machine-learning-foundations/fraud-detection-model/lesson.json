@@ -31,5 +31,10 @@
     "Scores are approximately 0.95, 0.50 and 0.12. How many meet a 0.50 cutoff?",
     "How many scores among 0.95, 0.50 and 0.12 meet a 0.90 cutoff?",
     "How many scores among 0.95, 0.50 and 0.12 meet a 0.10 cutoff?"
-  ]
+  ],
+  "reference": {
+    "label": "scikit-learn · Decision thresholds",
+    "url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
+    "experiment": "Set the review threshold exactly equal to one score, then raise it slightly. Track the false positives and missed fraud separately."
+  }
 }

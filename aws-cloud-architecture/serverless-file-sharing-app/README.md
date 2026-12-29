@@ -1,5 +1,7 @@
 # Serverless File-Sharing App
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=aws-cloud-architecture)
+
 Model a private file-sharing endpoint that issues short-lived download grants only to the intended recipient.
 
 [Course](https://coders-hub.com/courses/aws-cloud-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`handler.py`](./handler.py)
 
 Use handler.py only behind an API Gateway JWT authorizer in a test account. Configure BUCKET and GRANT_TABLE, restrict the function to read the grants table and private objects, and store each grant under its id with reader, key and expires. Keep the returned URL private.
+
+## Try one change
+
+Keep the file and expiry fixed and change the requesting user. Compare the identity check in this lab with possession of a signed link.
+
+[Read the documentation · Amazon S3 · Presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html)
 
 ## Before shipping
 

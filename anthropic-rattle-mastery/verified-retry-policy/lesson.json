@@ -31,5 +31,10 @@
     "Every byte is widened before doubling under a cap of 500. What does enumeration report?",
     "At what input does doubling first wrap in eight bits under a cap of 500?",
     "The ceiling is zero. Can the contract observe a difference after clamping?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Math.min",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/min",
+    "experiment": "Compare delays of 127 and 128 under a cap of 500. Which doubled result first needs more than eight bits?"
+  }
 }

@@ -31,5 +31,10 @@
     "Which adapter fits 700 tokens within 900 ms at the lowest cost?",
     "Which adapter can handle 5,000 tokens in 900 ms?",
     "Can either adapter process 5,000 tokens within 300 ms?"
-  ]
+  ],
+  "reference": {
+    "label": "Ollama · Context length",
+    "url": "https://docs.ollama.com/context-length",
+    "experiment": "Set the request length exactly at the cheapest eligible model’s context limit. Add one token and check the route again."
+  }
 }

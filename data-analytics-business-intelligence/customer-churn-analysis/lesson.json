@@ -31,5 +31,10 @@
     "One of two opening customers leaves during February. What is churn?",
     "Both customers active in March remain through the month. What is churn?",
     "How should a month with no opening customers be reported?"
-  ]
+  ],
+  "reference": {
+    "label": "PostgreSQL · Range bounds",
+    "url": "https://www.postgresql.org/docs/current/rangetypes.html",
+    "experiment": "Move a customer’s start month from the current month to the next one. Recalculate the opening cohort before computing the rate."
+  }
 }

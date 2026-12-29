@@ -31,5 +31,10 @@
     "Build v7 passed tests and was approved as v7. What happens?",
     "Build v7 carries a test result from v6. What happens?",
     "Build v7 passed tests but only v6 has approval. What is next?"
-  ]
+  ],
+  "reference": {
+    "label": "GitHub Actions · Deployment environments",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+    "experiment": "Start with Ready and turn off Tests passed. Restore it, then change only the tested build ID. Why do both runs block promotion?"
+  }
 }

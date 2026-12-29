@@ -1,5 +1,7 @@
 # Scalable URL Shortener
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=system-design-api-architecture)
+
 Build a short-link registry with collision handling and expiring redirects.
 
 [Course](https://coders-hub.com/courses/system-design-api-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`server.mjs`](./server.mjs)
 
 Run node server.mjs and open the printed loopback URL. Choose a sample alias to preview its HTTP status and target. Redirects stay in preview mode.
+
+## Try one change
+
+Resolve the same key one tick before expiry and at expiry. Compare the second response with a key that never existed.
+
+[Read the documentation · MDN · HTTP 410 Gone](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/410)
 
 ## Before shipping
 

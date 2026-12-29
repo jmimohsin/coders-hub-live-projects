@@ -31,5 +31,10 @@
     "Push A and B, remove A, then push C into a two-slot ring. What is the FIFO order?",
     "Push A, B and C without removing from a two-slot ring. Which items remain?",
     "Pop from empty, push A and pop again. What remains?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Remainder operator",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder",
+    "experiment": "Fill two slots, remove the oldest value and add a third. Compare physical slot order with queue order."
+  }
 }

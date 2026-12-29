@@ -1,5 +1,7 @@
 # House Price Predictor
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=machine-learning-foundations)
+
 Fit a straight line to home sizes and prices in thousands. Separate the fitted trend from the prediction for a new home.
 
 [Course](https://coders-hub.com/courses/machine-learning-foundations) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all House Price Predictor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Hold the training points and size fixed. Raise the observed price by ten thousand and compare the residual with the fitted prediction.
+
+[Read the documentation · scikit-learn · Linear regression](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html)
 
 ## Before shipping
 

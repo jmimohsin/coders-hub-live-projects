@@ -31,5 +31,10 @@
     "The same 500-cent charge arrives twice under one key. What settles?",
     "A 300-cent receipt is replayed with 420 under the same key. What settles?",
     "Two independent keys carry 300 and 420 cents. What settles?"
-  ]
+  ],
+  "reference": {
+    "label": "Stripe · Idempotent requests",
+    "url": "https://docs.stripe.com/api/idempotent_requests",
+    "experiment": "Replay a sandbox charge with the same key and amount. Then keep the key but change the amount. Compare the ledger totals."
+  }
 }

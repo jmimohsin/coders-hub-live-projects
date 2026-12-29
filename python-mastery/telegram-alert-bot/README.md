@@ -1,5 +1,7 @@
 # Telegram Alert Bot
 
+**Full Project** · [More projects from this course](https://coders-hub.com/projects?course=python-mastery)
+
 Monitor a health URL and send one Telegram alert when it fails and another when it recovers.
 
 [Python Mastery](https://coders-hub.com/courses/python-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -51,6 +53,18 @@ Keep tokens out of source, screenshots and logs. If startup fails, verify the en
 Use [the environment template](./.env.example) as a private checklist. The script reads environment variables and does not load this file automatically. Never put real tokens into the tracked example.
 
 Run `python -m unittest -v` to replay two rate limits followed by success. The fake clock records each requested wait. A permanent error stops the loop. [Telegram response parameters](https://core.telegram.org/bots/api#responseparameters) explain the retry field.
+
+## Try one change
+
+Repeat the down state three times before recovery. Count messages separately from health checks.
+
+[Read the documentation · Telegram · Sending messages](https://core.telegram.org/bots/api#sendmessage)
+
+## Before shipping
+
+- [ ] Replay two failures and a recovery. Confirm one outage message and one recovery message.
+- [ ] Restart with the saved state intact and verify that an ongoing outage stays quiet.
+- [ ] Use a private test chat and keep the bot token out of logs and tracked files.
 
 ## Related lessons
 

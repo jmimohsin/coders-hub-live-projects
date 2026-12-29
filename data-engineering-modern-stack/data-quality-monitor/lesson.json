@@ -31,5 +31,10 @@
     "A new ID has age zero. How many rows fail?",
     "One row repeats an ID and has a negative age. How many rows fail?",
     "One row lacks an ID and another lacks an age. How many rows fail?"
-  ]
+  ],
+  "reference": {
+    "label": "PostgreSQL · Constraints",
+    "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+    "experiment": "Give a duplicate customer ID a negative age. Check whether the report preserves both reasons for quarantine."
+  }
 }

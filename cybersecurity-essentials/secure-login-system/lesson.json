@@ -31,5 +31,10 @@
     "Both factors succeed on the first attempt. What is the outcome?",
     "The password is correct but the second factor is missing. What appears?",
     "Five previous failures exhausted the budget. What appears even with valid factors?"
-  ]
+  ],
+  "reference": {
+    "label": "OWASP · Multi-factor authentication",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+    "experiment": "Keep the password check successful and turn off the second factor. Check that the demo withholds the session."
+  }
 }

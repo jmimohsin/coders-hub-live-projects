@@ -31,5 +31,10 @@
     "All three desired replicas are updated and available in the observed generation. What is the rollout status?",
     "Three replicas are available but only one has the new image. What is the status?",
     "The controller has yet to observe the latest spec. What is the status?"
-  ]
+  ],
+  "reference": {
+    "label": "Kubernetes · Deployment status",
+    "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+    "experiment": "Keep all replicas available but move the observed generation one step behind the requested generation. Is this rollout complete?"
+  }
 }

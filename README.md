@@ -2,11 +2,27 @@
 
 **3 Full Projects · 45 Interactive Labs · 16 free courses**
 
-[Browse all 48 practice projects](https://coders-hub.com/projects) by course or format. Full Projects include a Python build with setup instructions. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
+[Browse all 48 practice projects](https://coders-hub.com/projects) by course, format or completion status. Share the filtered URL with a study group. Each learner sees their own progress in their browser. Full Projects include a Python build with setup instructions. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
 
 Pick a project, run its smallest working example, then change one input and see whether the tests still pass. Each folder stands on its own and links back to the [Coders Hub courses](https://coders-hub.com/courses) that teach the underlying ideas.
 
 [Download one project](#download-one-project) · [Quick start](#quick-start) · [Project directory](#project-directory) · [Troubleshooting](#troubleshooting)
+
+## Pick a starting point
+
+| I want to… | Open a filtered view | First experiment |
+| --- | --- | --- |
+| Build a bot or automate a browser | [3 Python builds](https://coders-hub.com/projects?format=full) | Replay a Telegram outage offline and count alerts. |
+| Practise a release decision | [DevOps labs](https://coders-hub.com/projects?course=docker-kubernetes-modern-devops) | Turn off **Tests passed** on an approved build and check whether it can ship. |
+| Compare two algorithms | [DSA labs](https://coders-hub.com/projects?course=dsa-coding-interview-prep) | Trace an eviction in the LRU cache, then compare it with shortest-path selection. |
+| Debug an AI response | [Evaluation labs](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering) | Move the evidence out of the top results and distinguish a retrieval miss from an incorrect citation. |
+
+## How to practise
+
+1. **Predict** the result of one example before running it in the [interactive labs](https://coders-hub.com/projects?format=lab).
+2. **Repair** the starter on the project page. Check each change separately. Open the hint before revealing the solution.
+3. **Run** the local tests using the commands below. The downloaded code is a working reference. The intentionally broken starter lives on the website.
+4. **Try one change** from the folder README, then add a regression test and work through **Before shipping**. Each folder links to primary documentation and related chapters.
 
 ## Download one project
 
@@ -68,7 +84,7 @@ No npm installation or account is required for this command. For example, the [r
 | :--- | :--- |
 | `main.mjs` | The decision logic, inputs and expected results |
 | `test.mjs` | Local assertions for the examples, boundary cases and regressions |
-| `lesson.json` | The guided exercise, prediction prompts and repair hints used by Coders Hub |
+| `lesson.json` | The guided exercise, prediction prompts, experiment and documentation link used by Coders Hub |
 | Companion files | A second way to explore the project, such as a SQLite script, Java app, React component, HTML report generator or local server |
 | `README.md` | Setup, expected outputs, related lessons and an extension task |
 

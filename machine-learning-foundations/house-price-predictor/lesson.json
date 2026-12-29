@@ -31,5 +31,10 @@
     "Training prices rise from 250 to 350 between areas 100 and 150. Estimate the price at 125.",
     "The fit adds two per unit and predicts 350 at 150. What does it predict at 200?",
     "All training homes have identical areas. What does the fit report?"
-  ]
+  ],
+  "reference": {
+    "label": "scikit-learn · Linear regression",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LinearRegression.html",
+    "experiment": "Hold the training points and size fixed. Raise the observed price by ten thousand and compare the residual with the fitted prediction."
+  }
 }

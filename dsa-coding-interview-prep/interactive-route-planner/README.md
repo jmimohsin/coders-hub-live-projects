@@ -1,5 +1,7 @@
 # Interactive Route Planner
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=dsa-coding-interview-prep)
+
 Find the quickest route through a directed network using Dijkstra’s algorithm.
 
 [Course](https://coders-hub.com/courses/dsa-coding-interview-prep) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Interactive Route Planner scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Make a direct road slower than two connecting roads. Check the total travel time before counting hops.
+
+[Read the documentation · NetworkX · Dijkstra’s algorithm](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.dijkstra_path.html)
 
 ## Before shipping
 

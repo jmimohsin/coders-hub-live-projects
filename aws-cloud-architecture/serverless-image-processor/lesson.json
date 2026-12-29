@@ -31,5 +31,10 @@
     "A three-by-three source keeps alternate rows and columns starting at zero. What size results?",
     "What happens to the dimensions of a single pixel?",
     "A thumbnail write triggers another event under thumb/. What happens?"
-  ]
+  ],
+  "reference": {
+    "label": "AWS Lambda · Amazon S3 triggers",
+    "url": "https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html",
+    "experiment": "Feed the output key back as a new event. Trace which check prevents another thumbnail from being created."
+  }
 }

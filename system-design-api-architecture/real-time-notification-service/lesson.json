@@ -31,5 +31,10 @@
     "Jo has sequence numbers 1, 3 and a duplicate 3. How many messages arrive on first connection?",
     "After acknowledging 1, how many distinct messages remain at 3?",
     "The cursor is 3 and the newest available sequence is 3. How many are replayed?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Server-sent events",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events",
+    "experiment": "Set the reconnect cursor to the sequence of an existing notification. Replay that event twice and check which messages still appear."
+  }
 }

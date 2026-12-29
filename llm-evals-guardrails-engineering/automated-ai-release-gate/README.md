@@ -1,5 +1,7 @@
 # Automated AI Release Gate
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering)
+
 Gate model releases with paired regression checks, a latency budget and a hard safety veto.
 
 [Course](https://coders-hub.com/courses/llm-evals-guardrails-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -54,6 +56,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Automated AI Release Gate scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Start with a safe candidate and no regressions. Compare 500 ms with 501 ms, then flip the safety flag at 500 ms.
+
+[Read the documentation · GitHub · Required status checks](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
 
 ## Before shipping
 

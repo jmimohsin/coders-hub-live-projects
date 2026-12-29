@@ -1,5 +1,7 @@
 # Real-Time Kanban Board
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=full-stack-react-internals)
+
 Apply live task movements to a Kanban board and ignore stale updates after reconnecting.
 
 [Course](https://coders-hub.com/courses/full-stack-react-internals) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`App.jsx`](./App.jsx)
 
 In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Open two tabs on the same origin. Move a task in either tab to broadcast a revision. The sample uses in-memory updates and assumes a single writer at a time.
+
+## Try one change
+
+Move T1 twice. Replay the older version last and check whether the final column changes.
+
+[Read the documentation · React · Updating arrays in state](https://react.dev/learn/updating-arrays-in-state)
 
 ## Before shipping
 

@@ -1,5 +1,7 @@
 # Discord Slash Command Bot
 
+**Full Project** · [More projects from this course](https://coders-hub.com/projects?course=python-mastery)
+
 Build a /poll command that lets teammates change their minds without counting anyone twice.
 
 [Python Mastery](https://coders-hub.com/courses/python-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -49,6 +51,18 @@ Keep tokens out of source, screenshots and logs. If startup fails, verify the en
 ### Verify the command before inviting testers
 
 Check the bot and applications.commands scopes in a test server. Confirm the bot can see the intended channel and send messages there. Defer the interaction before slow work, then edit the original response. Compare an immediate response with a delayed acknowledgement in the browser lab. See [Discord interaction responses](https://docs.discord.com/developers/interactions/receiving-and-responding).
+
+## Try one change
+
+Cast a Yes vote and then a No vote with the same user ID. Verify that the total number of voters stays at one.
+
+[Read the documentation · Discord · Interaction responses](https://discord.com/developers/docs/interactions/receiving-and-responding)
+
+## Before shipping
+
+- [ ] Sync commands in a test server and limit the bot to the permissions it needs.
+- [ ] Change one vote and confirm the tally still counts that user once.
+- [ ] Let the poll expire and check that a late click cannot change the result.
 
 ## Related lessons
 

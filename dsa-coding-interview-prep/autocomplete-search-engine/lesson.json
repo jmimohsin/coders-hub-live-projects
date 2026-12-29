@@ -31,5 +31,10 @@
     "Cat has eight searches and cart has five. Which leads for Ca?",
     "Only cart begins with CAR after case folding. What appears?",
     "No term starts with z. What is displayed?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Array.sort",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort",
+    "experiment": "Change the case of the prefix and give two matching words the same frequency. How does the tie break?"
+  }
 }

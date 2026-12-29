@@ -1,5 +1,7 @@
 # Authentication REST API
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=java-spring-boot-enterprise)
+
 Implement the authorization layer of a REST API. Compare anonymous, authenticated and privileged requests.
 
 [Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`Main.java`](./Main.java)
 
 Run java Main.java with JDK 17 or newer. The self-test starts a temporary loopback HTTP server, checks 401, 403 and 200 with synthetic bearer sessions, then shuts down. This is an authorization fixture, not a public identity provider.
+
+## Try one change
+
+Request the audit path with a regular account and then an expired session. Explain why the response changes from 403 to 401.
+
+[Read the documentation · MDN · HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status)
 
 ## Before shipping
 

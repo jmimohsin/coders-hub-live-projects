@@ -1,5 +1,7 @@
 # Automated ETL Pipeline
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=data-engineering-modern-stack)
+
 Load a batch of sales into a small warehouse and replay it without duplicating revenue.
 
 [Course](https://coders-hub.com/courses/data-engineering-modern-stack) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Automated ETL Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Replay an identical row with the same ID. Compare the warehouse total with a second run using a different ID.
+
+[Read the documentation · SQLite · UPSERT](https://www.sqlite.org/lang_upsert.html)
 
 ## Before shipping
 

@@ -31,5 +31,10 @@
     "A stream emits “Hello” followed by “ there”. What text appears?",
     "The stream emits “Hi”, cancellation and then “!”. What remains?",
     "Only a previous request sends a chunk. What appears for the active turn?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · AbortController",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+    "experiment": "Insert a late chunk from the previous request, then cancel the current one. Identify the last chunk that should remain visible."
+  }
 }

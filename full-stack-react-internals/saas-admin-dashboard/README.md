@@ -1,5 +1,7 @@
 # SaaS Admin Dashboard
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=full-stack-react-internals)
+
 Build a tenant-scoped seat dashboard. Compare active members with purchased seats without leaking another workspace’s totals.
 
 [Course](https://coders-hub.com/courses/full-stack-react-internals) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`App.jsx`](./App.jsx)
 
 In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Switch between workspaces and compare occupied seats with available seats.
+
+## Try one change
+
+Filter by role until only one person appears. Compare the visible row count with the number of seats used by the whole team.
+
+[Read the documentation · React · Thinking in React](https://react.dev/learn/thinking-in-react)
 
 ## Before shipping
 

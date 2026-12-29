@@ -31,5 +31,10 @@
     "An unpaid order receives a shipment command. What state remains?",
     "A paid order ships and then receives a cancellation. What state remains?",
     "A paid order is cancelled before dispatch. What action is due?"
-  ]
+  ],
+  "reference": {
+    "label": "Java · Map lookups",
+    "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html",
+    "experiment": "Cancel an unpaid order and then cancel a paid order. Why does only the second sequence create a refund obligation?"
+  }
 }

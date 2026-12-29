@@ -1,5 +1,7 @@
 # E-commerce Database
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=sql-relational-database-mastery)
+
 Join orders and line items without counting cancelled purchases. Compare the result with a runnable SQLite schema.
 
 [Course](https://coders-hub.com/courses/sql-relational-database-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`project.sql`](./project.sql)
 
 Open project.sql in a fresh SQLite database and run it as a script. Ada’s paid order totals 70 cents across two lines. Sam’s totals 80.
+
+## Try one change
+
+Add a second line item to a paid order and another to a cancelled order. Which one changes the customer’s total?
+
+[Read the documentation · SQLite · SELECT and joins](https://www.sqlite.org/lang_select.html)
 
 ## Before shipping
 

@@ -31,5 +31,10 @@
     "Two paid orders total 4,000 cents with 500 refunded. What remains?",
     "A web order captured 2,500 cents and refunded 500. What is net revenue?",
     "The store has a 1,500-cent paid order and an 800-cent void. What counts?"
-  ]
+  ],
+  "reference": {
+    "label": "SQLite · Aggregate functions",
+    "url": "https://www.sqlite.org/lang_aggfunc.html",
+    "experiment": "Increase one refund by 100 cents while keeping the paid orders fixed. Which channel changes and what happens to the order count?"
+  }
 }

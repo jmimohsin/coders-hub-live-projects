@@ -1,5 +1,7 @@
 # Order Management Backend
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=java-spring-boot-enterprise)
+
 Process order events with a state machine that prevents shipment before payment and cancellation after dispatch.
 
 [Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`Main.java`](./Main.java)
 
 Run java Main.java with JDK 17 or newer. Run the transition tests, then add a legal refund event to the enum and the transition table.
+
+## Try one change
+
+Cancel an unpaid order and then cancel a paid order. Why does only the second sequence create a refund obligation?
+
+[Read the documentation · Java · Map lookups](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html)
 
 ## Before shipping
 

@@ -31,5 +31,10 @@
     "The evidence ranks second and K is one. Which check fails first?",
     "The correct document was retrieved but the response cites another. Which check fails?",
     "Evidence, citation and expected answer agree. What is the verdict?"
-  ]
+  ],
+  "reference": {
+    "label": "Microsoft · Retrieval evaluation",
+    "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+    "experiment": "Move the gold document just outside the top results. Increase k by one but leave a wrong citation in place. Which failure appears next?"
+  }
 }

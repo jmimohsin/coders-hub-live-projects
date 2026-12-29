@@ -31,5 +31,10 @@
     "Which page mentions returns in a two-page handbook?",
     "Shipping appears only on the first page. Where should the citation point?",
     "What should a warranty search return when the only policy covers returns?"
-  ]
+  ],
+  "reference": {
+    "label": "Ollama · Embeddings",
+    "url": "https://docs.ollama.com/capabilities/embeddings",
+    "experiment": "Repeat a question with a smaller chunk size. Compare the cited passage and page number before trying a different retrieval method."
+  }
 }

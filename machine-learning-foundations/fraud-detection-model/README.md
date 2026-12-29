@@ -1,5 +1,7 @@
 # Fraud Detection Model
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=machine-learning-foundations)
+
 Evaluate a synthetic fraud classifier by moving its review threshold and counting missed cases and false alarms.
 
 [Course](https://coders-hub.com/courses/machine-learning-foundations) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Fraud Detection Model scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Set the review threshold exactly equal to one score, then raise it slightly. Track the false positives and missed fraud separately.
+
+[Read the documentation · scikit-learn · Decision thresholds](https://scikit-learn.org/stable/modules/classification_threshold.html)
 
 ## Before shipping
 

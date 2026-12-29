@@ -31,5 +31,10 @@
     "Three pens cost 150 cents each. What is the draft total?",
     "The catalog has no pad entry. What stops the workflow?",
     "A known product has quantity zero. What stops the workflow?"
-  ]
+  ],
+  "reference": {
+    "label": "JSON Schema · Required properties",
+    "url": "https://json-schema.org/understanding-json-schema/reference/object",
+    "experiment": "Give the calculator a quantity of zero. Which step must stop before a quote can be written?"
+  }
 }

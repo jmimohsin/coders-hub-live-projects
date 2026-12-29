@@ -31,5 +31,10 @@
     "Events arrive at 1, 5, 5 and 11. The two at 5 share an ID. How many distinct events fall in (0, 10]?",
     "Events arrive at 1, 5, 5 and 11 seconds. How many remain in (5, 15]?",
     "How many events remain in (11, 21] when the last one happened at 11?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Set",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+    "experiment": "Place one event exactly at the left edge of the window and one at the current time. Which boundary is included?"
+  }
 }

@@ -1,5 +1,7 @@
 # AI Meeting Summarizer
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=generative-ai-llm-engineering)
+
 Turn a tagged meeting transcript into decisions and assigned tasks. Flag unowned work before sharing the minutes.
 
 [Course](https://coders-hub.com/courses/generative-ai-llm-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`assistant.mjs`](./assistant.mjs)
 
 Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
+
+## Try one change
+
+Remove the owner from one action item but leave the decision intact. Which part of the summary needs review?
+
+[Read the documentation · Ollama · Structured outputs](https://docs.ollama.com/capabilities/structured-outputs)
 
 ## Before shipping
 

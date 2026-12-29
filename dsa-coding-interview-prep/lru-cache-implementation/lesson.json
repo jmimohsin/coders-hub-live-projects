@@ -31,5 +31,10 @@
     "How many hits occur for A B A C A A with capacity two?",
     "How many hits occur for A B A C A A with capacity one?",
     "How many hits can a zero-capacity cache record?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Map insertion order",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
+    "experiment": "At capacity two, access A, B, A, C. Which key does the second visit to A protect from eviction?"
+  }
 }

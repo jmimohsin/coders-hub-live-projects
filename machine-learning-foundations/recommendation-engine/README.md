@@ -1,5 +1,7 @@
 # Recommendation Engine
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=machine-learning-foundations)
+
 Rank unseen titles using tag overlap and explain each recommendation with its matching tags.
 
 [Course](https://coders-hub.com/courses/machine-learning-foundations) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Recommendation Engine scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Mark the highest-ranked title as seen. Compare the next recommendation’s matching tags with the original winner.
+
+[Read the documentation · Google · Content-based filtering](https://developers.google.com/machine-learning/recommendation/content-based/basics)
 
 ## Before shipping
 

@@ -1,5 +1,7 @@
 # Real-Time Notification Service
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=system-design-api-architecture)
+
 Replay missed notifications after reconnecting and collapse duplicate deliveries.
 
 [Course](https://coders-hub.com/courses/system-design-api-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`server.mjs`](./server.mjs)
 
 Run node server.mjs and open the printed loopback URL. The server streams ordered notifications as server-sent events, closing after the last message.
+
+## Try one change
+
+Set the reconnect cursor to the sequence of an existing notification. Replay that event twice and check which messages still appear.
+
+[Read the documentation · MDN · Server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events)
 
 ## Before shipping
 

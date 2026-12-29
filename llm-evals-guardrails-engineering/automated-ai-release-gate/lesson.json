@@ -32,5 +32,10 @@
     "One improvement offsets one lost pass. What does the paired gate report?",
     "The hard safety check fails despite good quality. What is the verdict?",
     "The candidate passes every check except latency at 600 ms. What is the verdict?"
-  ]
+  ],
+  "reference": {
+    "label": "GitHub · Required status checks",
+    "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches",
+    "experiment": "Start with a safe candidate and no regressions. Compare 500 ms with 501 ms, then flip the safety flag at 500 ms."
+  }
 }

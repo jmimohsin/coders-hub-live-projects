@@ -1,5 +1,7 @@
 # Automated CI/CD Pipeline
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=docker-kubernetes-modern-devops)
+
 Build a delivery pipeline that tests one immutable artifact before promoting it through a release gate.
 
 [Course](https://coders-hub.com/courses/docker-kubernetes-modern-devops) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`pipeline.yml`](./pipeline.yml)
 
 Copy pipeline.yml into .github/workflows in a standalone repository with the two scripts at its root. Run manually to test and package the checked revision. Production promotion stays disabled.
+
+## Try one change
+
+Start with Ready and turn off Tests passed. Restore it, then change only the tested build ID. Why do both runs block promotion?
+
+[Read the documentation · GitHub Actions · Deployment environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments)
 
 ## Before shipping
 

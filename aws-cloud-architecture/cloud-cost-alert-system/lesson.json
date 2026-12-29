@@ -31,5 +31,10 @@
     "Ten dollars per day for 30 days meets the $300 threshold for the first time. What fires?",
     "A daily average of $5.50 projects to $165 against $300. What is the status?",
     "An over-budget forecast already triggered this month’s alert. What happens next?"
-  ]
+  ],
+  "reference": {
+    "label": "AWS · Budget notifications",
+    "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html",
+    "experiment": "Set the budget equal to the forecast. Set sent to true and repeat the calculation and count new alerts."
+  }
 }

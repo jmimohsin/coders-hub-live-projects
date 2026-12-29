@@ -1,5 +1,7 @@
 # Verified Inventory Counter
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=anthropic-rattle-mastery)
+
 Check that stock stays within byte bounds after every accepted adjustment and remains unchanged on rejection.
 
 [Course](https://coders-hub.com/courses/anthropic-rattle-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`contract.rt`](./contract.rt) · [`verify.mjs`](./verify.mjs)
 
 Run node verify.mjs to check every starting byte and every delta between −255 and 255. This is bounded model testing, not a machine-checked Rattle proof. Use contract.rt as an unverified specification exercise in a Rattle crate. Compare its clauses with the finite checks. See the [Rattle contract reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts).
+
+## Try one change
+
+Try reaching 255 exactly, then adding one more unit. Compare rejecting the change with wrapping to zero.
+
+[Read the documentation · MDN · Uint8Array](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array)
 
 ## Before shipping
 

@@ -1,5 +1,7 @@
 # Payment Processing Sandbox
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=java-spring-boot-enterprise)
+
 Reconcile sandbox charges by idempotency key. Detect retries with a changed amount before touching the balance.
 
 [Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`Main.java`](./Main.java)
 
 Run java Main.java with JDK 17 or newer. Inspect how putIfAbsent handles retries in one process. The test verifies the final balance after concurrent requests. A durable service also needs transactional storage.
+
+## Try one change
+
+Replay a sandbox charge with the same key and amount. Then keep the key but change the amount. Compare the ledger totals.
+
+[Read the documentation · Stripe · Idempotent requests](https://docs.stripe.com/api/idempotent_requests)
 
 ## Before shipping
 

@@ -1,5 +1,7 @@
 # Data Quality Monitor
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=data-engineering-modern-stack)
+
 Quarantine records that violate a customer data contract and report every failing rule.
 
 [Course](https://coders-hub.com/courses/data-engineering-modern-stack) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all Data Quality Monitor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Give a duplicate customer ID a negative age. Check whether the report preserves both reasons for quarantine.
+
+[Read the documentation · PostgreSQL · Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)
 
 ## Before shipping
 

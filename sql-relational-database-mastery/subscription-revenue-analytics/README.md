@@ -1,5 +1,7 @@
 # Subscription Revenue Analytics
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=sql-relational-database-mastery)
+
 Reconstruct monthly recurring revenue from contracts, including annual billing and cancellations.
 
 [Course](https://coders-hub.com/courses/sql-relational-database-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`project.sql`](./project.sql)
 
 Open project.sql in a fresh SQLite database and run it as a script. Check the monthly totals of 30, 40, 40 and 10, then inspect each change.
+
+## Try one change
+
+Compare an annual fee of 1200 with a monthly fee of 100. Advance to the contract’s end month and check which fees still count.
+
+[Read the documentation · SQLite · Date and time functions](https://www.sqlite.org/lang_datefunc.html)
 
 ## Before shipping
 

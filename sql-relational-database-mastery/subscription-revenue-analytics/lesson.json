@@ -31,5 +31,10 @@
     "Only a monthly contract worth 30 is active. What is MRR?",
     "A 120 annual plan joins a 30 monthly plan. What is MRR?",
     "The monthly plan has ended and only the 120 annual plan remains. What is MRR?"
-  ]
+  ],
+  "reference": {
+    "label": "SQLite · Date and time functions",
+    "url": "https://www.sqlite.org/lang_datefunc.html",
+    "experiment": "Compare an annual fee of 1200 with a monthly fee of 100. Advance to the contract’s end month and check which fees still count."
+  }
 }

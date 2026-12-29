@@ -1,5 +1,7 @@
 # Inventory Management System
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=sql-relational-database-mastery)
+
 Reserve inventory exactly once per request and prevent stock from going negative.
 
 [Course](https://coders-hub.com/courses/sql-relational-database-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`project.sql`](./project.sql)
 
 Open project.sql in a fresh SQLite database and run it as a script. Two identical requests and an oversell leave three units. Retry with an exact reservation of three.
+
+## Try one change
+
+Reserve the exact remaining quantity, then repeat the same request ID. Check both the final stock and the number of accepted reservations.
+
+[Read the documentation · SQLite · Transactions](https://www.sqlite.org/lang_transaction.html)
 
 ## Before shipping
 

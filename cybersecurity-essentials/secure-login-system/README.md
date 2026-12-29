@@ -1,5 +1,7 @@
 # Secure Login System
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=cybersecurity-essentials)
+
 Build the session decision for a login flow using synthetic verifier outcomes and a second factor. Never enter real credentials.
 
 [Course](https://coders-hub.com/courses/cybersecurity-essentials) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`login.py`](./login.py)
 
 Run python login.py in an environment with argon2-cffi installed. This standalone example uses a randomly generated test password, a simulated second factor and an in-memory session. Do not use the demo as a public authentication service.
+
+## Try one change
+
+Keep the password check successful and turn off the second factor. Check that the demo withholds the session.
+
+[Read the documentation · OWASP · Multi-factor authentication](https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html)
 
 ## Before shipping
 

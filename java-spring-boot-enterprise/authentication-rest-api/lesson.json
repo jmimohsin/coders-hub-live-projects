@@ -31,5 +31,10 @@
     "An unknown session requests the audit route. What status should it receive?",
     "A signed-in member requests an admin audit. What status applies?",
     "A verified admin requests the audit endpoint. What status applies?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · HTTP status codes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+    "experiment": "Request the audit path with a regular account and then an expired session. Explain why the response changes from 403 to 401."
+  }
 }

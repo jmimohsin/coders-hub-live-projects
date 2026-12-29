@@ -31,5 +31,10 @@
     "A two-unit reservation against five is replayed with the same ID. What remains?",
     "A customer requests six of five available units. How many remain?",
     "A single request reserves all five available units. How many remain?"
-  ]
+  ],
+  "reference": {
+    "label": "SQLite · Transactions",
+    "url": "https://www.sqlite.org/lang_transaction.html",
+    "experiment": "Reserve the exact remaining quantity, then repeat the same request ID. Check both the final stock and the number of accepted reservations."
+  }
 }

@@ -31,5 +31,10 @@
     "Mia owns the notes but nobody owns translations. How many tasks need review?",
     "Lee owns a task containing a time with a colon. How many tasks lack an owner?",
     "Two actions have no names. How many tasks need an owner?"
-  ]
+  ],
+  "reference": {
+    "label": "Ollama · Structured outputs",
+    "url": "https://docs.ollama.com/capabilities/structured-outputs",
+    "experiment": "Remove the owner from one action item but leave the decision intact. Which part of the summary needs review?"
+  }
 }

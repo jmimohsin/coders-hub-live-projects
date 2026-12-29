@@ -31,5 +31,10 @@
     "The first note covers wind. How many solar citations fit in a one-read budget?",
     "The second note is about solar panels. How many solar citations are found after two reads?",
     "The third note also covers solar. How many solar citations after three reads?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · Set",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set",
+    "experiment": "Cut the tool budget to one. Check that every citation still refers to a page the agent actually read."
+  }
 }

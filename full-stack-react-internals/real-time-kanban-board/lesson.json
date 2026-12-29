@@ -31,5 +31,10 @@
     "T1 moves from To do to Doing at revision one. Where is it now?",
     "Done at revision two arrives before Doing at revision one. Which state wins?",
     "Only T2 moves. Where does the original T1 card remain?"
-  ]
+  ],
+  "reference": {
+    "label": "React · Updating arrays in state",
+    "url": "https://react.dev/learn/updating-arrays-in-state",
+    "experiment": "Move T1 twice. Replay the older version last and check whether the final column changes."
+  }
 }

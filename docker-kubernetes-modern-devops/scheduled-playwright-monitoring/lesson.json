@@ -31,5 +31,10 @@
     "One failure is followed by a pass. Has an incident opened?",
     "Three consecutive checks fail. What is the current status?",
     "After two failures, the next check passes. What is the status?"
-  ]
+  ],
+  "reference": {
+    "label": "Playwright · Trace viewer",
+    "url": "https://playwright.dev/docs/trace-viewer",
+    "experiment": "Run three failures followed by a pass with retries disabled. Count the traces and identify the first recovery."
+  }
 }

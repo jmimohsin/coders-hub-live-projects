@@ -1,5 +1,7 @@
 # Multi-Tool Workflow Assistant
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=ai-agents-mcp-architecture)
+
 Compose a local lookup, price calculator and quote writer. Stop when a tool fails its input contract.
 
 [Course](https://coders-hub.com/courses/ai-agents-mcp-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`assistant.mjs`](./assistant.mjs)
 
 Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
+
+## Try one change
+
+Give the calculator a quantity of zero. Which step must stop before a quote can be written?
+
+[Read the documentation · JSON Schema · Required properties](https://json-schema.org/understanding-json-schema/reference/object)
 
 ## Before shipping
 

@@ -31,5 +31,10 @@
     "Ada presents an active grant issued to Ada. What is the decision?",
     "Sam presents an active grant issued to Ada. What is the decision?",
     "Ada presents her grant at its exact expiry. What happens?"
-  ]
+  ],
+  "reference": {
+    "label": "Amazon S3 · Presigned URLs",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+    "experiment": "Keep the file and expiry fixed and change the requesting user. Compare the identity check in this lab with possession of a signed link."
+  }
 }

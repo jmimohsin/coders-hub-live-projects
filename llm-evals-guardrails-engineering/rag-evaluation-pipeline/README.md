@@ -1,5 +1,7 @@
 # RAG Evaluation Pipeline
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering)
+
 Separate retrieval failures from unsupported citations in a small RAG evaluation suite.
 
 [Course](https://coders-hub.com/courses/llm-evals-guardrails-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`report.mjs`](./report.mjs)
 
 Run node report.mjs to produce a local HTML comparison of all RAG Evaluation Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+## Try one change
+
+Move the gold document just outside the top results. Increase k by one but leave a wrong citation in place. Which failure appears next?
+
+[Read the documentation · Microsoft · Retrieval evaluation](https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators)
 
 ## Before shipping
 

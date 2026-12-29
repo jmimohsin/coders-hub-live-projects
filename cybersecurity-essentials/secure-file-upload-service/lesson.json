@@ -31,5 +31,10 @@
     "A five-byte note.txt meets the five-byte limit. Where does it go?",
     "A small HTML file reaches a text-only gate. What happens?",
     "Two four-byte emoji arrive under a five-byte limit. What happens?"
-  ]
+  ],
+  "reference": {
+    "label": "OWASP · File upload validation",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
+    "experiment": "Compare equal-length strings of ASCII and accented characters near the byte limit. Which one uses more UTF-8 bytes?"
+  }
 }

@@ -1,5 +1,7 @@
 # Secure File Upload Service
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=cybersecurity-essentials)
+
 Build a private intake gate for plain-text uploads. Keep rejected files out of the review queue.
 
 [Course](https://coders-hub.com/courses/cybersecurity-essentials) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`quarantine.py`](./quarantine.py)
 
 Run python quarantine.py in a private directory. The test stores sample text under a random name, rejects non-text data and cleans up its temporary directory. This is a quarantine stage only.
+
+## Try one change
+
+Compare equal-length strings of ASCII and accented characters near the byte limit. Which one uses more UTF-8 bytes?
+
+[Read the documentation · OWASP · File upload validation](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
 
 ## Before shipping
 

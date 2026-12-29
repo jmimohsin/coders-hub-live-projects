@@ -31,5 +31,10 @@
     "Two temporary failures precede a 204 response. Where does the event end up?",
     "The first response is 400. What happens to this event?",
     "Three server failures exhaust the budget. Where does the event go?"
-  ]
+  ],
+  "reference": {
+    "label": "MDN · HTTP 429 Too Many Requests",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429",
+    "experiment": "Compare a 429 followed by a 200 with a 400 followed by a 200. Which sequence reaches the second attempt?"
+  }
 }

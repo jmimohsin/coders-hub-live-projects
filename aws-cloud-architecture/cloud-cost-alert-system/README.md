@@ -1,5 +1,7 @@
 # Cloud Cost Alert System
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=aws-cloud-architecture)
+
 Forecast month-end spend from daily costs and send a single alert per budget period.
 
 [Course](https://coders-hub.com/courses/aws-cloud-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`handler.mjs`](./handler.mjs)
 
 Use handler.mjs beside main.mjs in a Node.js Lambda. Invoke with a daily-cost example and pass the returned alert to a separate notification step. Persist the sent flag by budget period after delivery.
+
+## Try one change
+
+Set the budget equal to the forecast. Set sent to true and repeat the calculation and count new alerts.
+
+[Read the documentation · AWS · Budget notifications](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-create.html)
 
 ## Before shipping
 

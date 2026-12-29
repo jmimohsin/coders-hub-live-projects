@@ -31,5 +31,10 @@
     "One answer matches after trimming and the other has a wrong digit. What is accuracy?",
     "The only difference is capitalization. What is accuracy after normalization?",
     "No evaluation pairs were supplied. What should the report say?"
-  ]
+  ],
+  "reference": {
+    "label": "OpenAI · Evaluation best practices",
+    "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
+    "experiment": "Change only capitalization and surrounding spaces, then change one word. Which difference survives normalization?"
+  }
 }

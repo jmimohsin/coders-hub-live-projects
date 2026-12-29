@@ -31,5 +31,10 @@
     "A direct route costs 9 and a detour costs 2 plus 3. What is the minimum?",
     "The only path to B costs 2. What is the distance?",
     "No road reaches D. What does the planner report?"
-  ]
+  ],
+  "reference": {
+    "label": "NetworkX · Dijkstra’s algorithm",
+    "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.dijkstra_path.html",
+    "experiment": "Make a direct road slower than two connecting roads. Check the total travel time before counting hops."
+  }
 }

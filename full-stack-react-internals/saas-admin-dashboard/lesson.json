@@ -31,5 +31,10 @@
     "A two-seat workspace has one active member and one invitation. How many seats remain?",
     "A two-seat workspace has two active members. How many seats remain?",
     "A new two-seat workspace has no members. What is its free capacity?"
-  ]
+  ],
+  "reference": {
+    "label": "React · Thinking in React",
+    "url": "https://react.dev/learn/thinking-in-react",
+    "experiment": "Filter by role until only one person appears. Compare the visible row count with the number of seats used by the whole team."
+  }
 }

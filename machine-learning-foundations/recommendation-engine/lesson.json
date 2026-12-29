@@ -31,5 +31,10 @@
     "A space fan has already seen Moon. Which remaining space title wins?",
     "Voyage covers space history and Reef covers the ocean. Which matches an ocean fan?",
     "What should the engine do with an empty interest profile?"
-  ]
+  ],
+  "reference": {
+    "label": "Google · Content-based filtering",
+    "url": "https://developers.google.com/machine-learning/recommendation/content-based/basics",
+    "experiment": "Mark the highest-ranked title as seen. Compare the next recommendation’s matching tags with the original winner."
+  }
 }

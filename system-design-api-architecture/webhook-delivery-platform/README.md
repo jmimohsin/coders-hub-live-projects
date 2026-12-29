@@ -1,5 +1,7 @@
 # Webhook Delivery Platform
 
+**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=system-design-api-architecture)
+
 Replay webhook delivery attempts and separate temporary failures from permanent errors.
 
 [Course](https://coders-hub.com/courses/system-design-api-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -53,6 +55,12 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 [`server.mjs`](./server.mjs)
 
 Run node server.mjs and open the printed loopback URL. The sender posts to a loopback receiver that fails twice before accepting the event. Observe the retry delays.
+
+## Try one change
+
+Compare a 429 followed by a 200 with a 400 followed by a 200. Which sequence reaches the second attempt?
+
+[Read the documentation · MDN · HTTP 429 Too Many Requests](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429)
 
 ## Before shipping
 

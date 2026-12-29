@@ -1,5 +1,7 @@
 # Playwright Browser Automation
 
+**Full Project** · [More projects from this course](https://coders-hub.com/projects?course=python-mastery)
+
 Test a local checkout in Chromium, survive a layout change and capture evidence when the order fails.
 
 [Python Mastery](https://coders-hub.com/courses/python-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
@@ -55,6 +57,18 @@ If Chromium is missing, run the browser install command using the same virtual e
 2. Save `artifacts/failure.png` and `artifacts/trace.zip` from that run with restricted access and short retention.
 3. Run `python -m playwright show-trace artifacts/trace.zip`. In the [trace viewer](https://playwright.dev/python/docs/trace-viewer), compare the click snapshot with the failed status assertion. The receipt is pending even though the click succeeded.
 4. Rerun the wrapped fixture to confirm that changing the wrapper alone leaves the role locator intact.
+
+## Try one change
+
+Run the wrapped checkout before the broken one. Use the trace to decide whether the failure came from finding the button or waiting for confirmation.
+
+[Read the documentation · Playwright · Python getting started](https://playwright.dev/python/docs/intro)
+
+## Before shipping
+
+- [ ] Run the wrapped checkout and confirm the button still works after the layout change.
+- [ ] Run the broken fixture and verify that CI reports a failure and captures a trace.
+- [ ] Restrict artifact access and set a short retention period before sharing a run.
 
 ## Related lessons
 
