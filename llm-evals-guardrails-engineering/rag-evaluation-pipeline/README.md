@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all RAG Evaluation Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Move the gold document just outside the top results. Increase k by one but leave
 
 - [The RAG Triad: Context Relevance, Groundedness & Faithfulness](https://coders-hub.com/courses/llm-evals-guardrails-engineering/rag-triad-relevance-groundedness-faithfulness)
 - [Hallucination Detection & Claim Verification](https://coders-hub.com/courses/llm-evals-guardrails-engineering/hallucination-detection-claim-verification)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

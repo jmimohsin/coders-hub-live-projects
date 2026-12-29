@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`App.jsx`](./App.jsx)
+`App.jsx`
 
 In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Start and cancel a recorded stream, then begin another turn. The delay simulates token arrival without an AI service.
 
@@ -71,3 +71,7 @@ Insert a late chunk from the previous request, then cancel the current one. Iden
 
 - [The Lifecycle of an Effect & Re-render Cycles](https://coders-hub.com/courses/full-stack-react-internals/lifecycle-effect-re-render-cycles)
 - [Data Fetching, Race Conditions & Custom Hooks](https://coders-hub.com/courses/full-stack-react-internals/data-fetching-race-conditions-custom-hooks)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

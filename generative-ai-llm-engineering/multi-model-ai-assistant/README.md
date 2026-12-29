@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`assistant.mjs`](./assistant.mjs)
+`assistant.mjs`
 
 Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
 
@@ -71,3 +71,7 @@ Set the request length exactly at the cheapest eligible model’s context limit.
 
 - [Temperature, Sampling & Context Windows](https://coders-hub.com/courses/generative-ai-llm-engineering/temperature-sampling-context-windows)
 - [Production LLM Engineering — Cost, Latency & Reliability](https://coders-hub.com/courses/generative-ai-llm-engineering/cost-latency-shipping-ai-production)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

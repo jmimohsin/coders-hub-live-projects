@@ -53,7 +53,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Automated AI Release Gate scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -72,3 +72,7 @@ Start with a safe candidate and no regressions. Compare 500 ms with 501 ms, then
 
 - [Token, Latency & TTFT Cost Profiling](https://coders-hub.com/courses/llm-evals-guardrails-engineering/token-latency-ttft-cost-profiling)
 - [CI/CD Pipeline Integration for Evals](https://coders-hub.com/courses/llm-evals-guardrails-engineering/cicd-pipeline-integration-for-evals)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

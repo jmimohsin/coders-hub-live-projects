@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`project.sql`](./project.sql)
+`project.sql`
 
 Open project.sql in a fresh SQLite database and run it as a script. Check the monthly totals of 30, 40, 40 and 10, then inspect each change.
 
@@ -71,3 +71,7 @@ Compare an annual fee of 1200 with a monthly fee of 100. Advance to the contract
 
 - [Aggregations & The GROUP BY Conveyor Belt](https://coders-hub.com/courses/sql-relational-database-mastery/aggregations-group-by-conveyor-belt)
 - [Window Functions Demystified: Partitions & Rankings](https://coders-hub.com/courses/sql-relational-database-mastery/window-functions-demystified)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

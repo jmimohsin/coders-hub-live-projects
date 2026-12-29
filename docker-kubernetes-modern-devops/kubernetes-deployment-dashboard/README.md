@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`dashboard.mjs`](./dashboard.mjs)
+`dashboard.mjs`
 
 Run node dashboard.mjs with the example fixtures or pass a saved DeploymentList file as the first argument. Only use sanitized local exports.
 
@@ -71,3 +71,7 @@ Keep all replicas available but move the observed generation one step behind the
 
 - [Kubernetes Architecture: Control Plane vs. Worker Nodes](https://coders-hub.com/courses/docker-kubernetes-modern-devops/kubernetes-architecture-control-plane-nodes)
 - [Pods, ReplicaSets & Zero-Downtime Rolling Updates](https://coders-hub.com/courses/docker-kubernetes-modern-devops/pods-replicasets-rolling-updates)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

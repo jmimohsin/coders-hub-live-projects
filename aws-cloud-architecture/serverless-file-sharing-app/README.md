@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`handler.py`](./handler.py)
+`handler.py`
 
 Use handler.py only behind an API Gateway JWT authorizer in a test account. Configure BUCKET and GRANT_TABLE, restrict the function to read the grants table and private objects, and store each grant under its id with reader, key and expires. Keep the returned URL private.
 
@@ -71,3 +71,7 @@ Keep the file and expiry fixed and change the requesting user. Compare the ident
 
 - [IAM Demystified: Users, Groups, Roles & Policies](https://coders-hub.com/courses/aws-cloud-architecture/iam-demystified-users-groups-roles-policies)
 - [Object Storage with S3 & CloudFront CDN](https://coders-hub.com/courses/aws-cloud-architecture/object-storage-s3-cloudfront-cdn)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

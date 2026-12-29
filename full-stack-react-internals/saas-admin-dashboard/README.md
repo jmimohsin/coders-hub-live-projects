@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`App.jsx`](./App.jsx)
+`App.jsx`
 
 In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Switch between workspaces and compare occupied seats with available seats.
 
@@ -71,3 +71,7 @@ Filter by role until only one person appears. Compare the visible row count with
 
 - [How React Updates the Screen with useState](https://coders-hub.com/courses/full-stack-react-internals/modern-javascript-typescript-react)
 - [Data Fetching, Race Conditions & Custom Hooks](https://coders-hub.com/courses/full-stack-react-internals/data-fetching-race-conditions-custom-hooks)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`project.sql`](./project.sql)
+`project.sql`
 
 Open project.sql in a fresh SQLite database and run it as a script. Ada’s paid order totals 70 cents across two lines. Sam’s totals 80.
 
@@ -71,3 +71,7 @@ Add a second line item to a paid order and another to a cancelled order. Which o
 
 - [JOINs Visualized: Combining Tables Row by Row](https://coders-hub.com/courses/sql-relational-database-mastery/joins-visualized-row-by-row)
 - [Database Design & Normalization: 1NF to 3NF](https://coders-hub.com/courses/sql-relational-database-mastery/database-design-normalization-1nf-3nf)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Automated KPI Reporting scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Set the weekly goal equal to the observed total. Now remove one day and compare 
 
 - [Business Metrics & Unit Economics: ARR, CAC, LTV & Metric Trees](https://coders-hub.com/courses/data-analytics-business-intelligence/business-metrics-unit-economics)
 - [Designing Executive Dashboards: Visual Hierarchy & Actionable BI](https://coders-hub.com/courses/data-analytics-business-intelligence/designing-executive-dashboards)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

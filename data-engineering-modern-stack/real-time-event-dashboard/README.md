@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Real-Time Event Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Place one event exactly at the left edge of the window and one at the current ti
 
 - [Batch vs. Streaming: When Does Your Data Arrive?](https://coders-hub.com/courses/data-engineering-modern-stack/data-ingestion-batch-vs-streaming)
 - [Message Brokers & Event Streams: Kafka & RabbitMQ](https://coders-hub.com/courses/data-engineering-modern-stack/message-brokers-event-streams-kafka-rabbitmq)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

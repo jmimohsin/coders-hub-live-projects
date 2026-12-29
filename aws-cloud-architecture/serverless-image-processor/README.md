@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`handler.py`](./handler.py)
+`handler.py`
 
 For an AWS Lambda adapter package Pillow and boto3 with handler.py. Configure an incoming/ S3 event and restrict read and write permissions to the corresponding prefixes. The browser uses a pixel matrix. This adapter decodes actual PNGs.
 
@@ -71,3 +71,7 @@ Feed the output key back as a new event. Trace which check prevents another thum
 
 - [Object Storage with S3 & CloudFront CDN](https://coders-hub.com/courses/aws-cloud-architecture/object-storage-s3-cloudfront-cdn)
 - [Serverless Computing with AWS Lambda & API Gateway](https://coders-hub.com/courses/aws-cloud-architecture/serverless-computing-aws-lambda-api-gateway)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

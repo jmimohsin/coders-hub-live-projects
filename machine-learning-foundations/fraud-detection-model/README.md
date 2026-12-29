@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Fraud Detection Model scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Set the review threshold exactly equal to one score, then raise it slightly. Tra
 
 - [Logistic Regression & Binary Classification](https://coders-hub.com/courses/machine-learning-foundations/logistic-regression-binary-classification)
 - [Model Evaluation & The Confusion Matrix](https://coders-hub.com/courses/machine-learning-foundations/model-evaluation-confusion-matrix)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

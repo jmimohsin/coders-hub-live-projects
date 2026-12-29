@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`Main.java`](./Main.java)
+`Main.java`
 
 Run java Main.java with JDK 17 or newer. Inspect how putIfAbsent handles retries in one process. The test verifies the final balance after concurrent requests. A durable service also needs transactional storage.
 
@@ -71,3 +71,7 @@ Replay a sandbox charge with the same key and amount. Then keep the key but chan
 
 - [Database Transactions & ACID Isolation Levels](https://coders-hub.com/courses/java-spring-boot-enterprise/database-transactions-acid-isolation-levels)
 - [Microservices: OpenFeign, Kafka Event Streams & Resilience4j](https://coders-hub.com/courses/java-spring-boot-enterprise/microservices-openfeign-kafka-resilience4j)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`quarantine.py`](./quarantine.py)
+`quarantine.py`
 
 Run python quarantine.py in a private directory. The test stores sample text under a random name, rejects non-text data and cleans up its temporary directory. This is a quarantine stage only.
 
@@ -71,3 +71,7 @@ Compare equal-length strings of ASCII and accented characters near the byte limi
 
 - [Secrets & Dependency Safety](https://coders-hub.com/courses/cybersecurity-essentials/secrets-dependency-safety)
 - [Production Security Checklist & Threat Modeling](https://coders-hub.com/courses/cybersecurity-essentials/security-checklist-for-shipping)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

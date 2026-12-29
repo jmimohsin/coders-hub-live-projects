@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`server.mjs`](./server.mjs)
+`server.mjs`
 
 Run node server.mjs and open the printed loopback URL. Choose a sample alias to preview its HTTP status and target. Redirects stay in preview mode.
 
@@ -71,3 +71,7 @@ Resolve the same key one tick before expiry and at expiry. Compare the second re
 
 - [Caching Strategies: Cache-Aside, Write-Through & CDN Edge](https://coders-hub.com/courses/system-design-api-architecture/caching-strategies-write-through-cache-aside-cdn)
 - [Database Scaling: Read Replicas, Partitioning & Sharding](https://coders-hub.com/courses/system-design-api-architecture/database-scaling-sharding-replication-pooling)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

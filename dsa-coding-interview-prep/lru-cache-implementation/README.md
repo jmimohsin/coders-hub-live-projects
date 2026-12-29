@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all LRU Cache Implementation scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ At capacity two, access A, B, A, C. Which key does the second visit to A protect
 
 - [Hash Maps & Sets: O(1) Lookups & Collisions](https://coders-hub.com/courses/dsa-coding-interview-prep/hash-maps-sets-o1-lookups-collisions)
 - [Linked Lists & In-Place Reversal](https://coders-hub.com/courses/dsa-coding-interview-prep/linked-lists-in-place-reversal)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

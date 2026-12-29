@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Autocomplete Search Engine scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Change the case of the prefix and give two matching words the same frequency. Ho
 
 - [Hash Maps & Sets: O(1) Lookups & Collisions](https://coders-hub.com/courses/dsa-coding-interview-prep/hash-maps-sets-o1-lookups-collisions)
 - [Trees & Binary Search Trees (BST)](https://coders-hub.com/courses/dsa-coding-interview-prep/trees-binary-search-trees-bst)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

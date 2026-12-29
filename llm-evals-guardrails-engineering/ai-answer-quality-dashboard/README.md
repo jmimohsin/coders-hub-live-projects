@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all AI Answer Quality Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Change only capitalization and surrounding spaces, then change one word. Which d
 
 - [LLM-as-a-Judge Architecture & Bias Mitigation](https://coders-hub.com/courses/llm-evals-guardrails-engineering/llm-as-a-judge-bias-mitigation)
 - [Exact & Semantic Similarity Metrics](https://coders-hub.com/courses/llm-evals-guardrails-engineering/exact-and-semantic-similarity-metrics)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`contract.rt`](./contract.rt) · [`verify.mjs`](./verify.mjs)
+`contract.rt` · `verify.mjs`
 
 Run node verify.mjs to check every starting byte and every delta between −255 and 255. This is bounded model testing, not a machine-checked Rattle proof. Use contract.rt as an unverified specification exercise in a Rattle crate. Compare its clauses with the finite checks. See the [Rattle contract reference](https://github.com/anthropics/rattle/blob/main/rattle/docs/REFERENCE.md#contracts).
 
@@ -71,3 +71,7 @@ Try reaching 255 exactly, then adding one more unit. Compare rejecting the chang
 
 - [Preconditions and postconditions at a call site](https://coders-hub.com/courses/anthropic-rattle-mastery/preconditions-postconditions-contracts)
 - [Struct invariants through construction and mutation](https://coders-hub.com/courses/anthropic-rattle-mastery/struct-invariants-and-valid-states)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

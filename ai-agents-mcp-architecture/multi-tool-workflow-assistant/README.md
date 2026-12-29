@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`assistant.mjs`](./assistant.mjs)
+`assistant.mjs`
 
 Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
 
@@ -71,3 +71,7 @@ Give the calculator a quantity of zero. Which step must stop before a quote can 
 
 - [Tools, Resources, and Prompts: The Three MCP Pillars](https://coders-hub.com/courses/ai-agents-mcp-architecture/tools-resources-prompts-three-mcp-pillars)
 - [Error Recovery, Retries & Self-Correction](https://coders-hub.com/courses/ai-agents-mcp-architecture/error-recovery-retries-self-correction)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

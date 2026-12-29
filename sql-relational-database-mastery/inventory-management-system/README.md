@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`project.sql`](./project.sql)
+`project.sql`
 
 Open project.sql in a fresh SQLite database and run it as a script. Two identical requests and an oversell leave three units. Retry with an exact reservation of three.
 
@@ -71,3 +71,7 @@ Reserve the exact remaining quantity, then repeat the same request ID. Check bot
 
 - [Database Design & Normalization: 1NF to 3NF](https://coders-hub.com/courses/sql-relational-database-mastery/database-design-normalization-1nf-3nf)
 - [Transactions, ACID & Locking: Concurrency & Isolation](https://coders-hub.com/courses/sql-relational-database-mastery/transactions-acid-locking)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

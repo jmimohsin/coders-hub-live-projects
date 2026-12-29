@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`App.jsx`](./App.jsx)
+`App.jsx`
 
 In a React project with JSX support, put App.jsx and main.mjs together in src and render the default App component. Open two tabs on the same origin. Move a task in either tab to broadcast a revision. The sample uses in-memory updates and assumes a single writer at a time.
 
@@ -71,3 +71,7 @@ Move T1 twice. Replay the older version last and check whether the final column 
 
 - [How React Updates the Screen with useState](https://coders-hub.com/courses/full-stack-react-internals/modern-javascript-typescript-react)
 - [The Lifecycle of an Effect & Re-render Cycles](https://coders-hub.com/courses/full-stack-react-internals/lifecycle-effect-re-render-cycles)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

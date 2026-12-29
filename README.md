@@ -193,3 +193,13 @@ Keep the original tests, add one edge case and document the result with syntheti
 Projects are optional. Your chapter progress and certificate eligibility remain separate. For a guided explanation, follow the lesson links in each project folder.
 
 [Explore Coders Hub](https://coders-hub.com/) · [Browse free courses](https://coders-hub.com/courses) · [Download a project folder](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader)
+
+## Support the projects
+
+If a project helped you learn something, star the repository or share the folder with another learner. When reporting a problem, include the project name, the command you ran and the result you expected. Remove secrets and private data first.
+
+**[☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)** · [Report an issue](https://github.com/jmimohsin/coders-hub-live-projects/issues) · [Support Coders Hub](https://coders-hub.com/support)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/)

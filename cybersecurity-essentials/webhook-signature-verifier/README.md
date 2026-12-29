@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`server.mjs`](./server.mjs)
+`server.mjs`
 
 Run node server.mjs and open the printed loopback URL. The self-test signs a local event with a test key and posts it to the receiver. The receiver verifies the original bytes and checks the event ID.
 
@@ -71,3 +71,7 @@ Compare the original body with a version containing one extra space. Why can mat
 
 - [How Apps Store Passwords and Verify Logins](https://coders-hub.com/courses/cybersecurity-essentials/hashing-vs-encryption-cryptography)
 - [Secrets & Dependency Safety](https://coders-hub.com/courses/cybersecurity-essentials/secrets-dependency-safety)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`Main.java`](./Main.java)
+`Main.java`
 
 Run java Main.java with JDK 17 or newer. Run the transition tests, then add a legal refund event to the enum and the transition table.
 
@@ -71,3 +71,7 @@ Cancel an unpaid order and then cancel a paid order. Why does only the second se
 
 - [Spring Data JPA & Hibernate Internals](https://coders-hub.com/courses/java-spring-boot-enterprise/spring-data-jpa-hibernate-internals)
 - [Database Transactions & ACID Isolation Levels](https://coders-hub.com/courses/java-spring-boot-enterprise/database-transactions-acid-isolation-levels)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

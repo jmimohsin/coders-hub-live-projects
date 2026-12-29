@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`monitor.py`](./monitor.py)
+`monitor.py`
 
 In a virtual environment run python -m pip install playwright and python -m playwright install chromium. Run python monitor.py to schedule three local checks, with an intentional failure on the second. Open trace-1.zip locally with playwright show-trace trace-1.zip.
 
@@ -71,3 +71,7 @@ Run three failures followed by a pass with retries disabled. Count the traces an
 
 - [CI/CD with GitHub Actions & Container Registries](https://coders-hub.com/courses/docker-kubernetes-modern-devops/cicd-github-actions-container-registries)
 - [Production Observability: Probes, Limits & Autoscaling](https://coders-hub.com/courses/docker-kubernetes-modern-devops/production-observability-probes-limits-autoscaling)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

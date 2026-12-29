@@ -68,3 +68,7 @@ Cast a Yes vote and then a No vote with the same user ID. Verify that the total 
 
 - [Files, APIs and Automation](https://coders-hub.com/courses/python-mastery/files-apis-automation-scripts)
 - [Testing and Shipping](https://coders-hub.com/courses/python-mastery/packaging-testing-shipping-production)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

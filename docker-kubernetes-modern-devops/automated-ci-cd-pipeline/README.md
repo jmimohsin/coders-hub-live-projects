@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`pipeline.yml`](./pipeline.yml)
+`pipeline.yml`
 
 Copy pipeline.yml into .github/workflows in a standalone repository with the two scripts at its root. Run manually to test and package the checked revision. Production promotion stays disabled.
 
@@ -71,3 +71,7 @@ Start with Ready and turn off Tests passed. Restore it, then change only the tes
 
 - [How Docker Builds and Caches Image Layers](https://coders-hub.com/courses/docker-kubernetes-modern-devops/dockerfile-anatomy-layer-caching)
 - [CI/CD with GitHub Actions & Container Registries](https://coders-hub.com/courses/docker-kubernetes-modern-devops/cicd-github-actions-container-registries)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

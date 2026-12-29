@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Data Quality Monitor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Give a duplicate customer ID a negative age. Check whether the report preserves 
 
 - [Transformation with dbt & SQL Models](https://coders-hub.com/courses/data-engineering-modern-stack/transformation-dbt-sql-models)
 - [Data Quality, Schema Evolution & Anomaly Alerts](https://coders-hub.com/courses/data-engineering-modern-stack/data-quality-schema-evolution-anomaly-alerts)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

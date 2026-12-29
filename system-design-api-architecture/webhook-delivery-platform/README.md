@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`server.mjs`](./server.mjs)
+`server.mjs`
 
 Run node server.mjs and open the printed loopback URL. The sender posts to a loopback receiver that fails twice before accepting the event. Observe the retry delays.
 
@@ -71,3 +71,7 @@ Compare a 429 followed by a 200 with a 400 followed by a 200. Which sequence rea
 
 - [Asynchronous Processing: Message Queues & Dead-Letter Queues](https://coders-hub.com/courses/system-design-api-architecture/asynchronous-processing-message-queues-workers)
 - [Reliability & Resiliency: Rate Limiting & Circuit Breakers](https://coders-hub.com/courses/system-design-api-architecture/reliability-rate-limiting-circuit-breakers)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

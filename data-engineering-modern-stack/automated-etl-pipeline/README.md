@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Automated ETL Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Replay an identical row with the same ID. Compare the warehouse total with a sec
 
 - [ETL vs. ELT: Modern Cloud Data Stacks](https://coders-hub.com/courses/data-engineering-modern-stack/etl-vs-elt-modern-cloud-data-stacks)
 - [Orchestration & DAGs with Apache Airflow](https://coders-hub.com/courses/data-engineering-modern-stack/orchestration-dags-apache-airflow)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

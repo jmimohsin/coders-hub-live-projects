@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`login.py`](./login.py)
+`login.py`
 
 Run python login.py in an environment with argon2-cffi installed. This standalone example uses a randomly generated test password, a simulated second factor and an in-memory session. Do not use the demo as a public authentication service.
 
@@ -71,3 +71,7 @@ Keep the password check successful and turn off the second factor. Check that th
 
 - [Passwords, Tokens & Secure Login](https://coders-hub.com/courses/cybersecurity-essentials/passwords-tokens-secure-login)
 - [Production Security Checklist & Threat Modeling](https://coders-hub.com/courses/cybersecurity-essentials/security-checklist-for-shipping)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

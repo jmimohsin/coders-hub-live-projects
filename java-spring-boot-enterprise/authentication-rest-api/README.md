@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`Main.java`](./Main.java)
+`Main.java`
 
 Run java Main.java with JDK 17 or newer. The self-test starts a temporary loopback HTTP server, checks 401, 403 and 200 with synthetic bearer sessions, then shuts down. This is an authorization fixture, not a public identity provider.
 
@@ -71,3 +71,7 @@ Request the audit path with a regular account and then an expired session. Expla
 
 - [Building Production RESTful APIs with Spring MVC](https://coders-hub.com/courses/java-spring-boot-enterprise/building-production-rest-apis-spring-mvc)
 - [Spring Security & Stateless JWT Authentication](https://coders-hub.com/courses/java-spring-boot-enterprise/spring-security-stateless-jwt-authentication)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

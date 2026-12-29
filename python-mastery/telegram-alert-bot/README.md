@@ -50,7 +50,7 @@ Keep tokens out of source, screenshots and logs. If startup fails, verify the en
 
 ### Check the retry budget
 
-Use [the environment template](./.env.example) as a private checklist. The script reads environment variables and does not load this file automatically. Never put real tokens into the tracked example.
+Use `.env.example` as a private checklist. The script reads environment variables and does not load this file automatically. Never put real tokens into the tracked example.
 
 Run `python -m unittest -v` to replay two rate limits followed by success. The fake clock records each requested wait. A permanent error stops the loop. [Telegram response parameters](https://core.telegram.org/bots/api#responseparameters) explain the retry field.
 
@@ -70,3 +70,7 @@ Repeat the down state three times before recovery. Count messages separately fro
 
 - [Files, APIs and Automation](https://coders-hub.com/courses/python-mastery/files-apis-automation-scripts)
 - [Testing and Shipping](https://coders-hub.com/courses/python-mastery/packaging-testing-shipping-production)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

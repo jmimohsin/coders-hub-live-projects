@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`handler.mjs`](./handler.mjs)
+`handler.mjs`
 
 Use handler.mjs beside main.mjs in a Node.js Lambda. Invoke with a daily-cost example and pass the returned alert to a separate notification step. Persist the sent flag by budget period after delivery.
 
@@ -71,3 +71,7 @@ Set the budget equal to the forecast. Set sent to true and repeat the calculatio
 
 - [Serverless Computing with AWS Lambda & API Gateway](https://coders-hub.com/courses/aws-cloud-architecture/serverless-computing-aws-lambda-api-gateway)
 - [CloudWatch, Logging & Production Observability](https://coders-hub.com/courses/aws-cloud-architecture/cloudwatch-logging-production-observability)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

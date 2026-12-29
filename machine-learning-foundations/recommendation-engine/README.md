@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`report.mjs`](./report.mjs)
+`report.mjs`
 
 Run node report.mjs to produce a local HTML comparison of all Recommendation Engine scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
 
@@ -71,3 +71,7 @@ Mark the highest-ranked title as seen. Compare the next recommendation’s match
 
 - [Train, Validate and Test Without Overfitting](https://coders-hub.com/courses/machine-learning-foundations/data-preprocessing-feature-engineering)
 - [Unsupervised Learning: K-Means Clustering & PCA](https://coders-hub.com/courses/machine-learning-foundations/unsupervised-learning-kmeans-pca)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)

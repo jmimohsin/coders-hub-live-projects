@@ -52,7 +52,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 ## Companion exercise
 
-[`server.mjs`](./server.mjs)
+`server.mjs`
 
 Run node server.mjs and open the printed loopback URL. The server streams ordered notifications as server-sent events, closing after the last message.
 
@@ -71,3 +71,7 @@ Set the reconnect cursor to the sequence of an existing notification. Replay tha
 
 - [Real-Time Protocols: Polling vs. SSE vs. WebSockets](https://coders-hub.com/courses/system-design-api-architecture/real-time-protocols-polling-sse-websockets)
 - [Asynchronous Processing: Message Queues & Dead-Letter Queues](https://coders-hub.com/courses/system-design-api-architecture/asynchronous-processing-message-queues-workers)
+
+---
+
+Built with ❤️ by [Coders Hub](https://coders-hub.com/) · [☕ Buy me a coffee](https://buymeacoffee.com/coders_hub)
