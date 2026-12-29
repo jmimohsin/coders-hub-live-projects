@@ -2,6 +2,13 @@
 export async function run(input) {
   // Step 1 · Draft request
   const { draft, approved, used } = input;
+  const complete = (message) =>
+    typeof message?.to === "string" &&
+    message.to.trim() &&
+    typeof message.text === "string" &&
+    message.text.trim();
+  if (!complete(draft) || !complete(approved) || typeof used !== "boolean")
+    return { result: "Needs approval" };
   // Step 2 · Review payload
   if (!approved || used) return { result: "Needs approval" };
   // Step 3 · Match consent

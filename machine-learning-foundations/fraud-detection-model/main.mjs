@@ -2,6 +2,20 @@
 export async function run(input) {
   // Step 1 · Risk signals
   const { records, threshold } = input;
+  if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1)
+    throw new RangeError("Use a threshold between 0 and 1.");
+  if (
+    !Array.isArray(records) ||
+    !records.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === 3 &&
+        [0, 1].includes(row[0]) &&
+        Number.isFinite(row[1]) &&
+        typeof row[2] === "boolean",
+    )
+  )
+    throw new TypeError("Each record needs a device flag, amount and boolean label.");
   // Step 2 · Score records
   const scores = records.map(
     ([device, amount]) => 1 / (1 + Math.exp(3 - 2 * device - amount / 100)),

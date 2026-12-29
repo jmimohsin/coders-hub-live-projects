@@ -17,3 +17,16 @@ assert.deepEqual(await run({ ...handbook, chunkWords: 2 }), {
 assert.equal((await run({ pages: [], question: "policy" })).result, "No evidence");
 assert.equal((await run({ ...handbook, question: "a ?" })).result, "No evidence");
 assert.equal((await run({ pages: ["same", "same"], question: "same" })).result, "Page 1");
+
+// A chunk boundary can split two keywords. Ties keep the first passage.
+const policy = { pages: ["late fee", "late fee waiver"], question: "LATE waiver" };
+assert.equal((await run(policy)).result, "Page 2");
+assert.deepEqual(await run({ ...policy, chunkWords: 1 }), {
+  result: "Page 1",
+  quote: "late",
+  matches: 1,
+});
+assert.deepEqual(await run({ ...policy, question: "  " }), { result: "No evidence" });
+assert.equal((await run({ pages: ["Café policy"], question: "CAFÉ café" })).matches, 1);
+await assert.rejects(run({ pages: [null], question: "fee" }), /text pages/);
+await assert.rejects(run({ pages: ["fee"], question: 42 }), /question/);

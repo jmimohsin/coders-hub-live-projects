@@ -2,6 +2,17 @@
 export async function run(input) {
   // Step 1 · Viewing history
   const { likes, seen, catalog } = input;
+  const strings = (items) => Array.isArray(items) && items.every((t) => typeof t === "string");
+  if (
+    !strings(likes) ||
+    !strings(seen) ||
+    !Array.isArray(catalog) ||
+    !catalog.every(
+      (row) =>
+        Array.isArray(row) && row.length === 2 && typeof row[0] === "string" && strings(row[1]),
+    )
+  )
+    throw new TypeError("Use lists of interests, seen titles and title/tag pairs.");
   // Step 2 · Build profile
   const profile = new Set(likes);
   // Step 3 · Score titles

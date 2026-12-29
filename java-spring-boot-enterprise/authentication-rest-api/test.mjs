@@ -17,3 +17,19 @@ const check3 = await run({ ...structuredClone(base), path: "/other", session: "d
 assert.equal(check3.result, 404);
 const check4 = await run({ ...structuredClone(base), session: "demo-a" });
 assert.equal(check4.result, 403);
+
+// Validate the session before disclosing route or role information.
+assert.deepEqual(await run({}), { result: 401 });
+assert.deepEqual(await run({ session: "", path: "/missing" }), { result: 401 });
+assert.deepEqual(await run({ session: "demo-a", path: "/me", age: 0 }), {
+  result: 200,
+  role: "member",
+});
+assert.deepEqual(await run({ session: "demo-a", path: "/audit", age: 300 }), { result: 401 });
+assert.deepEqual(await run({ session: "demo-b", path: "/audit/logs" }), {
+  result: 404,
+  role: "admin",
+});
+for (const age of [-1, NaN, null, "0"]) {
+  assert.deepEqual(await run({ session: "demo-b", path: "/audit", age }), { result: 401 });
+}

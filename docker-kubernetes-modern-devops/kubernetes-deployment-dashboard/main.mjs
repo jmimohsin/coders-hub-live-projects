@@ -2,6 +2,11 @@
 export async function run(input) {
   // Step 1 · Deployment
   const { spec, status, generation } = input;
+  const count = (n) => Number.isSafeInteger(n) && n >= 0;
+  if (!count(generation) || !count(spec?.replicas) || !count(status?.observedGeneration))
+    return { result: "Pending" };
+  if (![status.replicas, status.updatedReplicas, status.availableReplicas].every(count))
+    return { result: "Pending" };
   const n = spec.replicas;
   // Step 2 · Check freshness
   if (status.observedGeneration !== generation) return { result: "Pending" };

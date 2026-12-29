@@ -8,6 +8,8 @@ export async function run(input) {
     ["demo-b", "admin"],
   ]);
   const role = sessions.get(session);
+  if (input.age !== undefined && (!Number.isFinite(input.age) || input.age < 0))
+    return { result: 401 };
   if (!role || (input.age ?? 0) >= 300) return { result: 401 };
   // Step 3 · Check role
   if (path === "/audit" && role !== "admin") return { result: 403 };

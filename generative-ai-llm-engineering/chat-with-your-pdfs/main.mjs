@@ -2,6 +2,12 @@
 export async function run(input) {
   // Step 1 · Page text
   const { pages, question } = input;
+  if (
+    !Array.isArray(pages) ||
+    !pages.every((page) => typeof page === "string") ||
+    typeof question !== "string"
+  )
+    throw new TypeError("Supply text pages and a question.");
   // Step 2 · Query words
   const words = (s) => new Set(s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []);
   const keys = [...words(question)].filter((w) => w.length > 2);

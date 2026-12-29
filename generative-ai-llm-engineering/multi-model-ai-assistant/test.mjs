@@ -17,3 +17,20 @@ const check3 = await run({ ...structuredClone(base), tokens: 8193 });
 assert.equal(check3.result, "No fit");
 const check4 = await run({ ...structuredClone(base), deadline: 149 });
 assert.equal(check4.result, "No fit");
+
+// Check the shortlist as well as the winning name.
+const route = (tokens, deadline) => run({ tokens, deadline });
+assert.deepEqual((await route(2048, 800)).eligible, ["Fast", "Long"]);
+assert.deepEqual((await route(2049, 799)).eligible, []);
+assert.deepEqual((await route(2049, 800)).eligible, ["Long"]);
+assert.equal((await route(0, 0)).result, "No fit");
+await assert.rejects(run({}), RangeError);
+for (const args of [
+  [-1, 800],
+  [0.5, 800],
+  [1, -1],
+  [1, NaN],
+  ["1", 800],
+]) {
+  await assert.rejects(route(...args), RangeError);
+}

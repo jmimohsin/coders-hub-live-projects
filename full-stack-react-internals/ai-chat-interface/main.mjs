@@ -2,10 +2,20 @@
 export async function run(input) {
   // Step 1 · Chat turn
   const { request, events } = input;
+  if (!Number.isSafeInteger(request) || !Array.isArray(events))
+    throw new TypeError("Use a numeric request ID and an event list.");
   let text = "",
     cancelled = false;
   // Step 2 · Read chunks
-  for (const [id, chunk] of events) {
+  for (const event of events) {
+    if (
+      !Array.isArray(event) ||
+      event.length !== 2 ||
+      !Number.isSafeInteger(event[0]) ||
+      (typeof event[1] !== "string" && event[1] !== null)
+    )
+      throw new TypeError("Use an ID and a text chunk or null.");
+    const [id, chunk] = event;
     // Step 3 · Filter stream
     if (id !== request) continue;
     if (chunk === null) {

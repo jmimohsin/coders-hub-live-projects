@@ -25,3 +25,15 @@ assert.deepEqual(await trace(1, ["a", "a"]), {
   oldestFirst: ["a"],
   evicted: [],
 });
+
+// Repeated reads refresh a single slot. Reintroducing an evicted key is a miss.
+assert.deepEqual(await trace(2, ["a", "a", "a"]), { result: 2, oldestFirst: ["a"], evicted: [] });
+assert.deepEqual(await trace(1, ["a", "b", "a"]), {
+  result: 0,
+  oldestFirst: ["a"],
+  evicted: ["a", "b"],
+});
+assert.deepEqual(await trace(2, ["a", "b"]), { result: 0, oldestFirst: ["a", "b"], evicted: [] });
+assert.equal((await trace(2, [1, "1", 1])).result, 1);
+await assert.rejects(trace(2, "abc"), /array/);
+for (const capacity of [-1, 0.5, NaN]) await assert.rejects(trace(capacity, []), RangeError);

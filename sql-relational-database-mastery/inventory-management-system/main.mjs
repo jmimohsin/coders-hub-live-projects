@@ -2,10 +2,23 @@
 export async function run(input) {
   // Step 1 · Stock ledger
   let remaining = input.stock;
+  if (!Number.isSafeInteger(remaining) || remaining < 0)
+    throw new RangeError("Invalid initial stock.");
+  if (!Array.isArray(input.requests)) throw new TypeError("Requests must be an array.");
   const seen = new Set(),
     log = [];
   // Step 2 · Request IDs
-  for (const [id, qty] of input.requests) {
+  for (const request of input.requests) {
+    if (
+      !Array.isArray(request) ||
+      request.length !== 2 ||
+      typeof request[0] !== "string" ||
+      !request[0].trim()
+    ) {
+      log.push("rejected");
+      continue;
+    }
+    const [id, qty] = request;
     if (seen.has(id)) {
       log.push("duplicate");
       continue;

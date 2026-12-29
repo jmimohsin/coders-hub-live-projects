@@ -2,6 +2,8 @@
 export async function run(input) {
   // Step 1 · Request
   const { tokens, deadline } = input;
+  if (!Number.isSafeInteger(tokens) || tokens < 0 || !Number.isFinite(deadline) || deadline < 0)
+    throw new RangeError("Use a nonnegative whole token count and a nonnegative deadline.");
   // Step 2 · Model catalog
   const models = [
     { name: "Long", context: 8192, ms: 800, cost: 4, reply: "The report lists three risks." },

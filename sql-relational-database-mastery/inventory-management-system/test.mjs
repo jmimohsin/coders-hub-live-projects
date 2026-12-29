@@ -32,3 +32,20 @@ assert.deepEqual(
   },
 );
 for (const qty of [-1, 0, 1.5, NaN]) assert.equal((await reserve([["a", qty]])).result, 4);
+
+// A retry with a changed quantity must not consume the remaining stock.
+assert.deepEqual(await run({ stock: 0, requests: [["a", 1]] }), { result: 0, log: ["rejected"] });
+assert.deepEqual(
+  await reserve([
+    ["a", 1],
+    ["a", 3],
+    ["b", 3],
+  ]),
+  { result: 0, log: ["reserved", "duplicate", "reserved"] },
+);
+assert.deepEqual(await reserve([["", 1], [" ", 1], null, ["b", 4]]), {
+  result: 0,
+  log: ["rejected", "rejected", "rejected", "reserved"],
+});
+await assert.rejects(run({ stock: -1, requests: [] }), RangeError);
+await assert.rejects(run({ stock: 4, requests: "a" }), /array/);

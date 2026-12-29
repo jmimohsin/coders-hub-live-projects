@@ -35,3 +35,38 @@ assert.deepEqual(
     cancelled: false,
   },
 );
+
+// Identical chunks can be intentional. Stop at the first matching cancellation.
+assert.deepEqual(
+  await stream([
+    [2, "ha"],
+    [2, "ha"],
+  ]),
+  { result: "haha", cancelled: false },
+);
+assert.deepEqual(
+  await stream([
+    [2, "a"],
+    [2, null],
+    [2, null],
+    [2, "late"],
+  ]),
+  { result: "a", cancelled: true },
+);
+assert.deepEqual(
+  await stream([
+    [3, "old"],
+    [3, null],
+  ]),
+  { result: "Empty", cancelled: false },
+);
+assert.deepEqual(
+  await stream([
+    [2, ""],
+    [2, "🙂"],
+  ]),
+  { result: "🙂", cancelled: false },
+);
+await assert.rejects(stream("not a list"), /event list/);
+for (const event of [[2], ["2", "text"], [2, 42], null])
+  await assert.rejects(stream([event]), /chunk/);

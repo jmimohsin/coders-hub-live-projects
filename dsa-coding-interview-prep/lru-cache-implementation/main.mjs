@@ -1,6 +1,9 @@
 // LRU Cache Implementation · local training example
 export async function run(input) {
   // Step 1 · Key requests
+  if (!Number.isSafeInteger(input.capacity) || input.capacity < 0)
+    throw new RangeError("Capacity must be a nonnegative integer.");
+  if (!Array.isArray(input.keys)) throw new TypeError("Keys must be an array.");
   const cache = new Map(),
     evicted = [];
   let hits = 0;

@@ -20,3 +20,19 @@ const check4 = await run({
   status: { observedGeneration: 3, updatedReplicas: 3, replicas: 3, availableReplicas: 2 },
 });
 assert.equal(check4.result, "Rolling");
+
+// A missing observation differs from an explicit scale-to-zero.
+assert.deepEqual(await run({}), { result: "Pending" });
+assert.deepEqual(await run({ ...base, status: { observedGeneration: 3 } }), { result: "Pending" });
+const scaled = {
+  generation: 4,
+  spec: { replicas: 0 },
+  status: { observedGeneration: 4, replicas: 0, updatedReplicas: 0, availableReplicas: 0 },
+};
+assert.deepEqual(await run(scaled), { result: "Complete", desired: 0, available: 0, updated: 0 });
+assert.equal((await run({ ...scaled, paused: true, generation: 5 })).result, "Pending");
+assert.equal((await run({ ...base, status: { ...base.status, replicas: 4 } })).result, "Rolling");
+assert.equal(
+  (await run({ ...base, status: { ...base.status, updatedReplicas: -1 } })).result,
+  "Pending",
+);
