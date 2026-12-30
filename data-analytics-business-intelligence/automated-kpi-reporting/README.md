@@ -41,11 +41,11 @@ node build/app.mjs publish week.json
 
 ### Follow the code
 
-1. **app** in `build/Weekly input.mjs`. Generate a local JSON file using the sample switch. Check the target and timestamp.
-2. **week** in `build/Calendar.mjs`. Align the rows to seven UTC dates. Reject repeats and dates outside the week.
-3. **week** in `build/Freshness.mjs`. Pass the counts and age to the browser model. At exactly 24 hours the data is still fresh.
-4. **report** in `build/HTML output.mjs`. Render each count against the largest day. Incomplete weeks withhold the difference.
-5. **test** in `build/Date checks.mjs`. Run the leap-day and missing-day checks. Zero survives the calendar join.
+1. **Weekly input** in `build/app.mjs`. Generate a local JSON file using the sample switch. Check the target and timestamp.
+2. **Calendar** in `build/week.mjs`. Align the rows to seven UTC dates. Reject repeats and dates outside the week.
+3. **Freshness** in `build/week.mjs`. Pass the counts and age to the browser model. At exactly 24 hours the data is still fresh.
+4. **HTML output** in `build/report.mjs`. Render each count against the largest day. Incomplete weeks withhold the difference.
+5. **Date checks** in `build/test.mjs`. Run the leap-day and missing-day checks. Zero survives the calendar join.
 
 ### Deployment boundary
 
@@ -53,7 +53,7 @@ Publishing replaces the report for the same week in .practice. Exit code 2 flags
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

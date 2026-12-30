@@ -5,7 +5,7 @@
     3,
     8
   ],
-  "goal": "Compose a local lookup, price calculator and quote writer. Stop when a tool fails its input contract.",
+  "goal": "Compose an offline fixture lookup, price calculator and quote writer. Stop when a tool fails its input contract.",
   "nodes": [
     "Tool registry",
     "Find product",

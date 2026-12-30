@@ -40,7 +40,14 @@ Yes 1 | No 0 → Yes 1 | No 1 → Yes 0 | No 2
 
 ## Optional live mode
 
-Create a dedicated test application in the Discord Developer Portal. Install its bot in a server you manage with bot and applications.commands scopes and only the channel permissions to view and send messages. Set DISCORD_TOKEN and the numeric GUILD_ID locally. Run python -m pip install "discord.py>=2.5,<3" and python main.py --live. In the test server try /poll with a short question. Guild sync replaces this application’s command list there.
+Create a dedicated test application in the Discord Developer Portal. Install its bot in a server you manage with bot and applications.commands scopes and only the channel permissions to view and send messages. Use `.env.example` as a checklist. Export `DISCORD_TOKEN` and the numeric `GUILD_ID` in the current shell. Python does not load this file automatically.
+
+```sh
+python -m pip install -r requirements.txt
+python main.py --live
+```
+
+In the test server try /poll with a short question. Guild sync replaces this application’s command list there.
 
 Keep one gateway client running. This poll uses no message content intent and suppresses mentions. Buttons expire after 60 seconds of inactivity. Votes are in memory and are lost on restart. Use a private test channel and avoid sensitive questions.
 

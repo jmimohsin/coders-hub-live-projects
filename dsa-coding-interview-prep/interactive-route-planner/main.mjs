@@ -16,6 +16,7 @@ export async function run(input) {
   )
     return { result: "Invalid cost" };
   // Step 2 · Frontier
+  const visits = [];
   const queue = [[0, start, [start]]],
     best = new Map([[start, 0]]);
   // Step 3 · Relax edges
@@ -23,17 +24,20 @@ export async function run(input) {
     queue.sort((a, b) => a[0] - b[0]);
     const [time, at, path] = queue.shift();
     if (time !== best.get(at)) continue;
-    if (at === end) return { result: time, path };
+    const relaxed = [];
+    visits.push([at, time, relaxed]);
+    if (at === end) return { result: time, path, visits };
     for (const [from, to, cost] of roads) {
       const next = time + cost;
       if (from === at && next < (best.get(to) ?? Infinity)) {
         best.set(to, next);
+        relaxed.push(to);
         queue.push([next, to, [...path, to]]);
       }
     }
   }
   // Step 4 · Best route
-  return { result: "Unreachable" };
+  return { result: "Unreachable", visits };
 }
 
 // Step 5 · Check the examples

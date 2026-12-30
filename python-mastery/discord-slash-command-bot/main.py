@@ -7,8 +7,11 @@ import os
 class Ballot:
     def __init__(self):
         self.votes = {}
+        self.closed = False
 
     def record(self, user_id, choice):
+        if self.closed:
+            raise ValueError("Poll closed")
         if choice not in ("Yes", "No"):
             raise ValueError("Choose Yes or No")
         self.votes[user_id] = choice
@@ -35,6 +38,8 @@ def make_client(guild_id):
         async def vote(self, interaction, choice):
             await interaction.response.defer()
             async with self.lock:
+                if self.ballot.closed:
+                    return
                 totals = self.ballot.record(interaction.user.id, choice)
                 await interaction.edit_original_response(
                     content=f"{self.question}\n{totals}", view=self)
@@ -49,8 +54,12 @@ def make_client(guild_id):
 
         async def on_timeout(self):
             async with self.lock:
-                await self.message.edit(
-                    content=f"{self.question}\n{self.ballot.summary()} (closed)", view=None)
+                self.ballot.closed = True
+                try:
+                    await self.message.edit(
+                        content=f"{self.question}\n{self.ballot.summary()} (closed)", view=None)
+                except discord.HTTPException:
+                    print("Poll closed. The original message could not be updated.")
 
     class Client(discord.Client):
         async def setup_hook(self):

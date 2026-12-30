@@ -23,8 +23,9 @@ test("loopback serves redirects without following them", async (t) => {
   });
   const url = "http://127.0.0.1:" + server.address().port + "/r/";
   const alias = links.create("https://example.org");
-  const response = await fetch(url + alias, { redirect: "manual" });
+  const response = await fetch(url + alias + "?utm_source=email", { redirect: "manual" });
   assert.equal(response.status, 302);
+  assert.equal(response.headers.get("content-type"), "text/plain; charset=utf-8");
   assert.equal(response.headers.get("location"), "https://example.org/");
   assert.equal((await fetch(url + "unknown")).status, 404);
   assert.equal((await fetch(url + alias, { method: "POST" })).status, 405);

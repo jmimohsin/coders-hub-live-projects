@@ -34,3 +34,21 @@ class MonitorTest(unittest.TestCase):
         waits = []
         self.assertFalse(deliver(lambda: next(replies), waits.append))
         self.assertEqual(waits, [30])
+
+    def test_bad_delay_and_excessive_delay(self):
+        for value in ("wrong", None, -1, True, 1.2):
+            waits = []
+            replies = iter([(429, {"parameters": {"retry_after": value}}), (200, {"ok": True})])
+            self.assertTrue(deliver(lambda: next(replies), waits.append))
+            self.assertEqual(waits, [30])
+        self.assertFalse(deliver(lambda: (429, {"parameters": {"retry_after": 99999}}), self.fail))
+
+    def test_proxy_error(self):
+        from unittest.mock import patch
+        from main import post_message
+        with patch("main.HTTPSConnection") as connection:
+            response = connection.return_value.getresponse.return_value
+            response.status = 502
+            response.read.return_value = b"<html>Bad gateway</html>"
+            self.assertEqual(post_message("fake", 1, "test"), (502, {}))
+            connection.return_value.close.assert_called_once()

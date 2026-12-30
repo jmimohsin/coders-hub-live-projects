@@ -15,7 +15,11 @@ class Test {
       check(App.request(port,"b/pay","b1").statusCode()==200);
       check(App.request(port,"b/cancel","b2").body().equals("REFUND_DUE"));
       check(App.request(port,"b/refund","b3").body().equals("REFUNDED"));
-      System.out.println("11 HTTP checks passed");
+      check(App.request(port,"/pay","empty").statusCode()==400);
+      check(App.request(port,"z/pay","  ").statusCode()==400);
+      check(App.request(port,"a/",null).statusCode()==400);
+      check(App.request(port,"a",null).headers().firstValue("Content-Type").orElse("").equals("text/plain; charset=utf-8"));
+      System.out.println("15 HTTP checks passed");
     } finally { api.stop(0); }
   }
 }

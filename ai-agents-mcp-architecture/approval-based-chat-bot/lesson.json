@@ -40,6 +40,8 @@
     "experiment": "Keep the recipient fixed and edit just the message. The old approval should no longer queue the draft."
   },
   "build": {
+    "runtime": "Node.js 24",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
     "commands": "node build/app.mjs chat",
     "instructions": "At the bot prompt enter draft support Ready, then approve 1 1, edit 1 ops Updated and send 1. Expect a refusal. Enter approve 1 2, send 1, inbox, audit and quit. Replace 1 with your draft ID if needed.",
     "expected": "The demo refuses a stale approval and delivers only the updated revision to ops.",

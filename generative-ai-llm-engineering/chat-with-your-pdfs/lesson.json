@@ -41,7 +41,7 @@
   },
   "build": {
     "runtime": "Node.js 24",
-    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder. Run the first npm command once before starting the build.",
     "command": "npm install --prefix build --no-save --ignore-scripts pdfjs-dist@5.4.624\nnode test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
     "commands": "node build/app.mjs ask notes.pdf",
     "instructions": "Place a trusted searchable PDF named notes.pdf beside main.mjs. Ask for a term on a known page, try a missing word, then press Enter on an empty line to finish.",

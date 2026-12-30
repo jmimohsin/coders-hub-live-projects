@@ -40,6 +40,8 @@
     "experiment": "Keep the password check successful and turn off the second factor. Check that the demo withholds the session."
   },
   "build": {
+    "runtime": "Node.js 24",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
     "commands": "node build/app.mjs play",
     "instructions": "Enter profile, then login. Copy the temporary password and the code from the simulated inbox. Try profile again, then logout, profile and quit.",
     "expected": "The demo prints Access denied, Welcome, Ada and Access denied in order.",

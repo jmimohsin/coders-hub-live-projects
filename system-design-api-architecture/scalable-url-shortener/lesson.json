@@ -40,8 +40,10 @@
     "experiment": "Resolve the same key one tick before expiry and at expiry. Compare the second response with a key that never existed."
   },
   "build": {
+    "runtime": "Node.js 24",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
     "commands": "node build/app.mjs add https://example.org docs 600\nnode build/app.mjs serve",
-    "instructions": "In another terminal run curl -i http://127.0.0.1:8787/r/docs without following redirects. Stop the server with Ctrl+C and run node build/app.mjs stats. Expect one hit. Repeat with a fresh alias for each run.",
+    "instructions": "Set PORT in your shell before starting the server to change the default port. Use the printed loopback address. Visit /r/docs?utm_source=email for a redirect and /r/lost for an unknown alias. In another terminal run curl -i http://127.0.0.1:8787/r/docs without following redirects. Stop the server with Ctrl+C and run node build/app.mjs stats. Expect one hit. Repeat with a fresh alias for each run.",
     "expected": "The demo returns 302 and then 410. Only the first request increments hits.",
     "scope": "Keep this server on loopback. For a shared service, plan abuse reporting, destination restrictions, load testing and a shared store. This example uses one SQLite writer.",
     "steps": [

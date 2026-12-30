@@ -41,11 +41,11 @@ node build/app.mjs threshold 0.8
 
 ### Follow the code
 
-1. **app** in `build/Data split.mjs`. Generate 120 labeled examples and reserve the last 40. Training sees only 80 rows.
-2. **model** in `build/Features.mjs`. Scale amount and attempt count and add an intercept. Reject negative amounts.
-3. **model** in `build/Fit weights.mjs`. Update all weights using the average gradient. Compare two very different transactions.
-4. **metrics** in `build/Review cost.mjs`. Count misses at eight units and false alarms at one. Check the denominator before reporting precision.
-5. **test** in `build/Boundaries.mjs`. Test the exact review cutoff. A score equal to the cutoff enters review.
+1. **Data split** in `build/app.mjs`. Generate 120 labeled examples and reserve the last 40. Training sees only 80 rows.
+2. **Features** in `build/model.mjs`. Scale amount and attempt count and add an intercept. Reject negative amounts.
+3. **Fit weights** in `build/model.mjs`. Update all weights using the average gradient. Compare two very different transactions.
+4. **Review cost** in `build/metrics.mjs`. Count misses at eight units and false alarms at one. Check the denominator before reporting precision.
+5. **Boundaries** in `build/test.mjs`. Test the exact review cutoff. A score equal to the cutoff enters review.
 
 ### Deployment boundary
 
@@ -53,7 +53,7 @@ Synthetic data and illustrative costs are for practice only. Do not use these sc
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

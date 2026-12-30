@@ -20,6 +20,8 @@ Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.co
 
 ## Run the full project
 
+**One-time setup** · `npm install --prefix build --no-save --ignore-scripts pdfjs-dist@5.4.624`
+
 Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.
 
 ```sh
@@ -41,11 +43,11 @@ node build/app.mjs ask notes.pdf
 
 ### Follow the code
 
-1. **pdf** in `build/PDF reader.mjs`. Limit file size and page count before processing text. Image-only documents need OCR first.
-2. **search** in `build/Passages.mjs`. Slide a 60-word window by 45 words. The overlap keeps nearby terms together.
-3. **search** in `build/Ranking.mjs`. Count unique matching terms and break ties by page. A repeated keyword counts once.
-4. **app** in `build/Questions.mjs`. Ask another question without parsing the document again. Missing keywords return no match.
-5. **test** in `build/PDF fixture.mjs`. Generate a tiny PDF and extract its ticket number. Confirm the citation against the visible page.
+1. **PDF reader** in `build/pdf.mjs`. Limit file size and page count before processing text. Image-only documents need OCR first.
+2. **Passages** in `build/search.mjs`. Slide a 60-word window by 45 words. The overlap keeps nearby terms together.
+3. **Ranking** in `build/search.mjs`. Count unique matching terms and break ties by page. A repeated keyword counts once.
+4. **Questions** in `build/app.mjs`. Ask another question without parsing the document again. Missing keywords return no match.
+5. **PDF fixture** in `build/test.mjs`. Generate a tiny PDF and extract its ticket number. Confirm the citation against the visible page.
 
 ### Deployment boundary
 
@@ -53,7 +55,7 @@ Only text layers are supported. Keywords rank verbatim words with normalized spa
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

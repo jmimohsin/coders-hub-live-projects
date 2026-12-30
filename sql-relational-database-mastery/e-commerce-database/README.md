@@ -56,7 +56,7 @@ The catalogue and payments are fictional. Before sharing a service, add authoriz
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

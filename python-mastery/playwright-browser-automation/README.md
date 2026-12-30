@@ -29,17 +29,19 @@ Test page → Find button → Wait for status → Save evidence
 
 ## Run from this directory
 
+Run `python -m unittest -v` offline first. Two integration tests stay skipped until you install the browser and set `RUN_BROWSER_TESTS=1` in your shell. Use `$env:RUN_BROWSER_TESTS="1"` in PowerShell or `export RUN_BROWSER_TESTS=1` on macOS and Linux. Then repeat the test command. Failure evidence goes into `artifacts/` beside `main.py` and replaces previous evidence.
+
 Use Python 3.11+ in a fresh virtual environment. Install Playwright and its Chromium runtime. The local fixture is included in main.py. Create a virtual environment with `python -m venv .venv`. Activate it with `.venv\Scripts\Activate.ps1` on Windows PowerShell or `source .venv/bin/activate` on macOS and Linux.
 
 ```sh
-python -m pip install "playwright>=1.51,<2"
+python -m pip install -r requirements.txt
 python -m playwright install chromium
 python main.py
 python main.py wrapped
 python -m unittest -v
 ```
 
-Both layouts print PASS: Order confirmed. The test suite also checks an intentional failure.
+Both layouts print PASS: Order confirmed. The opt-in browser suite also checks an intentional failure. The offline suite checks the fixture and locator without launching a browser.
 
 ## Inspect a failed run
 

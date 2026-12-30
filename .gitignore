@@ -18,3 +18,5 @@ monitor-state.tmp
 *.sqlite
 *.db
 .practice/
+*.pyc
+out/

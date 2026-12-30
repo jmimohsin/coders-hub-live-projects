@@ -37,7 +37,11 @@ def post_message(token, chat, message):
         connection.request("POST", f"/bot{token}/sendMessage", body,
                            {"Content-Type": "application/json"})
         response = connection.getresponse()
-        return response.status, json.loads(response.read())
+        try:
+            payload = json.loads(response.read())
+        except ValueError:
+            payload = {}
+        return response.status, payload if isinstance(payload, dict) else {}
     finally:
         connection.close()
 
@@ -45,12 +49,21 @@ def post_message(token, chat, message):
 def deliver(send, sleep=time.sleep):
     for attempt in range(3):
         status, result = send()
-        if status == 200 and result.get("ok"):
+        if not isinstance(result, dict):
+            return False
+        if status == 200 and result.get("ok") is True:
             return True
         if status != 429:
             return False
         # Respect the server even when the retry budget has run out.
-        sleep(max(1, int(result.get("parameters", {}).get("retry_after", 30))))
+        params = result.get("parameters")
+        wait = params.get("retry_after") if isinstance(params, dict) else None
+        if type(wait) is not int or wait < 0:
+            wait = 30
+        # Never retry earlier than a long server-requested pause.
+        if wait > 300:
+            return False
+        sleep(max(1, wait))
     return False
 
 
@@ -62,7 +75,7 @@ def live():
     if (target.scheme != "https" or not target.hostname or target.username is not None
             or target.query or target.fragment):
         raise SystemExit("Use an HTTPS health URL without credentials, query or fragment.")
-    state = Path("monitor-state.json")
+    state = Path(__file__).resolve().with_name("monitor-state.json")
     saved = json.loads(state.read_text()) if state.exists() else {}
     previous = saved.get("status") if saved.get("url") == url else None
     while True:

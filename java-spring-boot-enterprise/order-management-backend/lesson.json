@@ -42,9 +42,9 @@
   "build": {
     "runtime": "JDK 17 or newer",
     "setup": "Install JDK 17 or newer and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Compile the Java files from the project root. The separate browser model uses Node.js.",
-    "command": "javac -d build build/App.java build/Api.java build/Orders.java build/Test.java\njava -cp build Test\njava -cp build App",
-    "commands": "java -cp build App serve",
-    "instructions": "In another terminal run curl -X POST -H \"Event-Id: e1\" http://127.0.0.1:8789/orders/o1/pay twice. Read http://127.0.0.1:8789/orders/o1 in a browser. Try ship with e2 and cancel with e3. Stop with Ctrl+C.",
+    "command": "javac -d out build/App.java build/Api.java build/Orders.java build/Test.java\njava -cp out Test\njava -cp out App",
+    "commands": "java -cp out App serve",
+    "instructions": "Set PORT in your shell before starting the server to change the default port. Use the printed loopback address. In another terminal run curl -X POST -H \"Event-Id: e1\" http://127.0.0.1:8789/orders/o1/pay twice. Read http://127.0.0.1:8789/orders/o1 in a browser. Try ship with e2 and cancel with e3. Stop with Ctrl+C.",
     "expected": "The HTTP tests pass and the demo prints PAID, REFUND_DUE and REFUNDED.",
     "scope": "This single-process loopback API keeps state in memory. Restarting clears orders. It has no payment provider or public authentication.",
     "steps": [

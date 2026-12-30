@@ -42,11 +42,11 @@ node build/app.mjs get Ada TOKEN
 
 ### Follow the code
 
-1. **app** in `build/CLI events.mjs`. Turn a local command into an event with simulated claims. No AWS account is needed.
-2. **grants** in `build/Expiry.mjs`. Use the browser policy to cap the grant lifetime. Request 600 seconds and receive 300.
-3. **handler** in `build/Recipient.mjs`. Read the recipient from the simulated authorizer context. Missing claims are denied.
-4. **grants** in `build/Redemption.mjs`. Delete and return the same row in one statement. Wrong recipients leave the grant intact.
-5. **test** in `build/Replay tests.mjs`. Check binary round trips and advance a test clock. At the deadline the grant is unavailable.
+1. **CLI events** in `build/app.mjs`. Turn a local command into an event with simulated claims. No AWS account is needed.
+2. **Expiry** in `build/grants.mjs`. Use the browser policy to cap the grant lifetime. Request 600 seconds and receive 300.
+3. **Recipient** in `build/handler.mjs`. Read the recipient from the simulated authorizer context. Missing claims are denied.
+4. **Redemption** in `build/grants.mjs`. Delete and return the same row in one statement. Wrong recipients leave the grant intact.
+5. **Replay tests** in `build/test.mjs`. Check binary round trips and advance a test clock. At the deadline the grant is unavailable.
 
 ### Deployment boundary
 
@@ -54,7 +54,7 @@ Use only public samples. This offline Lambda-style exercise simulates identity. 
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

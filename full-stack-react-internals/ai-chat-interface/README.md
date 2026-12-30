@@ -20,6 +20,8 @@ Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.co
 
 ## Run the full project
 
+**One-time setup** · `npm install --prefix build --no-save --ignore-scripts react@18.3.1 react-dom@18.3.1`
+
 Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.
 
 ```sh
@@ -33,6 +35,8 @@ The demo prints a recorded explanation of a cache.
 
 ### Try it yourself
 
+Set PORT in your shell before starting the server to change the default port. Use the printed loopback address.
+
 Open http://127.0.0.1:8788 and send the sample prompt. Stop midway and ask about retry. Check the earlier turn stays stopped. Use Ctrl+C to close the server.
 
 ```sh
@@ -41,11 +45,11 @@ node build/app.mjs serve
 
 ### Follow the code
 
-1. **app** in `build/Local server.mjs`. Serve the page and React from a fixed asset list. Open the page without a CDN.
-2. **stream** in `build/Reply selection.mjs`. Pick a recorded answer from the prompt. Unknown topics get an offline explanation.
-3. **chat** in `build/React view.mjs`. Render each question and partial reply as one turn. Send two messages before the first finishes.
-4. **stream** in `build/Cancellation.mjs`. Invalidate the old timer before scheduling another reply. A late callback must leave the latest answer intact.
-5. **test** in `build/Race tests.mjs`. Run the callbacks in a controlled order. No word from an old turn reaches the new turn.
+1. **Local server** in `build/app.mjs`. Serve the page and React from a fixed asset list. Open the page without a CDN.
+2. **Reply selection** in `build/stream.mjs`. Pick a recorded answer from the prompt. Unknown topics get an offline explanation.
+3. **React view** in `build/chat.mjs`. Render each question and partial reply as one turn. Send two messages before the first finishes.
+4. **Cancellation** in `build/stream.mjs`. Invalidate the old timer before scheduling another reply. A late callback must leave the latest answer intact.
+5. **Race tests** in `build/test.mjs`. Run the callbacks in a controlled order. No word from an old turn reaches the new turn.
 
 ### Deployment boundary
 
@@ -53,7 +57,7 @@ The UI uses recorded text. No inference or remote chat service is involved. The 
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

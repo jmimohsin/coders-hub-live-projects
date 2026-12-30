@@ -42,11 +42,11 @@ node build/app.mjs load sales.jsonl atomic
 
 ### Follow the code
 
-1. **app** in `build/File input.mjs`. Generate one JSON object per line. Look for a malformed amount.
-2. **extract** in `build/Exact cents.mjs`. Parse whole and fractional digits separately. 2.1 becomes 210 cents.
-3. **warehouse** in `build/SQLite load.mjs`. Upsert each stable ID inside a transaction. Retry a corrected sale.
-4. **app** in `build/Reject log.mjs`. Write line numbers without copying raw rows. Locate the rejected line in the source.
-5. **test** in `build/Rollback.mjs`. Force a constraint violation on the second insert. The first insert rolls back too.
+1. **File input** in `build/app.mjs`. Generate one JSON object per line. Look for a malformed amount.
+2. **Exact cents** in `build/extract.mjs`. Parse whole and fractional digits separately. 2.1 becomes 210 cents.
+3. **SQLite load** in `build/warehouse.mjs`. Upsert each stable ID inside a transaction. Retry a corrected sale.
+4. **Reject log** in `build/app.mjs`. Write line numbers without copying raw rows. Locate the rejected line in the source.
+5. **Rollback** in `build/test.mjs`. Force a constraint violation on the second insert. The first insert rolls back too.
 
 ### Deployment boundary
 
@@ -54,7 +54,7 @@ Use local practice data. Partial mode commits valid rows. Atomic mode exits with
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

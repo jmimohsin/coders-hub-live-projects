@@ -1,3 +1,4 @@
+// Real uploads also need content-based MIME detection and malware scanning before release.
 // Secure File Upload Service · local training example
 export async function run(input) {
   // Step 1 · Upload metadata

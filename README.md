@@ -47,7 +47,7 @@ This repository is public. Leave the token field empty. A project URL contains `
 | If you want to… | Start here | What you need |
 | :--- | :--- | :--- |
 | Build a bot without creating an account | [Telegram Alert Bot](./python-mastery/telegram-alert-bot) | Python 3.11+ |
-| See an algorithm make a decision | [Interactive Route Planner](./dsa-coding-interview-prep/interactive-route-planner) | Node.js 22+ |
+| See an algorithm make a decision | [Interactive Route Planner](./dsa-coding-interview-prep/interactive-route-planner) | Node.js 24+ |
 | Practice database transactions | [Inventory Management System](./sql-relational-database-mastery/inventory-management-system) | SQLite for the SQL script |
 | Diagnose a flaky UI | [Playwright Browser Automation](./python-mastery/playwright-browser-automation) | Python 3.11+, Playwright and Chromium |
 
@@ -87,7 +87,7 @@ For Playwright, follow the [browser setup](./python-mastery/playwright-browser-a
 
 ### Browser models and Interactive Labs
 
-Each of the 45 JavaScript folders contains a runnable JavaScript model of the core idea. From one folder, run the sample cases with Node.js 22 or newer.
+Each of the 45 JavaScript folders contains a runnable JavaScript model of the core idea. From one folder, run the sample cases with Node.js 24 or newer.
 
 ```sh
 node test.mjs

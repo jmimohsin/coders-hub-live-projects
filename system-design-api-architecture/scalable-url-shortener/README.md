@@ -31,6 +31,8 @@ The demo returns 302 and then 410. Only the first request increments hits.
 
 ### Try it yourself
 
+Set PORT in your shell before starting the server to change the default port. Use the printed loopback address. Visit /r/docs?utm_source=email for a redirect and /r/lost for an unknown alias.
+
 In another terminal run curl -i http://127.0.0.1:8787/r/docs without following redirects. Stop the server with Ctrl+C and run node build/app.mjs stats. Expect one hit. Repeat with a fresh alias for each run.
 
 ```sh
@@ -54,7 +56,7 @@ Keep this server on loopback. For a shared service, plan abuse reporting, destin
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

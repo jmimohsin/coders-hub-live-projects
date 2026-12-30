@@ -41,11 +41,11 @@ node build/app.mjs trace 3 requests.txt
 
 ### Follow the code
 
-1. **cache** in `build/Sentinel.mjs`. Link both ends to a sentinel node. An empty cache has no data nodes.
-2. **cache** in `build/Recency.mjs`. Detach and append a hit without scanning the list. An update refreshes recency too.
-3. **trace** in `build/Replay.mjs`. Count hits independently of the cached value. Capacity zero always misses.
-4. **app** in `build/Comparison.mjs`. Replay the same workload at several limits. Find where another slot stops helping.
-5. **test** in `build/Reference.mjs`. Compare each operation with an array model. Check order after every request.
+1. **Sentinel** in `build/cache.mjs`. Link both ends to a sentinel node. An empty cache has no data nodes.
+2. **Recency** in `build/cache.mjs`. Detach and append a hit without scanning the list. An update refreshes recency too.
+3. **Replay** in `build/trace.mjs`. Count hits independently of the cached value. Capacity zero always misses.
+4. **Comparison** in `build/app.mjs`. Replay the same workload at several limits. Find where another slot stops helping.
+5. **Reference** in `build/test.mjs`. Compare each operation with an array model. Check order after every request.
 
 ### Deployment boundary
 
@@ -53,7 +53,7 @@ The cache is process-local. Reading the full list takes linear time, so long tra
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

@@ -40,6 +40,8 @@
     "experiment": "Start with Ready and turn off Tests passed. Restore it, then change only the tested build ID. Why do both runs block promotion?"
   },
   "build": {
+    "runtime": "Node.js 24",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
     "commands": "node build/app.mjs stage v1\nnode build/app.mjs deploy PASTE_ID_HERE\nnode build/app.mjs stage v2\nnode build/app.mjs deploy PASTE_ID_HERE\nnode build/app.mjs rollback",
     "instructions": "Run one line at a time. Inspect .practice/candidate.html and replace PASTE_ID_HERE with the ID printed by that stage. Open .practice/index.html after each deployment and refresh after rollback.",
     "expected": "The demo stages and deploys v1 and v2, then rolls back to v1 in a temporary folder.",

@@ -21,3 +21,22 @@ class PollTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             poll.record(1, "")
         self.assertEqual(poll.summary(), "Yes 0 | No 1")
+
+    def test_timeout_freezes_tally(self):
+        poll = Ballot()
+        poll.record(7, "Yes")
+        poll.closed = True
+        with self.assertRaisesRegex(ValueError, "closed"):
+            poll.record(7, "No")
+        self.assertEqual(poll.summary(), "Yes 1 | No 0")
+
+    def test_independent_polls(self):
+        a, b = Ballot(), Ballot()
+        a.record(9, "Yes")
+        self.assertEqual(b.record(9, "No"), "Yes 0 | No 1")
+        self.assertEqual(a.summary(), "Yes 1 | No 0")
+
+    def test_distinct_large_ids(self):
+        poll = Ballot()
+        poll.record(2**60, "Yes")
+        self.assertEqual(poll.record(2**60 + 1, "Yes"), "Yes 2 | No 0")

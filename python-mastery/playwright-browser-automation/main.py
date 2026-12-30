@@ -2,6 +2,8 @@
 import argparse
 from pathlib import Path
 
+ARTIFACTS = Path(__file__).resolve().parent / "artifacts"
+
 CHECKOUT = """
 <!doctype html><html lang="en"><title>Practice checkout</title>
 <h1>Notebook shop</h1><p>One notebook · $8</p>
@@ -40,10 +42,10 @@ def run(scenario, channel=None):
             visit(page, scenario)
             expect(page.get_by_role("status")).to_have_text("Order confirmed", timeout=3000)
         except Exception:
-            Path("artifacts").mkdir(exist_ok=True)
-            page.screenshot(path="artifacts/failure.png")
-            context.tracing.stop(path="artifacts/trace.zip")
-            print("Check artifacts/failure.png and artifacts/trace.zip")
+            ARTIFACTS.mkdir(exist_ok=True)
+            page.screenshot(path=ARTIFACTS / "failure.png")
+            context.tracing.stop(path=ARTIFACTS / "trace.zip")
+            print("Check failure.png and trace.zip in", ARTIFACTS)
             raise
         else:
             context.tracing.stop()

@@ -41,11 +41,11 @@ node build/app.mjs check answers.json 80
 
 ### Follow the code
 
-1. **app** in `build/Case file.mjs`. Generate paired answers and stable case IDs. Never reuse a case ID.
-2. **score** in `build/Comparison.mjs`. Trim whitespace and normalize case. A blank candidate may represent an abstention.
-3. **score** in `build/Release gate.mjs`. Check every segment and count regressions. A single regression can block a passing average.
-4. **dashboard** in `build/HTML review.mjs`. Escape each answer before embedding it in the page. Expand the comparison to inspect candidate text.
-5. **test** in `build/Input checks.mjs`. Test duplicate IDs and literal markup. An exact cutoff is sufficient without regressions.
+1. **Case file** in `build/app.mjs`. Generate paired answers and stable case IDs. Never reuse a case ID.
+2. **Comparison** in `build/score.mjs`. Trim whitespace and normalize case. A blank candidate may represent an abstention.
+3. **Release gate** in `build/score.mjs`. Check every segment and count regressions. A single regression can block a passing average.
+4. **HTML review** in `build/dashboard.mjs`. Escape each answer before embedding it in the page. Expand the comparison to inspect candidate text.
+5. **Input checks** in `build/test.mjs`. Test duplicate IDs and literal markup. An exact cutoff is sufficient without regressions.
 
 ### Deployment boundary
 
@@ -53,7 +53,7 @@ This is normalized exact matching on local data. It cannot determine general fac
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

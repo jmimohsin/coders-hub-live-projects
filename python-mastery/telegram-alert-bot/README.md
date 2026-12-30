@@ -1,6 +1,6 @@
 # Telegram Alert Bot
 
-**Full Project** · [More projects from this course](https://coders-hub.com/projects?course=python-mastery)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=python-mastery)
 
 Monitor a health URL and send one Telegram alert when it fails and another when it recovers.
 
@@ -42,7 +42,7 @@ up No alert → down Outage detected → down No alert → up Service recovered
 
 Create a dedicated bot with @BotFather and start a private chat with it. Obtain your chat ID from a trusted local Bot API client. Set BOT_TOKEN, CHAT_ID and MONITOR_URL in your local environment. Use an HTTPS health endpoint you own, with no private values in its URL. Start with python main.py --live. Stop with Ctrl+C.
 
-Run a single worker with persistent storage for monitor-state.json. Each check waits 60 seconds after the previous cycle. A delivery error stops the worker so a supervisor can flag it. A crash after delivery but before saving can repeat an alert. Test restarts before using a real service.
+Run one worker and keep `monitor-state.json` beside `main.py` on persistent storage. Missing or invalid retry delays default to 30 seconds. A delay over five minutes stops the worker so you can review it before restarting. Each check waits 60 seconds after the previous cycle. A delivery error stops the worker so a supervisor can flag it. A crash after delivery but before saving can repeat an alert. Test restarts before using a real service.
 
 Keep tokens out of source, screenshots and logs. If startup fails, verify the environment variable names and permissions without printing credentials. Rotate any exposed token.
 

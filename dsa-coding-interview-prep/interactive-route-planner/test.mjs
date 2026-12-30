@@ -27,7 +27,11 @@ assert.equal(check4.result, 2);
 assert.deepEqual(check4.path, ["A", "B", "C"]);
 
 // A cheaper parallel road may improve a path already waiting in the queue.
-const path = (roads) => run({ start: "A", end: "C", roads });
+// Queue history may change with road order. Compare the destination and cost separately.
+const path = async (roads) => {
+  const { visits, ...route } = await run({ start: "A", end: "C", roads });
+  return route;
+};
 const roads = [
   ["A", "B", 8],
   ["A", "B", 1],
@@ -47,3 +51,7 @@ assert.deepEqual(
 for (const invalid of [null, [null], [["A", "C"]], [["A", "C", Infinity]], [["A", "C", "1"]]]) {
   assert.deepEqual(await path(invalid), { result: "Invalid cost" });
 }
+
+const trace = await run(base);
+assert.deepEqual(trace.visits.map(([id, cost]) => [id, cost]), [["A", 0], ["B", 2], ["C", 5]]);
+assert.deepEqual(trace.visits[1][2], ["C"]);

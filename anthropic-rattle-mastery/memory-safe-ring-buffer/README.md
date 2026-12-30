@@ -41,11 +41,11 @@ node build/app.mjs sweep 4 8
 
 ### Follow the code
 
-1. **ring** in `build/Fixed storage.mjs`. Keep a head index and size instead of shifting items. Capacity stays fixed.
-2. **ring** in `build/Wraparound.mjs`. Compute the next free slot using modular arithmetic. A full buffer rejects a push.
-3. **check** in `build/FIFO oracle.mjs`. Compare both returned values and physical slots with a simple queue. Unused slots must be null.
-4. **app** in `build/Replay.mjs`. Run a trace with two slots. After A B pop C the next read is B.
-5. **test** in `build/Fault injection.mjs`. Substitute a broken pop in the test harness. Report the failing prefix including the bad pop.
+1. **Fixed storage** in `build/ring.mjs`. Keep a head index and size instead of shifting items. Capacity stays fixed.
+2. **Wraparound** in `build/ring.mjs`. Compute the next free slot using modular arithmetic. A full buffer rejects a push.
+3. **FIFO oracle** in `build/check.mjs`. Compare both returned values and physical slots with a simple queue. Unused slots must be null.
+4. **Replay** in `build/app.mjs`. Run a trace with two slots. After A B pop C the next read is B.
+5. **Fault injection** in `build/test.mjs`. Substitute a broken pop in the test harness. Report the failing prefix including the bad pop.
 
 ### Deployment boundary
 
@@ -53,7 +53,7 @@ This is bounded JavaScript testing, not a formal proof. The separate Rattle cont
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

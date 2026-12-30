@@ -23,28 +23,30 @@ Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.co
 Install JDK 17 or newer and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Compile the Java files from the project root. The separate browser model uses Node.js.
 
 ```sh
-javac -d build build/App.java build/Api.java build/Orders.java build/Test.java
-java -cp build Test
-java -cp build App
+javac -d out build/App.java build/Api.java build/Orders.java build/Test.java
+java -cp out Test
+java -cp out App
 ```
 
 The HTTP tests pass and the demo prints PAID, REFUND_DUE and REFUNDED.
 
 ### Try it yourself
 
+Set PORT in your shell before starting the server to change the default port. Use the printed loopback address.
+
 In another terminal run curl -X POST -H "Event-Id: e1" http://127.0.0.1:8789/orders/o1/pay twice. Read http://127.0.0.1:8789/orders/o1 in a browser. Try ship with e2 and cancel with e3. Stop with Ctrl+C.
 
 ```sh
-java -cp build App serve
+java -cp out App serve
 ```
 
 ### Follow the code
 
-1. **Orders.java** in `build/Order rules.mjs`. Define legal moves and reject shipment before payment. A paid cancellation requires a refund.
-2. **Orders.java** in `build/Retry ledger.mjs`. Associate each accepted event ID with its original response. Replaying payment after shipment must leave the order shipped.
-3. **Api.java** in `build/HTTP routes.mjs`. Expose read and transition routes on loopback. Conflicting changes return 409.
-4. **App.java** in `build/Client and server.mjs`. Run a temporary server and submit three requests. The final status is REFUNDED.
-5. **Test.java** in `build/HTTP checks.mjs`. Exercise two orders and retry an earlier event. The same ID cannot authorize another order.
+1. **Order rules** in `build/Orders.java`. Define legal moves and reject shipment before payment. A paid cancellation requires a refund.
+2. **Retry ledger** in `build/Orders.java`. Associate each accepted event ID with its original response. Replaying payment after shipment must leave the order shipped.
+3. **HTTP routes** in `build/Api.java`. Expose read and transition routes on loopback. Conflicting changes return 409.
+4. **Client and server** in `build/App.java`. Run a temporary server and submit three requests. The final status is REFUNDED.
+5. **HTTP checks** in `build/Test.java`. Exercise two orders and retry an earlier event. The same ID cannot authorize another order.
 
 ### Deployment boundary
 
@@ -52,7 +54,7 @@ This single-process loopback API keeps state in memory. Restarting clears orders
 
 ## Run the browser model locally
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

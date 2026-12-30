@@ -17,8 +17,36 @@ try {
       break;
     case "serve": {
       const server = redirects(links);
-      server.listen(8787, "127.0.0.1", () => console.log("Visit http://127.0.0.1:8787/r/docs"));
-      process.on("SIGINT", () => server.close(() => links.close()));
+
+      const port = Number(process.env.PORT ?? 8787);
+      if (!Number.isInteger(port) || port < 1 || port > 65535) {
+        console.error("Choose a PORT between 1 and 65535.");
+        links.close();
+        process.exitCode = 1;
+      } else {
+        server.once("error", (error) => {
+          console.error(
+            error.code === "EADDRINUSE"
+              ? "Port " + port + " is in use. Set PORT to a free port."
+              : error.message,
+          );
+          links.close();
+          process.exitCode = 1;
+        });
+        server.listen(port, "127.0.0.1", () =>
+          console.log("Open http://127.0.0.1:" + port + "/r/docs"),
+        );
+        let stopping = false;
+        function stop() {
+          if (stopping) return;
+          stopping = true;
+          server.close(() => {
+            links.close();
+          });
+        }
+        process.once("SIGINT", stop);
+        process.once("SIGTERM", stop);
+      }
       break;
     }
     default:

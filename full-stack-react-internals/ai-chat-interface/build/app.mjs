@@ -11,11 +11,18 @@ if (process.argv[2] === "serve") {
       readFileSync(new URL("." + name, import.meta.url)),
     ]),
   );
-  for (const lib of ["react", "react-dom"])
-    assets.set(
-      "/" + lib,
-      readFileSync(join(dirname(resolve(lib)), "umd", lib + ".production.min.js")),
+  try {
+    for (const lib of ["react", "react-dom"])
+      assets.set(
+        "/" + lib,
+        readFileSync(join(dirname(resolve(lib)), "umd", lib + ".production.min.js")),
+      );
+  } catch {
+    console.error(
+      "Install the React 18 browser builds from the project folder with npm install --prefix build --no-save --ignore-scripts react@18.3.1 react-dom@18.3.1",
     );
+    process.exit(1);
+  }
   const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stream lab</title>
  <style>
  :root{color-scheme:light dark;--canvas:#f5f8fc;--card:#fff;--ink:#19283e;--muted:#465c75;--line:#c9d8ec;--action:#075cd9;--signal:#067562}
@@ -42,11 +49,36 @@ if (process.argv[2] === "serve") {
  article p{color:var(--ink)}
  </style>
  <div id="chat"></div><script src="/react"></script><script src="/react-dom"></script><script type="module" src="/chat.mjs"></script>`;
-  createServer((req, res) => {
+  const server = createServer((req, res) => {
     const script = assets.get(req.url);
     res.writeHead(script || req.url === "/" ? 200 : 404, {
       "Content-Type": script ? "text/javascript" : "text/html; charset=utf-8",
     });
     res.end(script ?? (req.url === "/" ? html : "Missing"));
-  }).listen(8788, "127.0.0.1", () => console.log("Open http://127.0.0.1:8788"));
+  });
+  const port = Number(process.env.PORT ?? 8788);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    console.error("Choose a PORT between 1 and 65535.");
+
+    process.exitCode = 1;
+  } else {
+    server.once("error", (error) => {
+      console.error(
+        error.code === "EADDRINUSE"
+          ? "Port " + port + " is in use. Set PORT to a free port."
+          : error.message,
+      );
+
+      process.exitCode = 1;
+    });
+    server.listen(port, "127.0.0.1", () => console.log("Open http://127.0.0.1:" + port + "/"));
+    let stopping = false;
+    function stop() {
+      if (stopping) return;
+      stopping = true;
+      server.close(() => {});
+    }
+    process.once("SIGINT", stop);
+    process.once("SIGTERM", stop);
+  }
 } else console.log(reply("cache"));

@@ -2,7 +2,7 @@
 
 **Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=ai-agents-mcp-architecture)
 
-Compose a local lookup, price calculator and quote writer. Stop when a tool fails its input contract.
+Compose an offline fixture lookup, price calculator and quote writer. Stop when a tool fails its input contract.
 
 [Course](https://coders-hub.com/courses/ai-agents-mcp-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
@@ -20,7 +20,7 @@ Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.co
 
 ## Run the examples
 
-Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
+Use Node.js 24 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
 ```sh
 node test.mjs

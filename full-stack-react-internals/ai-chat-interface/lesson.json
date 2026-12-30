@@ -41,10 +41,10 @@
   },
   "build": {
     "runtime": "Node.js 24",
-    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder. Run the first npm command once before starting the build.",
     "command": "npm install --prefix build --no-save --ignore-scripts react@18.3.1 react-dom@18.3.1\nnode test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
     "commands": "node build/app.mjs serve",
-    "instructions": "Open http://127.0.0.1:8788 and send the sample prompt. Stop midway and ask about retry. Check the earlier turn stays stopped. Use Ctrl+C to close the server.",
+    "instructions": "Set PORT in your shell before starting the server to change the default port. Use the printed loopback address. Open http://127.0.0.1:8788 and send the sample prompt. Stop midway and ask about retry. Check the earlier turn stays stopped. Use Ctrl+C to close the server.",
     "expected": "The demo prints a recorded explanation of a cache.",
     "scope": "The UI uses recorded text. No inference or remote chat service is involved. The loopback server serves only the bundled assets.",
     "steps": [

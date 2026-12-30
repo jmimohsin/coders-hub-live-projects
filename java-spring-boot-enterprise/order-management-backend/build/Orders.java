@@ -6,6 +6,7 @@ final class Orders {
   private final Map<String,State> orders = new HashMap<>();
   private final Map<String,Change> events = new LinkedHashMap<>();
 
+  // Keep validation and both maps under one lock even with a threaded HTTP executor.
   synchronized State apply(String order, Event event) {
     if (!order.matches("[A-Za-z0-9_-]{1,40}") || !event.id().matches("[A-Za-z0-9_-]{1,40}"))
       throw new IllegalArgumentException("Bad ID");
