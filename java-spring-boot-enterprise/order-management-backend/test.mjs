@@ -18,3 +18,17 @@ const check3 = await run({ ...structuredClone(base), actions: ["pay", "cancel", 
 assert.equal(check3.result, "Refund due");
 const check4 = await run({ ...structuredClone(base), actions: ["cancel", "ship"] });
 assert.equal(check4.result, "Cancelled");
+
+// A duplicate payment is ignored. A later valid shipment still goes through.
+const replay = (actions) => run({ actions });
+const shipped = await replay(["ship", "pay", "pay", "ship", "cancel"]);
+assert.equal(shipped.result, "Shipped");
+assert.deepEqual(
+  shipped.history.map((e) => e.accepted),
+  [false, true, false, true, false],
+);
+assert.equal((await replay(["cancel", "pay"])).result, "Cancelled");
+assert.equal((await replay(["pay", "cancel", "ship"])).result, "Refund due");
+assert.deepEqual((await replay(["other"])).history, [{ action: "other", accepted: false }]);
+for (const actions of ["pay", [["pay"]], null])
+  await assert.rejects(replay(actions), /order actions/);

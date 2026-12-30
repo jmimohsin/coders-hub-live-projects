@@ -1,11 +1,11 @@
 {
-  "time": 20,
-  "level": "Beginner",
+  "time": 75,
+  "level": "Intermediate",
   "chapter": [
     4,
     5
   ],
-  "goal": "Join orders and line items without counting cancelled purchases. Compare the result with a runnable SQLite schema.",
+  "goal": "Build a SQLite checkout that reserves stock, handles repeated receipts and reverses a sale in one transaction.",
   "nodes": [
     "Order headers",
     "Paid IDs",
@@ -38,5 +38,43 @@
     "label": "SQLite · SELECT and joins",
     "url": "https://www.sqlite.org/lang_select.html",
     "experiment": "Add a second line item to a paid order and another to a cancelled order. Which one changes the customer’s total?"
+  },
+  "build": {
+    "commands": "node build/app.mjs buy r1 book:1 pen:2\nnode build/app.mjs buy r1 book:1 pen:2\nnode build/app.mjs report\nnode build/app.mjs refund r1",
+    "instructions": "Use a fresh receipt if you have already run the exercise. Try buying one book and 99 pens on a new receipt. Compare stock before and after the rejected order.",
+    "expected": "The demo collects 1,500 cents once. A repeat returns Replay. Refunding the persistent order restores stock.",
+    "scope": "The catalogue and payments are fictional. Before sharing a service, add authorization, migrations, backups and reconciliation with a payment provider.",
+    "steps": [
+      [
+        "Create a transaction boundary",
+        "store",
+        "Reserve the write transaction before checking the receipt or stock.",
+        "Identify the rollback path."
+      ],
+      [
+        "Model the sale",
+        "shop",
+        "Separate products, order headers and lines. Capture prices in cents at checkout.",
+        "Find the key preventing duplicate lines."
+      ],
+      [
+        "Protect retries",
+        "shop",
+        "Merge quantities and sort the basket so item order does not change the receipt.",
+        "Try the same receipt with a different quantity and expect a conflict."
+      ],
+      [
+        "Reverse a payment",
+        "app",
+        "Run the refund command and compare the report against the original order.",
+        "A second refund must leave inventory untouched."
+      ],
+      [
+        "Force a partial failure",
+        "test",
+        "Use a valid book and too many pens in a single transaction.",
+        "The failed checkout must leave no receipt or stock change."
+      ]
+    ]
   }
 }

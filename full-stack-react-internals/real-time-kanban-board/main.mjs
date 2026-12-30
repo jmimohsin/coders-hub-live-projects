@@ -1,6 +1,23 @@
 // Real-Time Kanban Board · local training example
 export async function run(input) {
   // Step 1 · Board state
+  if (
+    !Array.isArray(input?.moves) ||
+    !input.moves.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === 3 &&
+        typeof row[0] === "string" &&
+        row[0].trim() &&
+        typeof row[1] === "string" &&
+        row[1].trim() &&
+        Number.isSafeInteger(row[2]) &&
+        row[2] >= 0,
+    )
+  )
+    throw new TypeError("Use a card, column and nonnegative revision.");
+  if (input.rejectLast !== undefined && typeof input.rejectLast !== "boolean")
+    throw new TypeError("Use a boolean rollback flag.");
   const cards = new Map([["T1", { column: "To do", version: 0 }]]);
   // Step 2 · Incoming move
   const moves = input.rejectLast ? input.moves.slice(0, -1) : input.moves;

@@ -1,9 +1,13 @@
 // AI Meeting Summarizer · local training example
 export async function run(input) {
   // Step 1 · Transcript
+  if (typeof input?.transcript !== "string") throw new TypeError("Supply a text transcript.");
   const lines = input.transcript.split("\n").map((s) => s.trim());
   // Step 2 · Find decisions
-  const decisions = lines.filter((s) => s.startsWith("Decision:")).map((s) => s.slice(9).trim());
+  const decisions = lines
+    .filter((s) => s.startsWith("Decision:"))
+    .map((s) => s.slice(9).trim())
+    .filter(Boolean);
   // Step 3 · Assign owners
   const tasks = lines
     .filter((s) => s.startsWith("Action:"))
@@ -13,7 +17,8 @@ export async function run(input) {
         owner: rest.length ? name.trim() : "",
         task: rest.length ? rest.join(":").trim() : name.trim(),
       };
-    });
+    })
+    .filter((t) => t.task.length > 0);
   // Step 4 · Review minutes
   const missing = tasks.filter((t) => !t.owner).length;
   return { result: missing + " unassigned", decisions, tasks };

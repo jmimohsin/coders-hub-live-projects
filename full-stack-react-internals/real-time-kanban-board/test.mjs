@@ -31,3 +31,20 @@ const check4 = await run({
   rejectLast: true,
 });
 assert.equal(check4.result, "Doing");
+
+// Revisions belong to a card, not to the whole board.
+const moves = [
+  ["T1", "Done", 4],
+  ["T2", "Doing", 1],
+  ["T1", "Doing", 2],
+  ["T2", "Done", 2],
+];
+const board = await run({ moves });
+assert.deepEqual(board.board.T1, { column: "Done", version: 4 });
+assert.deepEqual(board.board.T2, { column: "Done", version: 2 });
+assert.equal((await run({ moves, rejectLast: true })).board.T2.column, "Doing");
+assert.equal((await run({ moves: [], rejectLast: true })).rolledBack, false);
+assert.deepEqual(await run({ moves: [...moves, ...moves] }), board);
+for (const row of [null, ["T1", "Doing", -1], ["", "Done", 1], ["T1", "Done", "2"]]) {
+  await assert.rejects(run({ moves: [row] }), /revision/);
+}

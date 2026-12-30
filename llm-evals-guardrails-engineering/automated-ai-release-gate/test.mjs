@@ -18,3 +18,29 @@ assert.equal(check3.result, "Ship");
 assert.deepEqual(check3.regressions, 1);
 const check4 = await run({ ...structuredClone(base), ms: 501 });
 assert.equal(check4.result, "Too slow");
+
+// A safety veto overrides any regression budget. Improvements never erase losses.
+const paired = {
+  cases: [
+    [true, false],
+    [false, true],
+    [false, false],
+  ],
+  safe: true,
+  ms: 500,
+};
+assert.deepEqual(await run(paired), { result: "Regression", regressions: 1, ms: 500 });
+assert.equal((await run({ ...paired, allowed: 1 })).result, "Ship");
+assert.equal((await run({ ...paired, allowed: 1, ms: 501 })).result, "Too slow");
+assert.equal((await run({ ...paired, allowed: 9, safe: false })).result, "Blocked");
+for (const change of [
+  { safe: "false" },
+  { allowed: 0.5 },
+  { ms: NaN },
+  { ms: -1 },
+  { cases: [[true]] },
+  { cases: [[false, 1]] },
+  { cases: null },
+]) {
+  assert.deepEqual(await run({ ...paired, ...change }), { result: "Blocked" });
+}

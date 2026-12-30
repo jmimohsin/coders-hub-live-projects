@@ -30,3 +30,37 @@ const check3 = await run({
 });
 assert.equal(check3.result, 1);
 assert.deepEqual(check3.duplicates, 1);
+
+// Only in-window repeats count as duplicates, even when events arrive out of order.
+const count = (events, width = 5) => run({ now: 10, width, events });
+const events = [
+  ["b", 10],
+  ["a", 5],
+  ["a", 6],
+  ["b", 11],
+  ["b", 9],
+];
+assert.deepEqual(await count(events), { result: 2, ids: ["b", "a"], duplicates: 1 });
+assert.deepEqual(await count(events, 0), { result: 0, ids: [], duplicates: 0 });
+assert.equal(
+  (
+    await count([
+      ["a", 6],
+      ["a", 6],
+      ["a", 10],
+    ])
+  ).duplicates,
+  2,
+);
+assert.equal(
+  (
+    await count([
+      ["a", 5],
+      ["a", 10],
+    ])
+  ).duplicates,
+  0,
+);
+await assert.rejects(count([], -1), RangeError);
+for (const rows of [[["", 9]], [["a", "9"]], [null]])
+  await assert.rejects(count(rows), /timestamp/);

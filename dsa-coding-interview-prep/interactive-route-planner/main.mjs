@@ -2,7 +2,19 @@
 export async function run(input) {
   // Step 1 · Road network
   const { roads, start, end } = input;
-  if (roads.some(([, , cost]) => cost < 0)) return { result: "Invalid cost" };
+  if (
+    !Array.isArray(roads) ||
+    roads.some(
+      (row) =>
+        !Array.isArray(row) ||
+        row.length !== 3 ||
+        typeof row[0] !== "string" ||
+        typeof row[1] !== "string" ||
+        !Number.isFinite(row[2]) ||
+        row[2] < 0,
+    )
+  )
+    return { result: "Invalid cost" };
   // Step 2 · Frontier
   const queue = [[0, start, [start]]],
     best = new Map([[start, 0]]);

@@ -1,6 +1,21 @@
 // Autocomplete Search Engine · local training example
 export async function run(input) {
   // Step 1 · Search terms
+  if (
+    typeof input.prefix !== "string" ||
+    !Array.isArray(input.words) ||
+    !input.words.every(
+      (row) =>
+        Array.isArray(row) &&
+        row.length === 2 &&
+        typeof row[0] === "string" &&
+        Number.isSafeInteger(row[1]) &&
+        row[1] >= 0,
+    )
+  )
+    throw new TypeError("Use a text prefix and word/count pairs.");
+  if (input.k !== undefined && (!Number.isSafeInteger(input.k) || input.k < 1))
+    throw new RangeError("Choose a positive suggestion limit.");
   const root = { next: new Map(), hits: [] };
   // Step 2 · Build trie
   for (const [word, count] of input.words) {

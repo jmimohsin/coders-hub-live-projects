@@ -1,11 +1,11 @@
 {
-  "time": 25,
+  "time": 75,
   "level": "Intermediate",
   "chapter": [
     4,
     9
   ],
-  "goal": "Build a short-link registry with collision handling and expiring redirects.",
+  "goal": "Build a SQLite link registry, run a local redirect server and count successful visits.",
   "nodes": [
     "Link request",
     "Validate target",
@@ -38,5 +38,43 @@
     "label": "MDN · HTTP 410 Gone",
     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/410",
     "experiment": "Resolve the same key one tick before expiry and at expiry. Compare the second response with a key that never existed."
+  },
+  "build": {
+    "commands": "node build/app.mjs add https://example.org docs 600\nnode build/app.mjs serve",
+    "instructions": "In another terminal run curl -i http://127.0.0.1:8787/r/docs without following redirects. Stop the server with Ctrl+C and run node build/app.mjs stats. Expect one hit. Repeat with a fresh alias for each run.",
+    "expected": "The demo returns 302 and then 410. Only the first request increments hits.",
+    "scope": "Keep this server on loopback. For a shared service, plan abuse reporting, destination restrictions, load testing and a shared store. This example uses one SQLite writer.",
+    "steps": [
+      [
+        "Open a registry",
+        "store",
+        "Compare an in-memory demo with the file shared across terminal runs.",
+        "Find where the database file is created."
+      ],
+      [
+        "Reserve an alias",
+        "links",
+        "A primary key settles competing requests for the same alias.",
+        "Try adding docs twice. The first target must survive."
+      ],
+      [
+        "Serve a redirect",
+        "http",
+        "Map a valid path to a status and Location header. The server never fetches the destination.",
+        "Request a missing alias and expect 404."
+      ],
+      [
+        "Record a visit",
+        "app",
+        "Create a link before starting the server. Use stats in a second terminal.",
+        "Check that an expired link returns 410 without another hit."
+      ],
+      [
+        "Exercise the HTTP boundary",
+        "test",
+        "Use a temporary port and manual redirects to keep tests local.",
+        "A POST must leave the hit count unchanged."
+      ]
+    ]
   }
 }

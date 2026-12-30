@@ -1,11 +1,11 @@
 {
-  "time": 15,
-  "level": "Beginner",
+  "time": 60,
+  "level": "Intermediate",
   "chapter": [
     6,
     8
   ],
-  "goal": "Build the session decision for a login flow using synthetic verifier outcomes and a second factor. Never enter real credentials.",
+  "goal": "Build a terminal login with a temporary password, simulated code delivery, expiring sessions and logout. Use only generated credentials.",
   "nodes": [
     "Login attempt",
     "Rate limit",
@@ -38,5 +38,43 @@
     "label": "OWASP · Multi-factor authentication",
     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
     "experiment": "Keep the password check successful and turn off the second factor. Check that the demo withholds the session."
+  },
+  "build": {
+    "commands": "node build/app.mjs play",
+    "instructions": "Enter profile, then login. Copy the temporary password and the code from the simulated inbox. Try profile again, then logout, profile and quit.",
+    "expected": "The demo prints Access denied, Welcome, Ada and Access denied in order.",
+    "scope": "The password and code appear in the same terminal. This teaches session state and offers no independent second factor. Keep it offline. Use a managed identity provider for a public deployment.",
+    "steps": [
+      [
+        "Enroll a temporary user",
+        "accounts",
+        "Trace a generated password through the salted scrypt check. The account lasts for one process.",
+        "Two launches should print different passwords in play mode."
+      ],
+      [
+        "Limit failed attempts",
+        "session",
+        "A failed password or code consumes an attempt. The fifth failure starts a one-minute pause.",
+        "Find where the pause expires."
+      ],
+      [
+        "Consume one challenge",
+        "session",
+        "Starting again replaces the pending challenge. Each code has one attempt and a 30-second deadline.",
+        "Try a wrong code and start a fresh login."
+      ],
+      [
+        "Open a session",
+        "app",
+        "Inspect the profile before login, after login and after logout.",
+        "The old token must stop working when the session ends."
+      ],
+      [
+        "Advance the clock",
+        "test",
+        "Inject a clock to check expiry without waiting five minutes.",
+        "Compare the lock at 59,999 and 60,000 milliseconds."
+      ]
+    ]
   }
 }

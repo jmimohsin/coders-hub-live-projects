@@ -1,6 +1,14 @@
 // Scheduled Playwright Monitoring · local training example
 export async function run(input) {
   // Step 1 · Check history
+  if (
+    !Array.isArray(input?.passes) ||
+    !input.passes.every((p) => typeof p === "boolean") ||
+    [input.retry, input.selectorBroken].some(
+      (flag) => flag !== undefined && typeof flag !== "boolean",
+    )
+  )
+    throw new TypeError("Use boolean check results and switches.");
   let streak = 0,
     open = false;
   const alerts = [];

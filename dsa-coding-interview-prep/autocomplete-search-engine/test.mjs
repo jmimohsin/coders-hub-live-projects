@@ -24,3 +24,20 @@ const check3 = await run({
 assert.equal(check3.result, "cab");
 const check4 = await run({ ...structuredClone(base), words: [] });
 assert.equal(check4.result, "No match");
+
+// An exact prefix can itself be a word. Ignore high-frequency unrelated terms.
+const words = [
+  ["car", 7],
+  ["carpet", 9],
+  ["cat", 100],
+];
+const search = (prefix, k) => run({ words, prefix, k });
+assert.deepEqual((await search("Car", 2)).suggestions, [
+  { word: "carpet", count: 9 },
+  { word: "car", count: 7 },
+]);
+assert.equal((await search("carp", 9)).suggestions.length, 1);
+assert.deepEqual(await search("cars", 1), { result: "No match", suggestions: [], depth: 4 });
+assert.equal((await search("CA", 1)).result, "cat");
+await assert.rejects(search("ca", 0), RangeError);
+await assert.rejects(run({ prefix: "ca", words: [["cat", "3"]] }), /pairs/);

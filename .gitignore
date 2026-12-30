@@ -17,3 +17,4 @@ monitor-state.json
 monitor-state.tmp
 *.sqlite
 *.db
+.practice/

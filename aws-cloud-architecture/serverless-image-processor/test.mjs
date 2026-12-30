@@ -18,3 +18,13 @@ const check3 = await run({ ...structuredClone(base), key: "incoming/x.gif" });
 assert.equal(check3.result, "Unsupported");
 const check4 = await run({ ...structuredClone(base), key: "thumb/a.png" });
 assert.equal(check4.result, "Skipped");
+
+// The output must not start another invocation. Keep the final odd row.
+const tiny = await run({ key: "incoming/leaf.JPG", pixels: [[0], [128], [255]] });
+assert.deepEqual(tiny, { result: "1x2", key: "thumb/leaf.JPG", image: [[0], [255]] });
+assert.deepEqual(await run({ key: tiny.key, pixels: tiny.image }), { result: "Skipped" });
+assert.equal((await run({ ...base, key: "incoming/file.png.txt" })).result, "Unsupported");
+assert.equal((await run({ ...base, key: null })).result, "Skipped");
+for (const pixels of [null, [null], [[]], [[0], [1, 2]], [[256]], [[0.5]], [[-1]], ["1"]]) {
+  assert.deepEqual(await run({ ...base, pixels }), { result: "Invalid grid" });
+}

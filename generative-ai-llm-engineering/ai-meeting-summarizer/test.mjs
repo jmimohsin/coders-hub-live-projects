@@ -17,3 +17,20 @@ assert.deepEqual(check2.tasks, [{ owner: "Lee", task: "Start 09:00" }]);
 const check3 = await run({ ...structuredClone(base), transcript: "Action: : Read\nDecision: Go" });
 assert.equal(check3.result, "1 unassigned");
 assert.deepEqual(check3.decisions, ["Go"]);
+
+// Empty tags should not create phantom work. Colons inside a task survive.
+const notes = async (transcript) => run({ transcript });
+assert.deepEqual(await notes("  Decision: \r\n Action: Jo: \r\nAction: "), {
+  result: "0 unassigned",
+  decisions: [],
+  tasks: [],
+});
+assert.deepEqual((await notes("Action: Ask finance")).tasks, [{ owner: "", task: "Ask finance" }]);
+assert.deepEqual((await notes("  Action: Li: review: 12:30  ")).tasks, [
+  { owner: "Li", task: "review: 12:30" },
+]);
+assert.deepEqual((await notes("Decision: Launch\r\nDecision: Notify")).decisions, [
+  "Launch",
+  "Notify",
+]);
+await assert.rejects(notes(["Action: Call"]), /transcript/);

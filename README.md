@@ -1,8 +1,8 @@
 # Coders Hub Live Projects
 
-**3 Full Projects · 45 Interactive Labs · 16 free courses**
+**8 Full Projects · 40 Interactive Labs · 16 free courses**
 
-[Browse all 48 practice projects](https://coders-hub.com/projects) by course, format or completion status. Share the filtered URL with a study group. Each learner sees their own progress in their browser. Full Projects include a Python build with setup instructions. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
+[Browse all 48 practice projects](https://coders-hub.com/projects) by course, format or completion status. Share the filtered URL with a study group. Each learner sees their own progress in their browser. The eight Full Projects include three Python builds and five Node.js builds with setup guides and tests. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
 
 Pick a project, run its smallest working example, then change one input and see whether the tests still pass. Each folder stands on its own and links back to the [Coders Hub courses](https://coders-hub.com/courses) that teach the underlying ideas.
 
@@ -12,7 +12,7 @@ Pick a project, run its smallest working example, then change one input and see 
 
 | I want to… | Open a filtered view | First experiment |
 | --- | --- | --- |
-| Build a bot or automate a browser | [3 Python builds](https://coders-hub.com/projects?format=full) | Replay a Telegram outage offline and count alerts. |
+| Build a bot or automate a browser | [3 Python builds](https://coders-hub.com/projects?course=python-mastery) | Replay a Telegram outage offline and count alerts. |
 | Practise a release decision | [DevOps labs](https://coders-hub.com/projects?course=docker-kubernetes-modern-devops) | Turn off **Tests passed** on an approved build and check whether it can ship. |
 | Compare two algorithms | [DSA labs](https://coders-hub.com/projects?course=dsa-coding-interview-prep) | Trace an eviction in the LRU cache, then compare it with shortest-path selection. |
 | Debug an AI response | [Evaluation labs](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering) | Move the evidence out of the top results and distinguish a retrieval miss from an incorrect citation. |
@@ -64,9 +64,19 @@ The Telegram example reports one outage and one recovery. A repeated failure sta
 
 For Playwright, follow the [browser setup](./python-mastery/playwright-browser-automation#run-from-this-directory) first. Its checkout page is a local fixture.
 
-### Interactive Labs
+### Five Node.js Full Projects
 
-The other 45 folders each contain a runnable JavaScript model of the core idea. From one folder, run the sample cases with Node.js 22 or newer.
+[Browse all eight Full Projects](https://coders-hub.com/projects?format=full). The five builds below use Node.js 24. In each project folder, run `node --test build/test.mjs` and `node build/app.mjs demo`. Then follow its README for the interactive exercise.
+
+- [Scalable URL Shortener](./system-design-api-architecture/scalable-url-shortener) — Create expiring short links and track redirects in a local SQLite registry.
+- [Secure Login System](./cybersecurity-essentials/secure-login-system) — Test password checks, one-time codes and session rotation in a local terminal.
+- [E-commerce Database](./sql-relational-database-mastery/e-commerce-database) — Build transactional checkout, retry orders safely and reconcile stock after refunds.
+- [Automated CI/CD Pipeline](./docker-kubernetes-modern-devops/automated-ci-cd-pipeline) — Stage a tested HTML release, approve its exact build ID and rehearse rollback.
+- [Approval-Based Chat Bot](./ai-agents-mcp-architecture/approval-based-chat-bot) — Approve message revisions, invalidate stale decisions and inspect a local delivery log.
+
+### Browser models and Interactive Labs
+
+Each of the 45 JavaScript folders contains a runnable JavaScript model of the core idea. From one folder, run the sample cases with Node.js 22 or newer.
 
 ```sh
 node test.mjs

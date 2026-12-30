@@ -2,6 +2,7 @@
 export async function run(input) {
   // Step 1 · Raw body
   const { body, received, stamp, now } = input;
+  if (typeof body !== "string" || typeof received !== "string") return { result: "Rejected" };
   const encode = (s) => new TextEncoder().encode(s);
   // Step 2 · Test signature
   const key = await crypto.subtle.importKey(
@@ -13,7 +14,8 @@ export async function run(input) {
   );
   const signature = await crypto.subtle.sign("HMAC", key, encode(stamp + "." + body));
   // Step 3 · Freshness
-  if (!Number.isSafeInteger(stamp) || Math.abs(now - stamp) > 300) return { result: "Expired" };
+  if (!Number.isSafeInteger(now) || !Number.isSafeInteger(stamp) || Math.abs(now - stamp) > 300)
+    return { result: "Expired" };
   // Step 4 · Verify bytes
   const valid = await crypto.subtle.verify("HMAC", key, signature, encode(stamp + "." + received));
   return { result: valid ? "Verified" : "Rejected", bytes: encode(received).length };

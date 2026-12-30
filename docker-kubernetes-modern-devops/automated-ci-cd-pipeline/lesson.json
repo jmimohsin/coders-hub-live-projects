@@ -1,11 +1,11 @@
 {
-  "time": 15,
-  "level": "Beginner",
+  "time": 60,
+  "level": "Intermediate",
   "chapter": [
     2,
     10
   ],
-  "goal": "Build a delivery pipeline that tests one immutable artifact before promoting it through a release gate.",
+  "goal": "Run a local release pipeline that tests a candidate, checks approval against its exact bytes and restores a previous release.",
   "nodes": [
     "Build ID",
     "Run tests",
@@ -38,5 +38,43 @@
     "label": "GitHub Actions · Deployment environments",
     "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
     "experiment": "Start with Ready and turn off Tests passed. Restore it, then change only the tested build ID. Why do both runs block promotion?"
+  },
+  "build": {
+    "commands": "node build/app.mjs stage v1\nnode build/app.mjs deploy PASTE_ID_HERE\nnode build/app.mjs stage v2\nnode build/app.mjs deploy PASTE_ID_HERE\nnode build/app.mjs rollback",
+    "instructions": "Run one line at a time. Inspect .practice/candidate.html and replace PASTE_ID_HERE with the ID printed by that stage. Open .practice/index.html after each deployment and refresh after rollback.",
+    "expected": "The demo stages and deploys v1 and v2, then rolls back to v1 in a temporary folder.",
+    "scope": "The release target is a local HTML file. Anyone with folder access can change approvals. For hosted CI, separate reviewer permissions, protect environments and keep immutable build records.",
+    "steps": [
+      [
+        "Render the release",
+        "artifact",
+        "Generate an HTML page from a version label. Compute the ID from its actual bytes.",
+        "Compare the IDs for v1 and v2."
+      ],
+      [
+        "Run a test gate",
+        "app",
+        "Run the core checks in a child process and validate the generated page before staging.",
+        "A failed check must stop staging."
+      ],
+      [
+        "Approve exact bytes",
+        "pipeline",
+        "Compare the candidate with the tested digest and the reviewer’s ID.",
+        "Edit candidate.html after staging. Deployment should fail."
+      ],
+      [
+        "Recover a release",
+        "pipeline",
+        "Save the last live version before replacing it. A repeated deploy must keep that backup.",
+        "Deploy two versions and restore the first."
+      ],
+      [
+        "Rehearse failures",
+        "test",
+        "Use isolated temporary directories to exercise mismatch and rollback paths.",
+        "Confirm a rejected candidate leaves the current page untouched."
+      ]
+    ]
   }
 }

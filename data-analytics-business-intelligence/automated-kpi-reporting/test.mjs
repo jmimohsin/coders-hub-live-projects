@@ -18,3 +18,25 @@ assert.equal(check3.result, "Incomplete");
 const check4 = await run({ ...structuredClone(base), daily: [0, 0, 0, 0, 0, 0, 0] });
 assert.equal(check4.result, "Below target");
 assert.deepEqual(check4.gap, -20);
+
+// Zero signups are valid data. Missing days and rejected counts are not.
+const week = Array(7).fill(0);
+assert.deepEqual(await run({ daily: week, goal: 0 }), {
+  result: "On target",
+  gap: 0,
+  report: "0 signups against 0",
+});
+assert.equal((await run({ ...base, hoursOld: 24.01 })).result, "Stale");
+assert.equal((await run({ ...base, goal: 21 })).gap, -1);
+assert.equal((await run({ ...base, goal: -1 })).result, "Incomplete");
+for (const daily of [
+  null,
+  "1234567",
+  week.slice(1),
+  [...week, 0],
+  Array(7),
+  [...week.slice(1), -1],
+  [...week.slice(1), 0.5],
+]) {
+  assert.deepEqual(await run({ ...base, daily }), { result: "Incomplete" });
+}

@@ -1,12 +1,12 @@
 # Secure Login System
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=cybersecurity-essentials)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=cybersecurity-essentials)
 
-Build the session decision for a login flow using synthetic verifier outcomes and a second factor. Never enter real credentials.
+Build a terminal login with a temporary password, simulated code delivery, expiring sessions and logout. Use only generated credentials.
 
 [Course](https://coders-hub.com/courses/cybersecurity-essentials) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/cybersecurity-essentials/projects/secure-login-system)
+[Open the project on Coders Hub](https://coders-hub.com/courses/cybersecurity-essentials/projects/secure-login-system)
 
 ## Download just this project
 
@@ -18,7 +18,38 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/cybersecurity-es
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `cybersecurity-essentials/secure-login-system`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Use Node.js 24 from the extracted project folder. Keep the `build` directory alongside `main.mjs` and `test.mjs`. No npm install or online account is needed.
+
+```sh
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The demo prints Access denied, Welcome, Ada and Access denied in order.
+
+### Try it yourself
+
+Enter profile, then login. Copy the temporary password and the code from the simulated inbox. Try profile again, then logout, profile and quit.
+
+```sh
+node build/app.mjs play
+```
+
+### Follow the code
+
+1. **Enroll a temporary user** in `build/accounts.mjs`. Trace a generated password through the salted scrypt check. The account lasts for one process. Two launches should print different passwords in play mode.
+2. **Limit failed attempts** in `build/session.mjs`. A failed password or code consumes an attempt. The fifth failure starts a one-minute pause. Find where the pause expires.
+3. **Consume one challenge** in `build/session.mjs`. Starting again replaces the pending challenge. Each code has one attempt and a 30-second deadline. Try a wrong code and start a fresh login.
+4. **Open a session** in `build/app.mjs`. Inspect the profile before login, after login and after logout. The old token must stop working when the session ends.
+5. **Advance the clock** in `build/test.mjs`. Inject a clock to check expiry without waiting five minutes. Compare the lock at 59,999 and 60,000 milliseconds.
+
+### Deployment boundary
+
+The password and code appear in the same terminal. This teaches session state and offers no independent second factor. Keep it offline. Use a managed identity provider for a public deployment.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

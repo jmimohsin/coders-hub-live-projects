@@ -3,8 +3,20 @@ export async function run(input) {
   // Step 1 · Daily counts
   const { daily, goal } = input;
   // Step 2 · Validate week
+  if (
+    !Number.isSafeInteger(goal) ||
+    goal < 0 ||
+    !Number.isFinite(input.hoursOld ?? 0) ||
+    (input.hoursOld ?? 0) < 0
+  )
+    return { result: "Incomplete" };
   if ((input.hoursOld ?? 0) > 24) return { result: "Stale" };
-  if (daily.length !== 7 || !daily.every(Number.isFinite)) return { result: "Incomplete" };
+  if (
+    !Array.isArray(daily) ||
+    daily.length !== 7 ||
+    !Array.from(daily).every((n) => Number.isSafeInteger(n) && n >= 0)
+  )
+    return { result: "Incomplete" };
   // Step 3 · Compare target
   const total = daily.reduce((a, b) => a + b, 0),
     gap = total - goal;

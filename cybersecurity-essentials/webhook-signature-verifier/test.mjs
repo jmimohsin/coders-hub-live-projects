@@ -18,3 +18,12 @@ assert.equal(check3.result, "Verified");
 assert.deepEqual(check3.bytes, 2);
 const check4 = await run({ ...structuredClone(base), received: "{ }" });
 assert.equal(check4.result, "Rejected");
+
+// Both clock directions use the same window. Verify the original bytes.
+assert.equal((await run({ ...base, now: -200 })).result, "Verified");
+assert.deepEqual(await run({ ...base, now: 401 }), { result: "Expired" });
+assert.deepEqual(await run({ ...base, body: "", received: "" }), { result: "Verified", bytes: 0 });
+assert.equal((await run({ ...base, body: "a\n", received: "a\r\n" })).result, "Rejected");
+assert.deepEqual(await run({ stamp: 10, now: 10 }), { result: "Rejected" });
+for (const clock of [{ now: NaN }, { stamp: 1.5 }, { now: "100" }])
+  assert.deepEqual(await run({ ...base, ...clock }), { result: "Expired" });

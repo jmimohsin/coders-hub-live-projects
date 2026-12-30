@@ -3,10 +3,21 @@ export async function run(input) {
   // Step 1 · Object event
   const { key, pixels } = input;
   // Step 2 · Check prefix
-  if (!key.startsWith("incoming/")) return { result: "Skipped" };
+  if (typeof key !== "string" || !key.startsWith("incoming/")) return { result: "Skipped" };
   // Step 3 · Sample pixels
   if (!/\.(pgm|png|jpe?g)$/i.test(key)) return { result: "Unsupported" };
-  if (!pixels.length || !pixels[0].length || pixels.some((row) => row.length !== pixels[0].length))
+  if (
+    !Array.isArray(pixels) ||
+    !pixels.length ||
+    !Array.isArray(pixels[0]) ||
+    !pixels[0].length ||
+    pixels.some(
+      (row) =>
+        !Array.isArray(row) ||
+        row.length !== pixels[0].length ||
+        row.some((value) => !Number.isInteger(value) || value < 0 || value > 255),
+    )
+  )
     return { result: "Invalid grid" };
   const half = (rows) => rows.filter((_, i) => i % 2 === 0);
   const image = half(pixels).map(half);

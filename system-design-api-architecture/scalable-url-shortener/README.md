@@ -1,12 +1,12 @@
 # Scalable URL Shortener
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=system-design-api-architecture)
+**Full Project** · ~75 min · [More projects from this course](https://coders-hub.com/projects?course=system-design-api-architecture)
 
-Build a short-link registry with collision handling and expiring redirects.
+Build a SQLite link registry, run a local redirect server and count successful visits.
 
 [Course](https://coders-hub.com/courses/system-design-api-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/system-design-api-architecture/projects/scalable-url-shortener)
+[Open the project on Coders Hub](https://coders-hub.com/courses/system-design-api-architecture/projects/scalable-url-shortener)
 
 ## Download just this project
 
@@ -18,7 +18,41 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/system-design-ap
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `system-design-api-architecture/scalable-url-shortener`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Use Node.js 24 from the extracted project folder. Keep the `build` directory alongside `main.mjs` and `test.mjs`. No npm install or online account is needed.
+
+```sh
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The demo returns 302 and then 410. Only the first request increments hits.
+
+### Try it yourself
+
+In another terminal run curl -i http://127.0.0.1:8787/r/docs without following redirects. Stop the server with Ctrl+C and run node build/app.mjs stats. Expect one hit. Repeat with a fresh alias for each run.
+
+```sh
+node build/app.mjs add https://example.org docs 600
+node build/app.mjs serve
+```
+
+The demo is isolated. Regular commands keep local data in `.practice/`. Keep that directory out of Git. To start fresh, use a clean copy of the project.
+
+### Follow the code
+
+1. **Open a registry** in `build/store.mjs`. Compare an in-memory demo with the file shared across terminal runs. Find where the database file is created.
+2. **Reserve an alias** in `build/links.mjs`. A primary key settles competing requests for the same alias. Try adding docs twice. The first target must survive.
+3. **Serve a redirect** in `build/http.mjs`. Map a valid path to a status and Location header. The server never fetches the destination. Request a missing alias and expect 404.
+4. **Record a visit** in `build/app.mjs`. Create a link before starting the server. Use stats in a second terminal. Check that an expired link returns 410 without another hit.
+5. **Exercise the HTTP boundary** in `build/test.mjs`. Use a temporary port and manual redirects to keep tests local. A POST must leave the hit count unchanged.
+
+### Deployment boundary
+
+Keep this server on loopback. For a shared service, plan abuse reporting, destination restrictions, load testing and a shared store. This example uses one SQLite writer.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

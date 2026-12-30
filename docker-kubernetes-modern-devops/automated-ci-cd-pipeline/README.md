@@ -1,12 +1,12 @@
 # Automated CI/CD Pipeline
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=docker-kubernetes-modern-devops)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=docker-kubernetes-modern-devops)
 
-Build a delivery pipeline that tests one immutable artifact before promoting it through a release gate.
+Run a local release pipeline that tests a candidate, checks approval against its exact bytes and restores a previous release.
 
 [Course](https://coders-hub.com/courses/docker-kubernetes-modern-devops) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/docker-kubernetes-modern-devops/projects/automated-ci-cd-pipeline)
+[Open the project on Coders Hub](https://coders-hub.com/courses/docker-kubernetes-modern-devops/projects/automated-ci-cd-pipeline)
 
 ## Download just this project
 
@@ -18,7 +18,44 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/docker-kubernete
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `docker-kubernetes-modern-devops/automated-ci-cd-pipeline`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Use Node.js 24 from the extracted project folder. Keep the `build` directory alongside `main.mjs` and `test.mjs`. No npm install or online account is needed.
+
+```sh
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The demo stages and deploys v1 and v2, then rolls back to v1 in a temporary folder.
+
+### Try it yourself
+
+Run one line at a time. Inspect .practice/candidate.html and replace PASTE_ID_HERE with the ID printed by that stage. Open .practice/index.html after each deployment and refresh after rollback.
+
+```sh
+node build/app.mjs stage v1
+node build/app.mjs deploy PASTE_ID_HERE
+node build/app.mjs stage v2
+node build/app.mjs deploy PASTE_ID_HERE
+node build/app.mjs rollback
+```
+
+The demo is isolated. Regular commands keep local data in `.practice/`. Keep that directory out of Git. To start fresh, use a clean copy of the project.
+
+### Follow the code
+
+1. **Render the release** in `build/artifact.mjs`. Generate an HTML page from a version label. Compute the ID from its actual bytes. Compare the IDs for v1 and v2.
+2. **Run a test gate** in `build/app.mjs`. Run the core checks in a child process and validate the generated page before staging. A failed check must stop staging.
+3. **Approve exact bytes** in `build/pipeline.mjs`. Compare the candidate with the tested digest and the reviewer’s ID. Edit candidate.html after staging. Deployment should fail.
+4. **Recover a release** in `build/pipeline.mjs`. Save the last live version before replacing it. A repeated deploy must keep that backup. Deploy two versions and restore the first.
+5. **Rehearse failures** in `build/test.mjs`. Use isolated temporary directories to exercise mismatch and rollback paths. Confirm a rejected candidate leaves the current page untouched.
+
+### Deployment boundary
+
+The release target is a local HTML file. Anyone with folder access can change approvals. For hosted CI, separate reviewer permissions, protect environments and keep immutable build records.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

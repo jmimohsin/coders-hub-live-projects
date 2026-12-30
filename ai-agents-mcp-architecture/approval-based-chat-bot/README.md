@@ -1,12 +1,12 @@
 # Approval-Based Chat Bot
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=ai-agents-mcp-architecture)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=ai-agents-mcp-architecture)
 
-Build a chat approval queue that invalidates consent when the recipient or message changes. No messages leave the demo.
+Build a terminal chat bot with a persistent approval queue, revision history and a local inbox. Messages stay on your device.
 
 [Course](https://coders-hub.com/courses/ai-agents-mcp-architecture) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/ai-agents-mcp-architecture/projects/approval-based-chat-bot)
+[Open the project on Coders Hub](https://coders-hub.com/courses/ai-agents-mcp-architecture/projects/approval-based-chat-bot)
 
 ## Download just this project
 
@@ -18,7 +18,40 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/ai-agents-mcp-ar
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `ai-agents-mcp-architecture/approval-based-chat-bot`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Use Node.js 24 from the extracted project folder. Keep the `build` directory alongside `main.mjs` and `test.mjs`. No npm install or online account is needed.
+
+```sh
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The demo refuses a stale approval and delivers only the updated revision to ops.
+
+### Try it yourself
+
+At the bot prompt enter draft support Ready, then approve 1 1, edit 1 ops Updated and send 1. Expect a refusal. Enter approve 1 2, send 1, inbox, audit and quit. Replace 1 with your draft ID if needed.
+
+```sh
+node build/app.mjs chat
+```
+
+The demo is isolated. Regular commands keep local data in `.practice/`. Keep that directory out of Git. To start fresh, use a clean copy of the project.
+
+### Follow the code
+
+1. **Create the queue** in `build/store.mjs`. Use SQLite for persistent chat sessions and an isolated database for demos. Restart chat and run list to recover drafts.
+2. **Capture a request** in `build/app.mjs`. Use draft with a recipient and message. Read back the assigned ID and revision. Try a recipient outside support and ops.
+3. **Make consent precise** in `build/queue.mjs`. Any edit bumps the revision and clears approval. Review the latest contents before approving. An approval for the old revision must fail.
+4. **Deliver once** in `build/queue.mjs`. Claim the approval, write the inbox entry and record delivery in one transaction. Run send twice. Only one message should appear.
+5. **Inspect the audit trail** in `build/test.mjs`. Assert that edits and retries never create a second delivery. Trace draft, approved and sent on a successful run.
+
+### Deployment boundary
+
+This local exercise uses a single operator and fictional recipients. No model or messaging API is called. A shared bot needs separate reviewer identities and delivery retries with deduplication.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

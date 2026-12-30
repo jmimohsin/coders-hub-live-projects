@@ -25,3 +25,25 @@ const check4 = await run({
 });
 assert.equal(check4.result, 2);
 assert.deepEqual(check4.path, ["A", "B", "C"]);
+
+// A cheaper parallel road may improve a path already waiting in the queue.
+const path = (roads) => run({ start: "A", end: "C", roads });
+const roads = [
+  ["A", "B", 8],
+  ["A", "B", 1],
+  ["B", "C", 2],
+  ["A", "C", 7],
+];
+assert.deepEqual(await path(roads), { result: 3, path: ["A", "B", "C"] });
+assert.deepEqual(await path([...roads].reverse()), await path(roads));
+assert.deepEqual(await path([["C", "A", 1]]), { result: "Unreachable" });
+assert.deepEqual(
+  await path([
+    ["A", "A", 0],
+    ["A", "C", 0],
+  ]),
+  { result: 0, path: ["A", "C"] },
+);
+for (const invalid of [null, [null], [["A", "C"]], [["A", "C", Infinity]], [["A", "C", "1"]]]) {
+  assert.deepEqual(await path(invalid), { result: "Invalid cost" });
+}

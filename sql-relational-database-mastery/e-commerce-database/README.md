@@ -1,12 +1,12 @@
 # E-commerce Database
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=sql-relational-database-mastery)
+**Full Project** · ~75 min · [More projects from this course](https://coders-hub.com/projects?course=sql-relational-database-mastery)
 
-Join orders and line items without counting cancelled purchases. Compare the result with a runnable SQLite schema.
+Build a SQLite checkout that reserves stock, handles repeated receipts and reverses a sale in one transaction.
 
 [Course](https://coders-hub.com/courses/sql-relational-database-mastery) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/sql-relational-database-mastery/projects/e-commerce-database)
+[Open the project on Coders Hub](https://coders-hub.com/courses/sql-relational-database-mastery/projects/e-commerce-database)
 
 ## Download just this project
 
@@ -18,7 +18,43 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/sql-relational-d
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `sql-relational-database-mastery/e-commerce-database`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Use Node.js 24 from the extracted project folder. Keep the `build` directory alongside `main.mjs` and `test.mjs`. No npm install or online account is needed.
+
+```sh
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The demo collects 1,500 cents once. A repeat returns Replay. Refunding the persistent order restores stock.
+
+### Try it yourself
+
+Use a fresh receipt if you have already run the exercise. Try buying one book and 99 pens on a new receipt. Compare stock before and after the rejected order.
+
+```sh
+node build/app.mjs buy r1 book:1 pen:2
+node build/app.mjs buy r1 book:1 pen:2
+node build/app.mjs report
+node build/app.mjs refund r1
+```
+
+The demo is isolated. Regular commands keep local data in `.practice/`. Keep that directory out of Git. To start fresh, use a clean copy of the project.
+
+### Follow the code
+
+1. **Create a transaction boundary** in `build/store.mjs`. Reserve the write transaction before checking the receipt or stock. Identify the rollback path.
+2. **Model the sale** in `build/shop.mjs`. Separate products, order headers and lines. Capture prices in cents at checkout. Find the key preventing duplicate lines.
+3. **Protect retries** in `build/shop.mjs`. Merge quantities and sort the basket so item order does not change the receipt. Try the same receipt with a different quantity and expect a conflict.
+4. **Reverse a payment** in `build/app.mjs`. Run the refund command and compare the report against the original order. A second refund must leave inventory untouched.
+5. **Force a partial failure** in `build/test.mjs`. Use a valid book and too many pens in a single transaction. The failed checkout must leave no receipt or stock change.
+
+### Deployment boundary
+
+The catalogue and payments are fictional. Before sharing a service, add authorization, migrations, backups and reconciliation with a payment provider.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 
