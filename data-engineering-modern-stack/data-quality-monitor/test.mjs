@@ -31,3 +31,16 @@ const check3 = await run({
 });
 assert.equal(check3.result, 2);
 assert.deepEqual(check3.gate, "Pass");
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  rows: [
+    ["id", 0],
+    ["id", 1.5],
+  ],
+  tolerance: 1,
+});
+assert.deepEqual(boundaryCase.gate, "Pass");
+assert.deepEqual(boundaryCase.accepted, 1);
+assert.deepEqual(boundaryCase.issues, [{ id: "id", reasons: ["key", "age"] }]);

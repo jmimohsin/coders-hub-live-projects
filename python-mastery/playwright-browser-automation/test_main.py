@@ -7,6 +7,10 @@ from unittest.mock import Mock
 
 
 class FixtureTest(unittest.TestCase):
+    def test_artifacts_do_not_depend_on_launch_directory(self):
+        self.assertTrue(ARTIFACTS.is_absolute())
+        self.assertEqual(ARTIFACTS.parent, Path(__file__).resolve().parent)
+
     def test_layout_and_locator(self):
         for scenario in ("normal", "wrapped", "broken"):
             page = Mock()

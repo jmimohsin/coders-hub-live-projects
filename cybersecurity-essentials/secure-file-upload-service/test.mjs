@@ -19,3 +19,14 @@ const check3 = await run({ ...structuredClone(base), name: "../a.txt" });
 assert.equal(check3.result, "Rejected");
 const check4 = await run({ ...structuredClone(base), text: "a\u0000b" });
 assert.equal(check4.result, "Rejected");
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  name: "invoice.pdf.txt",
+  text: "🙂",
+  limit: 4,
+});
+assert.deepEqual(boundaryCase.bytes, 4);
+assert.deepEqual(boundaryCase.result, "Rejected");
+assert.deepEqual(boundaryCase.public, false);

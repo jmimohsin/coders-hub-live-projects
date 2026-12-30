@@ -28,3 +28,12 @@ test("compare list to an array reference", () => {
     }
   }
 });
+
+test("boundary cases for lru-cache-implementation", async (t) => {
+  const c = new Cache(1);
+  c.put("a", 0);
+  assert.equal(c.get("a").value, 0);
+  assert.equal(c.put("b", null), "a");
+  assert.equal(c.get("a").hit, false);
+  assert.deepEqual(c.keys(), ["b"]);
+});

@@ -23,3 +23,7 @@ test("threshold ties and asymmetric cost", () => {
   assert.equal(evaluate(rows, 1).precision, null);
   assert.throws(() => evaluate(rows, 1.01));
 });
+
+test("boundary cases for fraud-detection-model", async (t) => {
+  assert.throws(() => evaluate([{ score: 0, label: 1 }], -0.1));
+});

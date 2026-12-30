@@ -19,3 +19,16 @@ assert.equal(check3.result, 4300);
 const check4 = await run({ ...structuredClone(base), channel: "store" });
 assert.equal(check4.result, 1500);
 assert.deepEqual(check4.paidOrders, 1);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  channel: "web",
+  orders: [
+    ["web", "paid", 100, 99],
+    ["store", "paid", 500, 0],
+  ],
+});
+assert.deepEqual(boundaryCase.paidOrders, 1);
+assert.deepEqual(boundaryCase.averageCents, 1);
+assert.deepEqual(boundaryCase.result, 1);

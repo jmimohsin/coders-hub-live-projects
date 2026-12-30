@@ -28,7 +28,7 @@
     "A large catalog entry should not win solely because it carries many tags."
   ],
   "extra": "Break score ties using a freshness signal.",
-  "companion": "Run node report.mjs to produce a local HTML comparison of all Recommendation Engine scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "companion": "Check that a previously seen title stays out of the results even when its tags match. Run node report.mjs to produce a local HTML comparison of all Recommendation Engine scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
   "prompts": [
     "A space fan has already seen Moon. Which remaining space title wins?",
     "Voyage covers space history and Reef covers the ocean. Which matches an ocean fan?",

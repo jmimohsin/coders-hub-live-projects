@@ -23,3 +23,13 @@ const check3 = await run({
 assert.equal(check3.result, "Exhausted");
 const check4 = await run({ ...structuredClone(base), statuses: [300] });
 assert.equal(check4.result, "Rejected");
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  statuses: [503, 429, 500, 200],
+  baseDelay: 3,
+});
+assert.deepEqual(boundaryCase.result, "Dead letter");
+assert.deepEqual(boundaryCase.delays, [3, 6]);
+assert.deepEqual(boundaryCase.event, "e7");

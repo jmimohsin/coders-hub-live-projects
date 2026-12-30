@@ -3,6 +3,22 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join, dirname } from "node:path";
 import { reply } from "./stream.mjs";
+export function chatServer(assets, html) {
+  return createServer((req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.writeHead(405, { Allow: "GET, HEAD" });
+      return res.end();
+    }
+    const path = (req.url ?? "/").split("?", 1)[0];
+    const script = assets.get(path);
+    res.writeHead(script || path === "/" ? 200 : 404, {
+      "Content-Type": script ? "text/javascript" : "text/html; charset=utf-8",
+    });
+    if (req.method === "HEAD") return res.end();
+    res.end(script ?? (path === "/" ? html : "Missing"));
+  });
+}
 if (process.argv[2] === "serve") {
   const resolve = createRequire(import.meta.url).resolve;
   const assets = new Map(
@@ -49,20 +65,7 @@ if (process.argv[2] === "serve") {
  article p{color:var(--ink)}
  </style>
  <div id="chat"></div><script src="/react"></script><script src="/react-dom"></script><script type="module" src="/chat.mjs"></script>`;
-  const server = createServer((req, res) => {
-    res.setHeader("Cache-Control", "no-store");
-    if (req.method !== "GET" && req.method !== "HEAD") {
-      res.writeHead(405, { Allow: "GET, HEAD" });
-      return res.end();
-    }
-    const path = (req.url ?? "/").split("?", 1)[0];
-    const script = assets.get(path);
-    res.writeHead(script || path === "/" ? 200 : 404, {
-      "Content-Type": script ? "text/javascript" : "text/html; charset=utf-8",
-    });
-    if (req.method === "HEAD") return res.end();
-    res.end(script ?? (path === "/" ? html : "Missing"));
-  });
+  const server = chatServer(assets, html);
   const port = Number(process.env.PORT ?? 8788);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     console.error("Choose a PORT between 1 and 65535.");
@@ -88,4 +91,8 @@ if (process.argv[2] === "serve") {
     process.once("SIGINT", stop);
     process.once("SIGTERM", stop);
   }
-} else console.log(reply("cache"));
+} else if (process.argv[1] && fileURLToPath(import.meta.url) === resolvePath(process.argv[1]))
+  console.log(reply("cache"));
+
+import { fileURLToPath } from "node:url";
+import { resolve as resolvePath } from "node:path";

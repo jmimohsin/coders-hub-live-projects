@@ -31,3 +31,16 @@ const check4 = await run({
 });
 assert.equal(check4.result, 100);
 assert.deepEqual(check4.rejects, [""]);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  rows: [
+    ["r", "1.10"],
+    ["r", "2"],
+    ["b", "2.001"],
+  ],
+});
+assert.deepEqual(boundaryCase.records, 1);
+assert.deepEqual(boundaryCase.rejects, ["b"]);
+assert.deepEqual(boundaryCase.result, 200);

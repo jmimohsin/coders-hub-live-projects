@@ -28,7 +28,7 @@
     "Equal summary scores can mask a newly broken critical example."
   ],
   "extra": "Require a minimum evaluation set and report failure IDs as CI artifacts.",
-  "companion": "Run node report.mjs to produce a local HTML comparison of all Automated AI Release Gate scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "companion": "Find a release with acceptable latency that still fails a safety or regression check. Run node report.mjs to produce a local HTML comparison of all Automated AI Release Gate scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
   "prompts": [
     "All prior passes survive and latency equals the 500 ms ceiling. Safety passed. What is the verdict?",
     "One improvement offsets one lost pass. What does the paired gate report?",

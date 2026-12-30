@@ -16,3 +16,8 @@ test("reject ambiguous datasets and include cutoff", () => {
   assert.throws(() => evaluate([row], 101));
   assert.equal(evaluate([{ ...row, candidate: "a" }], 100).gate, "Pass");
 });
+
+test("boundary cases for ai-answer-quality-dashboard", async (t) => {
+  assert.throws(() => evaluate([row], -1));
+  assert.equal(evaluate([{ ...row, candidate: "a", baseline: "b" }], 100).segments[0].fixes, 1);
+});

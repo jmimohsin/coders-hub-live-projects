@@ -22,3 +22,8 @@ assert.equal(check4.result, 15);
 assert.deepEqual(check4.delta, -15);
 const check5 = await run({ ...structuredClone(base), change: "Upgrade" });
 assert.equal(check5.result, 60);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), contracts: [] });
+assert.deepEqual(boundaryCase.result, 0);
+assert.deepEqual(boundaryCase.active, 0);

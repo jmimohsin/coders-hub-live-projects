@@ -28,7 +28,7 @@
     "Training error is optimistic when the model adapts to the sample."
   ],
   "extra": "Calculate mean absolute error on a held-out neighborhood.",
-  "companion": "Run node report.mjs to produce a local HTML comparison of all House Price Predictor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "companion": "Compare the fitted estimate with the baseline for an input outside the training range. Run node report.mjs to produce a local HTML comparison of all House Price Predictor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
   "prompts": [
     "Training prices rise from 250 to 350 between areas 100 and 150. Estimate the price at 125.",
     "The fit adds two per unit and predicts 350 at 150. What does it predict at 200?",

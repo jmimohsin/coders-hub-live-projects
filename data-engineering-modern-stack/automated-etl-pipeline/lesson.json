@@ -28,7 +28,7 @@
     "A replay targets the same record."
   ],
   "extra": "Add a checkpoint that advances only after the batch commits.",
-  "companion": "Run node report.mjs to produce a local HTML comparison of all Automated ETL Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "companion": "Find the repeated order ID and check why replaying the batch keeps the total stable. Run node report.mjs to produce a local HTML comparison of all Automated ETL Pipeline scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
   "prompts": [
     "Sales of 2.45 and 3 arrive with unique IDs. What is the total in cents?",
     "The same two-dollar sale is replayed. How many cents are loaded?",

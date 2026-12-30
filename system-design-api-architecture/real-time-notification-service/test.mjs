@@ -21,3 +21,8 @@ assert.deepEqual(check3.messages, ["Sent"]);
 const check4 = await run({ ...structuredClone(base), after: 0 });
 assert.equal(check4.result, 2);
 assert.deepEqual(check4.messages, ["Paid", "Ready"]);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), after: 999 });
+assert.deepEqual(boundaryCase.deliveries, []);
+assert.deepEqual(boundaryCase.result, 0);

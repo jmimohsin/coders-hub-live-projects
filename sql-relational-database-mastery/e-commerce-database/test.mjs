@@ -60,3 +60,8 @@ for (const [qty, price] of [
 ]) {
   await assert.rejects(total([[1, qty, price]]), RangeError);
 }
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), customer: "nobody" });
+assert.deepEqual(boundaryCase.result, 0);
+assert.deepEqual(boundaryCase.orders, 0);

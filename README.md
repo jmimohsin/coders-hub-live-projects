@@ -2,6 +2,8 @@
 
 **18 Full Projects · 30 Interactive Labs · 16 free courses**
 
+[Gold Project Acceptance Checklist](./GOLD-PROJECT-ACCEPTANCE.md) · See how we review the lessons, downloadable code and browser experience.
+
 [Browse all 48 practice projects](https://coders-hub.com/projects) by course, format or completion status. Share the filtered URL with a study group. Each learner sees their own progress in their browser. The 18 Full Projects include three Python builds, one Java backend and 14 Node.js builds with setup guides and tests. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
 
 Pick a project, run its smallest working example, then change one input and see whether the tests still pass. Each folder stands on its own and links back to the [Coders Hub courses](https://coders-hub.com/courses) that teach the underlying ideas.
@@ -66,7 +68,7 @@ For Playwright, follow the [browser setup](./python-mastery/playwright-browser-a
 
 ### Local application builds
 
-[Browse all 18 Full Projects](https://coders-hub.com/projects?format=full). Every course has a full build. Use JDK 17+ for Order Management Backend and Node.js 24 for the other builds below. The React and PDF projects list a one-time npm setup in their READMEs. For the Node.js builds, run `node --test build/test.mjs` and `node build/app.mjs demo`. Then follow its README for the interactive exercise.
+[Browse all 18 Full Projects](https://coders-hub.com/projects?format=full). Every course has a full build. Use JDK 17+ for Order Management Backend and Node.js 24 for the other builds below. Run \`node --version\` before starting. Each Node full build declares its required version in \`package.json\`. After setup, \`npm test\` runs both its example and build suites. The React and PDF projects list a one-time npm setup in their READMEs. For the Node.js builds, run `node --test build/test.mjs` and `node build/app.mjs demo`. Then follow its README for the interactive exercise.
 
 - [Scalable URL Shortener](./system-design-api-architecture/scalable-url-shortener) — Create expiring short links and track redirects in a local SQLite registry.
 - [Secure Login System](./cybersecurity-essentials/secure-login-system) — Test password checks, one-time codes and session rotation in a local terminal.

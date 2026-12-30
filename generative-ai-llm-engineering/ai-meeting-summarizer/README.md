@@ -54,7 +54,7 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 `assistant.mjs`
 
-Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
+Compare a decision with an action that has no owner. Does the draft invent an assignee? Optional local model exercise. Start Ollama separately with an installed model, then run node assistant.mjs followed by its model name and an optional example index starting at 0. Only sample text goes to the local model. The program prints a draft and never executes the reply.
 
 ## Try one change
 

@@ -19,3 +19,14 @@ assert.equal(check2.result, "Pass");
 const check3 = await run({ ...structuredClone(base), wrap: false, cap: 510, wait: 255 });
 assert.equal(check3.result, "Pass");
 assert.deepEqual(check3.selected, 510);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  cap: 510,
+  wait: 255,
+  wrap: false,
+});
+assert.deepEqual(boundaryCase.selected, 510);
+assert.deepEqual(boundaryCase.byte, 254);
+assert.deepEqual(boundaryCase.violations, 0);

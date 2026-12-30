@@ -1,6 +1,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { examples, run } from "./main.mjs";
-const source = process.argv[2];
+const args = process.argv.slice(2);
+const out = args.indexOf("--out");
+const output = out === -1 ? "report.html" : args[out + 1];
+if (!output || !/\.html$/i.test(output))
+  throw Error("Choose an HTML filename with --out name.html");
+if (out !== -1) args.splice(out, 2);
+if (args.length > 1) throw Error("Usage: node report.mjs [samples.json] [--out report.html]");
+const source = args[0];
 const rows = source ? JSON.parse(await readFile(source, "utf8")) : examples;
 const escape = (text) =>
   String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -17,10 +24,10 @@ ${Number.isFinite(parseFloat(result)) ? '<meter min="0" max="' + max + '" value=
   )
   .join("");
 await writeFile(
-  "report.html",
+  output,
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Real-Time Event Dashboard</title>
 <style>body{font:1rem system-ui;margin:5%;color:#142b49}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}article{border:1px solid #bed3ed;border-radius:16px;padding:18px;min-width:0}strong{display:block;font-size:2rem;color:#085ed3}pre{white-space:pre-wrap;overflow-wrap:anywhere}meter{width:100%}</style>
 <h1>Real-Time Event Dashboard</h1><p>Live count · Expose the retained IDs alongside the headline count.</p><main>${cards}</main>`,
   { flag: "wx" },
 );
-console.log("Created report.html. Rename it before the next run.");
+console.log("Created", output);

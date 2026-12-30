@@ -54,7 +54,9 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 `report.mjs`
 
-Run node report.mjs to produce a local HTML comparison of all House Price Predictor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+Compare the fitted estimate with the baseline for an input outside the training range. Run node report.mjs to produce a local HTML comparison of all House Price Predictor scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+To keep the first report and compare another run, use `node report.mjs --out second.html`. Existing files are protected.
 
 ## Try one change
 

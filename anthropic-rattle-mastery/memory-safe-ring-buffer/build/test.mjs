@@ -22,3 +22,7 @@ test("bounded sweep catches a deliberately wrong pop", () => {
   }
   assert.throws(() => replay(2, ["A", null, "B"], (n) => new Broken(n)), /\["A",null\]/);
 });
+
+test("boundary cases for memory-safe-ring-buffer", async (t) => {
+  assert.throws(() => new Ring(1.5));
+});

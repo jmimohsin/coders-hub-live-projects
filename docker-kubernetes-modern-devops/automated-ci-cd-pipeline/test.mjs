@@ -25,3 +25,12 @@ for (const id of ["", "   ", null, undefined]) {
     result: "Blocked",
   });
 }
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  build: " ",
+  approved: " ",
+  tested: " ",
+});
+assert.deepEqual(boundaryCase.result, "Blocked");

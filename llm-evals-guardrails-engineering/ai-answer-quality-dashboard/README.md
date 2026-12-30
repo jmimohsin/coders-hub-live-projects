@@ -87,7 +87,9 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 `report.mjs`
 
-Run node report.mjs to produce a local HTML comparison of all AI Answer Quality Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+Compare a failing segment with the overall score before approving the candidate. Run node report.mjs to produce a local HTML comparison of all AI Answer Quality Dashboard scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+To keep the first report and compare another run, use `node report.mjs --out second.html`. Existing files are protected.
 
 ## Try one change
 

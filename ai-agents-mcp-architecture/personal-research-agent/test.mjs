@@ -20,3 +20,14 @@ assert.equal(check3.result, 1);
 assert.deepEqual(check3.reads, 3);
 const check4 = await run({ ...structuredClone(base), budget: 3 });
 assert.equal(check4.result, 2);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  term: "   ",
+  budget: 2,
+  requireCitation: true,
+});
+assert.deepEqual(boundaryCase.reads, 2);
+assert.deepEqual(boundaryCase.citations, []);
+assert.deepEqual(boundaryCase.next, "Abstain");

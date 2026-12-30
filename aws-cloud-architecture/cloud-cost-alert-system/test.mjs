@@ -20,3 +20,8 @@ assert.deepEqual(check3.forecast, 105);
 const check4 = await run({ ...structuredClone(base), daily: [10, 20] });
 assert.equal(check4.result, "Alert");
 assert.deepEqual(check4.spike, false);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), daily: [20], sent: true });
+assert.deepEqual(boundaryCase.forecast, 600);
+assert.deepEqual(boundaryCase.result, "Suppressed");

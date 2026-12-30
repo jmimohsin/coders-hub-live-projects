@@ -32,3 +32,28 @@ assert.equal(check3.result, 1);
 assert.deepEqual(check3.events, ["Accepted", "Conflict"]);
 const check4 = await run({ ...structuredClone(base), charges: [["x", 1.5]] });
 assert.equal(check4.result, 0);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  charges: [
+    ["a", 0],
+    ["a", 1],
+    ["a", 1],
+    ["a", 2],
+  ],
+});
+assert.deepEqual(boundaryCase.events, ["Invalid", "Accepted", "Replay", "Conflict"]);
+assert.deepEqual(boundaryCase.result, 1);
+
+assert.equal(
+  (
+    await run({
+      charges: [
+        ["a", 1],
+        ["b", 1],
+      ],
+    })
+  ).result,
+  2,
+);

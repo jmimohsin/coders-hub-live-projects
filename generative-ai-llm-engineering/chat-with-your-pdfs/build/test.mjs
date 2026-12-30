@@ -43,3 +43,20 @@ test("read an actual PDF text layer", async (t) => {
   writeFileSync(file, pdf);
   assert.deepEqual(await extract(file), ["Ticket 402"]);
 });
+
+test("boundary cases for chat-with-your-pdfs", async (t) => {
+  const pages = ["", "Café costs 10", "Cafe expenses"];
+  assert.deepEqual(search(pages, "CAFÉ café"), [
+    { page: 2, quote: "Café costs 10", matches: ["café"] },
+  ]);
+  assert.deepEqual(search([], "test"), []);
+  assert.deepEqual(search(pages, "   "), []);
+  assert.equal(search(["a b z", "z"], "z")[0].page, 1);
+  assert.equal(search(Array(9).fill("alpha"), "alpha").length, 3);
+  assert.equal(search(["token ".repeat(61) + "needle"], "needle")[0].page, 1);
+  const path = mkdtempSync(join(tmpdir(), "pdf-limit-"));
+  t.after(() => rmSync(path, { force: true, recursive: true }));
+  const large = join(path, "large.pdf");
+  writeFileSync(large, Buffer.alloc(20 * 1024 * 1024 + 1));
+  await assert.rejects(extract(large), /20 MB/);
+});

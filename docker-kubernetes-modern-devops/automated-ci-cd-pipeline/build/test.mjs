@@ -31,3 +31,8 @@ test("rollback survives a repeated deploy", (t) => {
   p.rollback();
   assert.match(readFileSync(p.file("index.html"), "utf8"), /v1/);
 });
+
+test("boundary cases for automated-ci-cd-pipeline", async (t) => {
+  const p = setup(t);
+  assert.throws(() => p.stage("", () => true));
+});

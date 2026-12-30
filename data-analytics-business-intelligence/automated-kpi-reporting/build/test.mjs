@@ -22,3 +22,10 @@ test("missing and duplicate days", async () => {
   assert.match(render(data), /withheld/);
   await assert.rejects(summarize({ ...week, rows: [...rows, rows[0]] }, now));
 });
+
+test("boundary cases for automated-kpi-reporting", async (t) => {
+  const blank = await summarize({ ...week, rows: [] }, now);
+  assert.equal(blank.result, "Incomplete");
+  assert.equal(blank.daily[0], null);
+  assert.equal(blank.daily.length, 7);
+});

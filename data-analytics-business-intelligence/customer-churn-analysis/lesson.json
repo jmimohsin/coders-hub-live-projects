@@ -28,7 +28,7 @@
     "Adding new customers can conceal losses among existing customers."
   ],
   "extra": "Compare retention for two signup cohorts at the same account age.",
-  "companion": "Run node report.mjs to produce a local HTML comparison of all Customer Churn Analysis scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
+  "companion": "Check who belonged to the opening cohort before attributing a loss to churn. Run node report.mjs to produce a local HTML comparison of all Customer Churn Analysis scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.",
   "prompts": [
     "One of two opening customers leaves during February. What is churn?",
     "Both customers active in March remain through the month. What is churn?",

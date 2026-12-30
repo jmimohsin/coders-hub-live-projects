@@ -38,3 +38,10 @@ const recovered = await run({
 assert.equal(recovered.location, original);
 assert.deepEqual(recovered.rejected, ["go"]);
 assert.equal((await run({ key: "go", links, now: 11 })).location, null);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), now: 20 });
+assert.deepEqual(boundaryCase.result, 410);
+
+assert.equal((await run({ key: "none", links: [], now: 0 })).result, 404);
+assert.equal((await run({ ...examples[0][1], now: 19 })).result, 302);

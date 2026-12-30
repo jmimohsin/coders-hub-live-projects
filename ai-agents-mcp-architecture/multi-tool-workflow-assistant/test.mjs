@@ -21,3 +21,13 @@ assert.equal(check4.result, 450);
 assert.deepEqual(check4.trace, ["lookup", "local catalog", "multiply", "draft"]);
 const check5 = await run({ ...structuredClone(base), qty: 0 });
 assert.equal(check5.result, "Invalid quantity");
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  steps: 3,
+  offline: true,
+  fallback: true,
+});
+assert.deepEqual(boundaryCase.result, "Budget exhausted");
+assert.deepEqual(boundaryCase.trace, ["lookup", "local catalog", "multiply"]);

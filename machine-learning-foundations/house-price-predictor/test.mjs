@@ -21,3 +21,7 @@ const check4 = await run({ ...structuredClone(base), age: 10, location: 5, obser
 assert.equal(check4.result, 285);
 assert.deepEqual(check4.baseline, 300);
 assert.deepEqual(check4.residual, 20);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), observed: 285 });
+assert.deepEqual(boundaryCase.residual, -15);

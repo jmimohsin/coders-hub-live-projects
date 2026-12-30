@@ -54,7 +54,9 @@ This command checks the sample cases locally. It requires no accounts, API keys 
 
 `report.mjs`
 
-Run node report.mjs to produce a local HTML comparison of all Interactive Route Planner scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+Find a cheaper path with more hops and check which edge changes the best known cost. Run node report.mjs to produce a local HTML comparison of all Interactive Route Planner scenarios. Open report.html in a browser. Optionally supply a JSON file containing an array of [label, input] pairs matching the examples. Use trusted, small fixture files only.
+
+To keep the first report and compare another run, use `node report.mjs --out second.html`. Existing files are protected.
 
 ## Try one change
 

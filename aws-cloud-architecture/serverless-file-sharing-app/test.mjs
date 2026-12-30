@@ -22,3 +22,11 @@ const check4 = await run({
   grant: { reader: "Ada", expires: 900, key: "shared/x" },
 });
 assert.equal(check4.result, "Denied");
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), now: 899 });
+assert.deepEqual(boundaryCase.seconds, 1);
+assert.deepEqual(boundaryCase.result, "Allowed");
+assert.deepEqual(boundaryCase.object, "private/report.pdf");
+
+assert.equal((await run({ ...examples[0][1], now: 900 })).result, "Expired");

@@ -22,3 +22,21 @@ const check3 = await run({
 });
 assert.equal(check3.result, "100%");
 assert.deepEqual(check3.gate, "Review");
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), rows: [] });
+assert.deepEqual(boundaryCase.result, "Unscored");
+assert.deepEqual(boundaryCase.gate, "No cases");
+
+assert.equal(
+  (
+    await run({
+      rows: [
+        ["x", "A", "a"],
+        ["y", "x", "z"],
+        ["y", "z", "z"],
+      ],
+    })
+  ).result,
+  "67%",
+);

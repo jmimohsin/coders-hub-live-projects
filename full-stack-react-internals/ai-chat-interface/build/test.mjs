@@ -28,3 +28,24 @@ test("stop mid stream preserves partial output", () => {
   assert.match(reply("RETRY"), /transient/);
   assert.match(reply("unknown"), /offline/);
 });
+
+import { chatServer } from "./app.mjs";
+test("serve the local UI without caching or accepting writes", async (t) => {
+  const server = chatServer(new Map([["/chat.mjs", "js"]]), "home");
+  await new Promise((resolve, reject) =>
+    server.once("error", reject).listen(0, "127.0.0.1", resolve),
+  );
+  t.after(() => server.close());
+  const get = (path, method = "GET") =>
+    fetch("http://127.0.0.1:" + server.address().port + path, { method });
+  const page = await get("/?mode=test");
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get("cache-control"), "no-store");
+  assert.equal(await page.text(), "home");
+  assert.equal(await (await get("/chat.mjs?v=1")).text(), "js");
+  assert.equal(await (await get("/", "HEAD")).text(), "");
+  assert.equal((await get("/404")).status, 404);
+  const post = await get("/", "POST");
+  assert.equal(post.status, 405);
+  assert.equal(post.headers.get("allow"), "GET, HEAD");
+});

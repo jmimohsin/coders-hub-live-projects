@@ -33,3 +33,9 @@ test("database failure rolls back preceding writes", (t) => {
   );
   assert.equal(db.report().orders, 0);
 });
+
+test("boundary cases for automated-etl-pipeline", async (t) => {
+  const parsed = extract('{"id":"x","amount":"0.01"}\r\n{"id":"y","amount":"-1"}');
+  assert.deepEqual(parsed.records, [["x", 1]]);
+  assert.equal(parsed.rejects[0].line, 2);
+});

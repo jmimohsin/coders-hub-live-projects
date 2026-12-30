@@ -19,3 +19,14 @@ assert.equal(check3.result, "Wrong answer");
 assert.deepEqual(check3.correct, false);
 const check4 = await run({ ...structuredClone(base), k: 2 });
 assert.equal(check4.result, "Pass");
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  k: 0,
+  answer: "bad",
+  cited: "bad",
+});
+assert.deepEqual(boundaryCase.result, "Retrieval miss");
+assert.deepEqual(boundaryCase.top, []);
+assert.deepEqual(boundaryCase.correct, false);

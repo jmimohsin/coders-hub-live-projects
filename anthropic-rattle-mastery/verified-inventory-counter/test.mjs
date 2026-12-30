@@ -19,3 +19,13 @@ const check3 = await run({ ...structuredClone(base), start: 0, deltas: [255] });
 assert.equal(check3.result, 255);
 const check4 = await run({ ...structuredClone(base), deltas: [] });
 assert.equal(check4.result, 5);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({
+  ...structuredClone(examples[0][1]),
+  start: 0,
+  deltas: [-1, 255, 1, -255],
+});
+assert.deepEqual(boundaryCase.accepted, [255, -255]);
+assert.deepEqual(boundaryCase.rejected, [-1, 1]);
+assert.deepEqual(boundaryCase.result, 0);

@@ -26,3 +26,9 @@ const check4 = await run({
 });
 assert.equal(check4.result, "0%");
 assert.deepEqual(check4.opening, 1);
+
+// Check the boundary independently of the sample verdict.
+const boundaryCase = await run({ ...structuredClone(examples[0][1]), members: [] });
+assert.deepEqual(boundaryCase.result, "No cohort");
+
+assert.equal((await run({ members: [[3, null]], month: 2 })).result, "No cohort");
