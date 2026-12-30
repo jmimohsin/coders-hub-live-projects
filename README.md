@@ -1,8 +1,8 @@
 # Coders Hub Live Projects
 
-**8 Full Projects · 40 Interactive Labs · 16 free courses**
+**18 Full Projects · 30 Interactive Labs · 16 free courses**
 
-[Browse all 48 practice projects](https://coders-hub.com/projects) by course, format or completion status. Share the filtered URL with a study group. Each learner sees their own progress in their browser. The eight Full Projects include three Python builds and five Node.js builds with setup guides and tests. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
+[Browse all 48 practice projects](https://coders-hub.com/projects) by course, format or completion status. Share the filtered URL with a study group. Each learner sees their own progress in their browser. The 18 Full Projects include three Python builds, one Java backend and 14 Node.js builds with setup guides and tests. Interactive Labs pair a focused browser simulation with runnable local examples and a companion exercise.
 
 Pick a project, run its smallest working example, then change one input and see whether the tests still pass. Each folder stands on its own and links back to the [Coders Hub courses](https://coders-hub.com/courses) that teach the underlying ideas.
 
@@ -64,15 +64,26 @@ The Telegram example reports one outage and one recovery. A repeated failure sta
 
 For Playwright, follow the [browser setup](./python-mastery/playwright-browser-automation#run-from-this-directory) first. Its checkout page is a local fixture.
 
-### Five Node.js Full Projects
+### Local application builds
 
-[Browse all eight Full Projects](https://coders-hub.com/projects?format=full). The five builds below use Node.js 24. In each project folder, run `node --test build/test.mjs` and `node build/app.mjs demo`. Then follow its README for the interactive exercise.
+[Browse all 18 Full Projects](https://coders-hub.com/projects?format=full). Every course has a full build. Use JDK 17+ for Order Management Backend and Node.js 24 for the other builds below. The React and PDF projects list a one-time npm setup in their READMEs. For the Node.js builds, run `node --test build/test.mjs` and `node build/app.mjs demo`. Then follow its README for the interactive exercise.
 
 - [Scalable URL Shortener](./system-design-api-architecture/scalable-url-shortener) — Create expiring short links and track redirects in a local SQLite registry.
 - [Secure Login System](./cybersecurity-essentials/secure-login-system) — Test password checks, one-time codes and session rotation in a local terminal.
 - [E-commerce Database](./sql-relational-database-mastery/e-commerce-database) — Build transactional checkout, retry orders safely and reconcile stock after refunds.
 - [Automated CI/CD Pipeline](./docker-kubernetes-modern-devops/automated-ci-cd-pipeline) — Stage a tested HTML release, approve its exact build ID and rehearse rollback.
 - [Approval-Based Chat Bot](./ai-agents-mcp-architecture/approval-based-chat-bot) — Approve message revisions, invalidate stale decisions and inspect a local delivery log.
+
+- [AI Chat Interface](./full-stack-react-internals/ai-chat-interface) — Stream offline replies in React and cancel a turn without losing chat history.
+- [Chat with Your PDFs](./generative-ai-llm-engineering/chat-with-your-pdfs) — Search a local PDF and cite the page behind each matching passage.
+- [Fraud Detection Model](./machine-learning-foundations/fraud-detection-model) — Train a logistic classifier and compare false alarms with missed cases.
+- [Order Management Backend](./java-spring-boot-enterprise/order-management-backend) — Run a Java order API with retry-safe payments, shipment and refunds.
+- [Automated KPI Reporting](./data-analytics-business-intelligence/automated-kpi-reporting) — Create a weekly signup report that flags missing days and stale data.
+- [Automated ETL Pipeline](./data-engineering-modern-stack/automated-etl-pipeline) — Load sales into SQLite, inspect rejected rows and retry corrected batches.
+- [LRU Cache Implementation](./dsa-coding-interview-prep/lru-cache-implementation) — Build a linked-list LRU cache and measure hits across request traces.
+- [AI Answer Quality Dashboard](./llm-evals-guardrails-engineering/ai-answer-quality-dashboard) — Compare two sets of answers and inspect regressions by segment.
+- [Serverless File-Sharing App](./aws-cloud-architecture/serverless-file-sharing-app) — Issue expiring one-use file grants with a local Lambda-style handler.
+- [Memory-Safe Ring Buffer](./anthropic-rattle-mastery/memory-safe-ring-buffer) — Check a circular queue against a FIFO model and replay failing traces.
 
 ### Browser models and Interactive Labs
 

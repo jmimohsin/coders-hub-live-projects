@@ -1,12 +1,12 @@
 # Automated ETL Pipeline
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=data-engineering-modern-stack)
+**Full Project** · ~75 min · [More projects from this course](https://coders-hub.com/projects?course=data-engineering-modern-stack)
 
-Load a batch of sales into a small warehouse and replay it without duplicating revenue.
+Load JSON Lines sales into SQLite with exact cents, a reject log and replay-safe updates.
 
 [Course](https://coders-hub.com/courses/data-engineering-modern-stack) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/data-engineering-modern-stack/projects/automated-etl-pipeline)
+[Open the project on Coders Hub](https://coders-hub.com/courses/data-engineering-modern-stack/projects/automated-etl-pipeline)
 
 ## Download just this project
 
@@ -18,7 +18,41 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/data-engineering
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `data-engineering-modern-stack/automated-etl-pipeline`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.
+
+```sh
+node test.mjs
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+Two valid orders total 545 cents. Line 3 goes to the reject log.
+
+### Try it yourself
+
+Generate the file once. Inspect .practice/rejects.json, correct the third amount and retry atomic mode. Run the same batch twice to check the total.
+
+```sh
+node build/app.mjs sample
+node build/app.mjs load sales.jsonl partial
+node build/app.mjs load sales.jsonl atomic
+```
+
+### Follow the code
+
+1. **app** in `build/File input.mjs`. Generate one JSON object per line. Look for a malformed amount.
+2. **extract** in `build/Exact cents.mjs`. Parse whole and fractional digits separately. 2.1 becomes 210 cents.
+3. **warehouse** in `build/SQLite load.mjs`. Upsert each stable ID inside a transaction. Retry a corrected sale.
+4. **app** in `build/Reject log.mjs`. Write line numbers without copying raw rows. Locate the rejected line in the source.
+5. **test** in `build/Rollback.mjs`. Force a constraint violation on the second insert. The first insert rolls back too.
+
+### Deployment boundary
+
+Use local practice data. Partial mode commits valid rows. Atomic mode exits with code 2 on rejected input. The latest run replaces the reject log.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

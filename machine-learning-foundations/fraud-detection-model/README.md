@@ -1,12 +1,12 @@
 # Fraud Detection Model
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=machine-learning-foundations)
+**Full Project** · ~75 min · [More projects from this course](https://coders-hub.com/projects?course=machine-learning-foundations)
 
-Evaluate a synthetic fraud classifier by moving its review threshold and counting missed cases and false alarms.
+Train a logistic fraud classifier and compare false alarms with missed cases on held-out synthetic transactions.
 
 [Course](https://coders-hub.com/courses/machine-learning-foundations) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/machine-learning-foundations/projects/fraud-detection-model)
+[Open the project on Coders Hub](https://coders-hub.com/courses/machine-learning-foundations/projects/fraud-detection-model)
 
 ## Download just this project
 
@@ -18,7 +18,40 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/machine-learning
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `machine-learning-foundations/fraud-detection-model`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.
+
+```sh
+node test.mjs
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+Three rows compare 40 held-out transactions at thresholds 0.2, 0.5 and 0.8.
+
+### Try it yourself
+
+Compare misses and false alarms. Save [{"amount":120,"attempts":2}] as transactions.json and run node build/app.mjs score transactions.json.
+
+```sh
+node build/app.mjs threshold 0.35
+node build/app.mjs threshold 0.8
+```
+
+### Follow the code
+
+1. **app** in `build/Data split.mjs`. Generate 120 labeled examples and reserve the last 40. Training sees only 80 rows.
+2. **model** in `build/Features.mjs`. Scale amount and attempt count and add an intercept. Reject negative amounts.
+3. **model** in `build/Fit weights.mjs`. Update all weights using the average gradient. Compare two very different transactions.
+4. **metrics** in `build/Review cost.mjs`. Count misses at eight units and false alarms at one. Check the denominator before reporting precision.
+5. **test** in `build/Boundaries.mjs`. Test the exact review cutoff. A score equal to the cutoff enters review.
+
+### Deployment boundary
+
+Synthetic data and illustrative costs are for practice only. Do not use these scores to make payment decisions.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

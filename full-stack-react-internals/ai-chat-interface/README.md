@@ -1,12 +1,12 @@
 # AI Chat Interface
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=full-stack-react-internals)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=full-stack-react-internals)
 
-Assemble a streaming chat reply from recorded token events. Stop cancelled requests from writing into the next conversation.
+Build a React chat interface with cancellable streaming, turn history and offline replies.
 
 [Course](https://coders-hub.com/courses/full-stack-react-internals) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/full-stack-react-internals/projects/ai-chat-interface)
+[Open the project on Coders Hub](https://coders-hub.com/courses/full-stack-react-internals/projects/ai-chat-interface)
 
 ## Download just this project
 
@@ -18,7 +18,40 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/full-stack-react
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `full-stack-react-internals/ai-chat-interface`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.
+
+```sh
+npm install --prefix build --no-save --ignore-scripts react@18.3.1 react-dom@18.3.1
+node test.mjs
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The demo prints a recorded explanation of a cache.
+
+### Try it yourself
+
+Open http://127.0.0.1:8788 and send the sample prompt. Stop midway and ask about retry. Check the earlier turn stays stopped. Use Ctrl+C to close the server.
+
+```sh
+node build/app.mjs serve
+```
+
+### Follow the code
+
+1. **app** in `build/Local server.mjs`. Serve the page and React from a fixed asset list. Open the page without a CDN.
+2. **stream** in `build/Reply selection.mjs`. Pick a recorded answer from the prompt. Unknown topics get an offline explanation.
+3. **chat** in `build/React view.mjs`. Render each question and partial reply as one turn. Send two messages before the first finishes.
+4. **stream** in `build/Cancellation.mjs`. Invalidate the old timer before scheduling another reply. A late callback must leave the latest answer intact.
+5. **test** in `build/Race tests.mjs`. Run the callbacks in a controlled order. No word from an old turn reaches the new turn.
+
+### Deployment boundary
+
+The UI uses recorded text. No inference or remote chat service is involved. The loopback server serves only the bundled assets.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

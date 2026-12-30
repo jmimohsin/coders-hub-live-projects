@@ -1,12 +1,12 @@
 # LRU Cache Implementation
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=dsa-coding-interview-prep)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=dsa-coding-interview-prep)
 
-Implement a least-recently-used cache and trace exactly which key a read protects.
+Build a linked-list LRU cache and compare hit rates as you replay a request trace at different capacities.
 
 [Course](https://coders-hub.com/courses/dsa-coding-interview-prep) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/dsa-coding-interview-prep/projects/lru-cache-implementation)
+[Open the project on Coders Hub](https://coders-hub.com/courses/dsa-coding-interview-prep/projects/lru-cache-implementation)
 
 ## Download just this project
 
@@ -18,7 +18,40 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/dsa-coding-inter
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `dsa-coding-interview-prep/lru-cache-implementation`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.
+
+```sh
+node test.mjs
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+Capacity two gives two hits and four misses. Reading A protects it when C arrives.
+
+### Try it yourself
+
+Create requests.txt with the keys A B A C B C separated by spaces. Compare the key evicted at capacity two with capacity three.
+
+```sh
+node build/app.mjs trace 2
+node build/app.mjs trace 3 requests.txt
+```
+
+### Follow the code
+
+1. **cache** in `build/Sentinel.mjs`. Link both ends to a sentinel node. An empty cache has no data nodes.
+2. **cache** in `build/Recency.mjs`. Detach and append a hit without scanning the list. An update refreshes recency too.
+3. **trace** in `build/Replay.mjs`. Count hits independently of the cached value. Capacity zero always misses.
+4. **app** in `build/Comparison.mjs`. Replay the same workload at several limits. Find where another slot stops helping.
+5. **test** in `build/Reference.mjs`. Compare each operation with an array model. Check order after every request.
+
+### Deployment boundary
+
+The cache is process-local. Reading the full list takes linear time, so long traces skip per-request snapshots.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

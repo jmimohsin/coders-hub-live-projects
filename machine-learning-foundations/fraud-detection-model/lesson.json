@@ -1,11 +1,11 @@
 {
-  "time": 25,
+  "time": 75,
   "level": "Intermediate",
   "chapter": [
     4,
     8
   ],
-  "goal": "Evaluate a synthetic fraud classifier by moving its review threshold and counting missed cases and false alarms.",
+  "goal": "Train a logistic fraud classifier and compare false alarms with missed cases on held-out synthetic transactions.",
   "nodes": [
     "Risk signals",
     "Score records",
@@ -38,5 +38,46 @@
     "label": "scikit-learn · Decision thresholds",
     "url": "https://scikit-learn.org/stable/modules/classification_threshold.html",
     "experiment": "Set the review threshold exactly equal to one score, then raise it slightly. Track the false positives and missed fraud separately."
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs threshold 0.35\nnode build/app.mjs threshold 0.8",
+    "instructions": "Compare misses and false alarms. Save [{\"amount\":120,\"attempts\":2}] as transactions.json and run node build/app.mjs score transactions.json.",
+    "expected": "Three rows compare 40 held-out transactions at thresholds 0.2, 0.5 and 0.8.",
+    "scope": "Synthetic data and illustrative costs are for practice only. Do not use these scores to make payment decisions.",
+    "steps": [
+      [
+        "Data split",
+        "app",
+        "Generate 120 labeled examples and reserve the last 40.",
+        "Training sees only 80 rows."
+      ],
+      [
+        "Features",
+        "model",
+        "Scale amount and attempt count and add an intercept.",
+        "Reject negative amounts."
+      ],
+      [
+        "Fit weights",
+        "model",
+        "Update all weights using the average gradient.",
+        "Compare two very different transactions."
+      ],
+      [
+        "Review cost",
+        "metrics",
+        "Count misses at eight units and false alarms at one.",
+        "Check the denominator before reporting precision."
+      ],
+      [
+        "Boundaries",
+        "test",
+        "Test the exact review cutoff.",
+        "A score equal to the cutoff enters review."
+      ]
+    ]
   }
 }

@@ -1,11 +1,11 @@
 {
-  "time": 20,
-  "level": "Beginner",
+  "time": 75,
+  "level": "Intermediate",
   "chapter": [
     7,
     8
   ],
-  "goal": "Process order events with a state machine that prevents shipment before payment and cancellation after dispatch.",
+  "goal": "Build a Java HTTP backend that enforces order transitions, deduplicates retries and handles refunds.",
   "nodes": [
     "New order",
     "Allowed moves",
@@ -38,5 +38,46 @@
     "label": "Java · Map lookups",
     "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html",
     "experiment": "Cancel an unpaid order and then cancel a paid order. Why does only the second sequence create a refund obligation?"
+  },
+  "build": {
+    "runtime": "JDK 17 or newer",
+    "setup": "Install JDK 17 or newer and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Compile the Java files from the project root. The separate browser model uses Node.js.",
+    "command": "javac -d build build/App.java build/Api.java build/Orders.java build/Test.java\njava -cp build Test\njava -cp build App",
+    "commands": "java -cp build App serve",
+    "instructions": "In another terminal run curl -X POST -H \"Event-Id: e1\" http://127.0.0.1:8789/orders/o1/pay twice. Read http://127.0.0.1:8789/orders/o1 in a browser. Try ship with e2 and cancel with e3. Stop with Ctrl+C.",
+    "expected": "The HTTP tests pass and the demo prints PAID, REFUND_DUE and REFUNDED.",
+    "scope": "This single-process loopback API keeps state in memory. Restarting clears orders. It has no payment provider or public authentication.",
+    "steps": [
+      [
+        "Order rules",
+        "Orders.java",
+        "Define legal moves and reject shipment before payment.",
+        "A paid cancellation requires a refund."
+      ],
+      [
+        "Retry ledger",
+        "Orders.java",
+        "Associate each accepted event ID with its original response.",
+        "Replaying payment after shipment must leave the order shipped."
+      ],
+      [
+        "HTTP routes",
+        "Api.java",
+        "Expose read and transition routes on loopback.",
+        "Conflicting changes return 409."
+      ],
+      [
+        "Client and server",
+        "App.java",
+        "Run a temporary server and submit three requests.",
+        "The final status is REFUNDED."
+      ],
+      [
+        "HTTP checks",
+        "Test.java",
+        "Exercise two orders and retry an earlier event.",
+        "The same ID cannot authorize another order."
+      ]
+    ]
   }
 }

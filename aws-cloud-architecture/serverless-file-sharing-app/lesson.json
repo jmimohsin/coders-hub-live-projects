@@ -1,11 +1,11 @@
 {
-  "time": 25,
+  "time": 75,
   "level": "Intermediate",
   "chapter": [
     2,
     6
   ],
-  "goal": "Model a private file-sharing endpoint that issues short-lived download grants only to the intended recipient.",
+  "goal": "Build a local file-sharing handler with expiring grants, recipient checks and one-use downloads.",
   "nodes": [
     "Share request",
     "Check recipient",
@@ -38,5 +38,46 @@
     "label": "Amazon S3 · Presigned URLs",
     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
     "experiment": "Keep the file and expiry fixed and change the requesting user. Compare the identity check in this lab with possession of a signed link."
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs share Ada README.md 120\nnode build/app.mjs get Sam TOKEN\nnode build/app.mjs get Ada TOKEN",
+    "instructions": "Replace TOKEN with the printed grant. Sam should be denied. Ada gets a file in .practice. Retry the download or revoke an unused token with node build/app.mjs revoke TOKEN.",
+    "expected": "The lifetime is capped at 300 seconds. The demo returns 403, 200 and 403.",
+    "scope": "Use only public samples. This offline Lambda-style exercise simulates identity. Local storage and terminal history are not private. The separate AWS companion produces a presigned URL with different reuse semantics.",
+    "steps": [
+      [
+        "CLI events",
+        "app",
+        "Turn a local command into an event with simulated claims.",
+        "No AWS account is needed."
+      ],
+      [
+        "Expiry",
+        "grants",
+        "Use the browser policy to cap the grant lifetime.",
+        "Request 600 seconds and receive 300."
+      ],
+      [
+        "Recipient",
+        "handler",
+        "Read the recipient from the simulated authorizer context.",
+        "Missing claims are denied."
+      ],
+      [
+        "Redemption",
+        "grants",
+        "Delete and return the same row in one statement.",
+        "Wrong recipients leave the grant intact."
+      ],
+      [
+        "Replay tests",
+        "test",
+        "Check binary round trips and advance a test clock.",
+        "At the deadline the grant is unavailable."
+      ]
+    ]
   }
 }

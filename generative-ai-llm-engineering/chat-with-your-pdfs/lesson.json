@@ -1,11 +1,11 @@
 {
-  "time": 30,
+  "time": 75,
   "level": "Intermediate",
   "chapter": [
     4,
     6
   ],
-  "goal": "Answer a question with an exact passage and page number. Start with extracted text, then try a local PDF.",
+  "goal": "Search a local PDF with follow-up questions and return ranked passages with page citations.",
   "nodes": [
     "Page text",
     "Query words",
@@ -38,5 +38,46 @@
     "label": "Ollama · Embeddings",
     "url": "https://docs.ollama.com/capabilities/embeddings",
     "experiment": "Repeat a question with a smaller chunk size. Compare the cited passage and page number before trying a different retrieval method."
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.",
+    "command": "npm install --prefix build --no-save --ignore-scripts pdfjs-dist@5.4.624\nnode test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs ask notes.pdf",
+    "instructions": "Place a trusted searchable PDF named notes.pdf beside main.mjs. Ask for a term on a known page, try a missing word, then press Enter on an empty line to finish.",
+    "expected": "The sample returns a passage on page 2 about a 14-day return period.",
+    "scope": "Only text layers are supported. Keywords rank verbatim words with normalized spacing. No OCR, model inference or remote storage is involved.",
+    "steps": [
+      [
+        "PDF reader",
+        "pdf",
+        "Limit file size and page count before processing text.",
+        "Image-only documents need OCR first."
+      ],
+      [
+        "Passages",
+        "search",
+        "Slide a 60-word window by 45 words.",
+        "The overlap keeps nearby terms together."
+      ],
+      [
+        "Ranking",
+        "search",
+        "Count unique matching terms and break ties by page.",
+        "A repeated keyword counts once."
+      ],
+      [
+        "Questions",
+        "app",
+        "Ask another question without parsing the document again.",
+        "Missing keywords return no match."
+      ],
+      [
+        "PDF fixture",
+        "test",
+        "Generate a tiny PDF and extract its ticket number.",
+        "Confirm the citation against the visible page."
+      ]
+    ]
   }
 }

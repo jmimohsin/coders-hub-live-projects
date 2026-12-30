@@ -1,11 +1,11 @@
 {
-  "time": 25,
+  "time": 75,
   "level": "Intermediate",
   "chapter": [
     4,
     6
   ],
-  "goal": "Load a batch of sales into a small warehouse and replay it without duplicating revenue.",
+  "goal": "Load JSON Lines sales into SQLite with exact cents, a reject log and replay-safe updates.",
   "nodes": [
     "Extract rows",
     "Clean fields",
@@ -38,5 +38,46 @@
     "label": "SQLite · UPSERT",
     "url": "https://www.sqlite.org/lang_upsert.html",
     "experiment": "Replay an identical row with the same ID. Compare the warehouse total with a second run using a different ID."
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs sample\nnode build/app.mjs load sales.jsonl partial\nnode build/app.mjs load sales.jsonl atomic",
+    "instructions": "Generate the file once. Inspect .practice/rejects.json, correct the third amount and retry atomic mode. Run the same batch twice to check the total.",
+    "expected": "Two valid orders total 545 cents. Line 3 goes to the reject log.",
+    "scope": "Use local practice data. Partial mode commits valid rows. Atomic mode exits with code 2 on rejected input. The latest run replaces the reject log.",
+    "steps": [
+      [
+        "File input",
+        "app",
+        "Generate one JSON object per line.",
+        "Look for a malformed amount."
+      ],
+      [
+        "Exact cents",
+        "extract",
+        "Parse whole and fractional digits separately.",
+        "2.1 becomes 210 cents."
+      ],
+      [
+        "SQLite load",
+        "warehouse",
+        "Upsert each stable ID inside a transaction.",
+        "Retry a corrected sale."
+      ],
+      [
+        "Reject log",
+        "app",
+        "Write line numbers without copying raw rows.",
+        "Locate the rejected line in the source."
+      ],
+      [
+        "Rollback",
+        "test",
+        "Force a constraint violation on the second insert.",
+        "The first insert rolls back too."
+      ]
+    ]
   }
 }

@@ -1,12 +1,12 @@
 # Chat with Your PDFs
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=generative-ai-llm-engineering)
+**Full Project** · ~75 min · [More projects from this course](https://coders-hub.com/projects?course=generative-ai-llm-engineering)
 
-Answer a question with an exact passage and page number. Start with extracted text, then try a local PDF.
+Search a local PDF with follow-up questions and return ranked passages with page citations.
 
 [Course](https://coders-hub.com/courses/generative-ai-llm-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/generative-ai-llm-engineering/projects/chat-with-your-pdfs)
+[Open the project on Coders Hub](https://coders-hub.com/courses/generative-ai-llm-engineering/projects/chat-with-your-pdfs)
 
 ## Download just this project
 
@@ -18,7 +18,40 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/generative-ai-ll
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `generative-ai-llm-engineering/chat-with-your-pdfs`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.
+
+```sh
+npm install --prefix build --no-save --ignore-scripts pdfjs-dist@5.4.624
+node test.mjs
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The sample returns a passage on page 2 about a 14-day return period.
+
+### Try it yourself
+
+Place a trusted searchable PDF named notes.pdf beside main.mjs. Ask for a term on a known page, try a missing word, then press Enter on an empty line to finish.
+
+```sh
+node build/app.mjs ask notes.pdf
+```
+
+### Follow the code
+
+1. **pdf** in `build/PDF reader.mjs`. Limit file size and page count before processing text. Image-only documents need OCR first.
+2. **search** in `build/Passages.mjs`. Slide a 60-word window by 45 words. The overlap keeps nearby terms together.
+3. **search** in `build/Ranking.mjs`. Count unique matching terms and break ties by page. A repeated keyword counts once.
+4. **app** in `build/Questions.mjs`. Ask another question without parsing the document again. Missing keywords return no match.
+5. **test** in `build/PDF fixture.mjs`. Generate a tiny PDF and extract its ticket number. Confirm the citation against the visible page.
+
+### Deployment boundary
+
+Only text layers are supported. Keywords rank verbatim words with normalized spacing. No OCR, model inference or remote storage is involved.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

@@ -1,11 +1,11 @@
 {
-  "time": 30,
-  "level": "Advanced",
+  "time": 60,
+  "level": "Intermediate",
   "chapter": [
     4,
     6
   ],
-  "goal": "Check a bounded ring buffer against a reference queue and track the physical slots through wraparound.",
+  "goal": "Implement a fixed-capacity ring buffer and check every step against a FIFO reference queue.",
   "nodes": [
     "Fixed storage",
     "Push or pop",
@@ -38,5 +38,46 @@
     "label": "MDN · Remainder operator",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder",
     "experiment": "Fill two slots, remove the oldest value and add a third. Compare physical slot order with queue order."
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs trace 2 A B pop C D pop\nnode build/app.mjs sweep 4 8",
+    "instructions": "Trace a wrap and a rejected push. Then sweep all 6,561 length-eight traces made of A, B and pop. Read contract.rt alongside the cursor update.",
+    "expected": "The demo prints physical slots and a logical queue, then checks 729 traces at depth six.",
+    "scope": "This is bounded JavaScript testing, not a formal proof. The separate Rattle contract is a reading exercise. No Rattle verifier is executed.",
+    "steps": [
+      [
+        "Fixed storage",
+        "ring",
+        "Keep a head index and size instead of shifting items.",
+        "Capacity stays fixed."
+      ],
+      [
+        "Wraparound",
+        "ring",
+        "Compute the next free slot using modular arithmetic.",
+        "A full buffer rejects a push."
+      ],
+      [
+        "FIFO oracle",
+        "check",
+        "Compare both returned values and physical slots with a simple queue.",
+        "Unused slots must be null."
+      ],
+      [
+        "Replay",
+        "app",
+        "Run a trace with two slots.",
+        "After A B pop C the next read is B."
+      ],
+      [
+        "Fault injection",
+        "test",
+        "Substitute a broken pop in the test harness.",
+        "Report the failing prefix including the bad pop."
+      ]
+    ]
   }
 }

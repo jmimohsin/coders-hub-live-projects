@@ -1,12 +1,12 @@
 # Automated KPI Reporting
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=data-analytics-business-intelligence)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=data-analytics-business-intelligence)
 
-Generate a weekly KPI bulletin that distinguishes a missed target from missing observations.
+Publish a weekly HTML signup report from dated records and withhold comparisons for stale or incomplete weeks.
 
 [Course](https://coders-hub.com/courses/data-analytics-business-intelligence) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/data-analytics-business-intelligence/projects/automated-kpi-reporting)
+[Open the project on Coders Hub](https://coders-hub.com/courses/data-analytics-business-intelligence/projects/automated-kpi-reporting)
 
 ## Download just this project
 
@@ -18,7 +18,40 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/data-analytics-b
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `data-analytics-business-intelligence/automated-kpi-reporting`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.
+
+```sh
+node test.mjs
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The sample meets the goal of 20. The report includes seven bars and a signed difference.
+
+### Try it yourself
+
+Generate week.json once. Remove a daily row, publish again and open the printed HTML path. Restore the row with a zero to compare missing data with a real observation.
+
+```sh
+node build/app.mjs sample
+node build/app.mjs publish week.json
+```
+
+### Follow the code
+
+1. **app** in `build/Weekly input.mjs`. Generate a local JSON file using the sample switch. Check the target and timestamp.
+2. **week** in `build/Calendar.mjs`. Align the rows to seven UTC dates. Reject repeats and dates outside the week.
+3. **week** in `build/Freshness.mjs`. Pass the counts and age to the browser model. At exactly 24 hours the data is still fresh.
+4. **report** in `build/HTML output.mjs`. Render each count against the largest day. Incomplete weeks withhold the difference.
+5. **test** in `build/Date checks.mjs`. Run the leap-day and missing-day checks. Zero survives the calendar join.
+
+### Deployment boundary
+
+Publishing replaces the report for the same week in .practice. Exit code 2 flags missing or stale data for a scheduler. No email is sent.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

@@ -1,11 +1,11 @@
 {
-  "time": 15,
-  "level": "Beginner",
+  "time": 60,
+  "level": "Intermediate",
   "chapter": [
     4,
     5
   ],
-  "goal": "Build an answer quality dashboard using transparent exact-match checks and segment-level failure counts.",
+  "goal": "Compare baseline and candidate answers by segment and publish an expandable HTML evaluation dashboard.",
   "nodes": [
     "Answer pairs",
     "Normalize text",
@@ -38,5 +38,46 @@
     "label": "OpenAI · Evaluation best practices",
     "url": "https://platform.openai.com/docs/guides/evaluation-best-practices",
     "experiment": "Change only capitalization and surrounding spaces, then change one word. Which difference survives normalization?"
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs sample\nnode build/app.mjs check answers.json 80",
+    "instructions": "Open .practice/answers.html and expand both segments. Correct Milan to Rome in the candidate field, rerun check and compare the decision.",
+    "expected": "The sample requires review. A math fix cannot compensate for a city regression.",
+    "scope": "This is normalized exact matching on local data. It cannot determine general factual accuracy. Check mode exits with code 2 for review.",
+    "steps": [
+      [
+        "Case file",
+        "app",
+        "Generate paired answers and stable case IDs.",
+        "Never reuse a case ID."
+      ],
+      [
+        "Comparison",
+        "score",
+        "Trim whitespace and normalize case.",
+        "A blank candidate may represent an abstention."
+      ],
+      [
+        "Release gate",
+        "score",
+        "Check every segment and count regressions.",
+        "A single regression can block a passing average."
+      ],
+      [
+        "HTML review",
+        "dashboard",
+        "Escape each answer before embedding it in the page.",
+        "Expand the comparison to inspect candidate text."
+      ],
+      [
+        "Input checks",
+        "test",
+        "Test duplicate IDs and literal markup.",
+        "An exact cutoff is sufficient without regressions."
+      ]
+    ]
   }
 }

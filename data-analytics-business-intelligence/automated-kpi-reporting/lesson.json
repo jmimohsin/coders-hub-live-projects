@@ -1,11 +1,11 @@
 {
-  "time": 15,
-  "level": "Beginner",
+  "time": 60,
+  "level": "Intermediate",
   "chapter": [
     5,
     10
   ],
-  "goal": "Generate a weekly KPI bulletin that distinguishes a missed target from missing observations.",
+  "goal": "Publish a weekly HTML signup report from dated records and withhold comparisons for stale or incomplete weeks.",
   "nodes": [
     "Daily counts",
     "Validate week",
@@ -38,5 +38,46 @@
     "label": "MDN · Array.reduce",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce",
     "experiment": "Set the weekly goal equal to the observed total. Now remove one day and compare a missing observation with zero signups."
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs sample\nnode build/app.mjs publish week.json",
+    "instructions": "Generate week.json once. Remove a daily row, publish again and open the printed HTML path. Restore the row with a zero to compare missing data with a real observation.",
+    "expected": "The sample meets the goal of 20. The report includes seven bars and a signed difference.",
+    "scope": "Publishing replaces the report for the same week in .practice. Exit code 2 flags missing or stale data for a scheduler. No email is sent.",
+    "steps": [
+      [
+        "Weekly input",
+        "app",
+        "Generate a local JSON file using the sample switch.",
+        "Check the target and timestamp."
+      ],
+      [
+        "Calendar",
+        "week",
+        "Align the rows to seven UTC dates.",
+        "Reject repeats and dates outside the week."
+      ],
+      [
+        "Freshness",
+        "week",
+        "Pass the counts and age to the browser model.",
+        "At exactly 24 hours the data is still fresh."
+      ],
+      [
+        "HTML output",
+        "report",
+        "Render each count against the largest day.",
+        "Incomplete weeks withhold the difference."
+      ],
+      [
+        "Date checks",
+        "test",
+        "Run the leap-day and missing-day checks.",
+        "Zero survives the calendar join."
+      ]
+    ]
   }
 }

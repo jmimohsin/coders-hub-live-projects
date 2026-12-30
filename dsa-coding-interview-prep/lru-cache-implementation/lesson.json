@@ -1,11 +1,11 @@
 {
-  "time": 20,
+  "time": 60,
   "level": "Intermediate",
   "chapter": [
     3,
     4
   ],
-  "goal": "Implement a least-recently-used cache and trace exactly which key a read protects.",
+  "goal": "Build a linked-list LRU cache and compare hit rates as you replay a request trace at different capacities.",
   "nodes": [
     "Key requests",
     "Find hits",
@@ -38,5 +38,46 @@
     "label": "MDN · Map insertion order",
     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map",
     "experiment": "At capacity two, access A, B, A, C. Which key does the second visit to A protect from eviction?"
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.",
+    "command": "node test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs trace 2\nnode build/app.mjs trace 3 requests.txt",
+    "instructions": "Create requests.txt with the keys A B A C B C separated by spaces. Compare the key evicted at capacity two with capacity three.",
+    "expected": "Capacity two gives two hits and four misses. Reading A protects it when C arrives.",
+    "scope": "The cache is process-local. Reading the full list takes linear time, so long traces skip per-request snapshots.",
+    "steps": [
+      [
+        "Sentinel",
+        "cache",
+        "Link both ends to a sentinel node.",
+        "An empty cache has no data nodes."
+      ],
+      [
+        "Recency",
+        "cache",
+        "Detach and append a hit without scanning the list.",
+        "An update refreshes recency too."
+      ],
+      [
+        "Replay",
+        "trace",
+        "Count hits independently of the cached value.",
+        "Capacity zero always misses."
+      ],
+      [
+        "Comparison",
+        "app",
+        "Replay the same workload at several limits.",
+        "Find where another slot stops helping."
+      ],
+      [
+        "Reference",
+        "test",
+        "Compare each operation with an array model.",
+        "Check order after every request."
+      ]
+    ]
   }
 }

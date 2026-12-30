@@ -1,12 +1,12 @@
 # AI Answer Quality Dashboard
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering)
+**Full Project** · ~60 min · [More projects from this course](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering)
 
-Build an answer quality dashboard using transparent exact-match checks and segment-level failure counts.
+Compare baseline and candidate answers by segment and publish an expandable HTML evaluation dashboard.
 
 [Course](https://coders-hub.com/courses/llm-evals-guardrails-engineering) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/llm-evals-guardrails-engineering/projects/ai-answer-quality-dashboard)
+[Open the project on Coders Hub](https://coders-hub.com/courses/llm-evals-guardrails-engineering/projects/ai-answer-quality-dashboard)
 
 ## Download just this project
 
@@ -18,7 +18,40 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/llm-evals-guardr
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `llm-evals-guardrails-engineering/ai-answer-quality-dashboard`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. No npm installation or account is required.
+
+```sh
+node test.mjs
+node --test build/test.mjs
+node build/app.mjs demo
+```
+
+The sample requires review. A math fix cannot compensate for a city regression.
+
+### Try it yourself
+
+Open .practice/answers.html and expand both segments. Correct Milan to Rome in the candidate field, rerun check and compare the decision.
+
+```sh
+node build/app.mjs sample
+node build/app.mjs check answers.json 80
+```
+
+### Follow the code
+
+1. **app** in `build/Case file.mjs`. Generate paired answers and stable case IDs. Never reuse a case ID.
+2. **score** in `build/Comparison.mjs`. Trim whitespace and normalize case. A blank candidate may represent an abstention.
+3. **score** in `build/Release gate.mjs`. Check every segment and count regressions. A single regression can block a passing average.
+4. **dashboard** in `build/HTML review.mjs`. Escape each answer before embedding it in the page. Expand the comparison to inspect candidate text.
+5. **test** in `build/Input checks.mjs`. Test duplicate IDs and literal markup. An exact cutoff is sufficient without regressions.
+
+### Deployment boundary
+
+This is normalized exact matching on local data. It cannot determine general factual accuracy. Check mode exits with code 2 for review.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

@@ -1,12 +1,12 @@
 # Order Management Backend
 
-**Interactive Lab** · [More projects from this course](https://coders-hub.com/projects?course=java-spring-boot-enterprise)
+**Full Project** · ~75 min · [More projects from this course](https://coders-hub.com/projects?course=java-spring-boot-enterprise)
 
-Process order events with a state machine that prevents shipment before payment and cancellation after dispatch.
+Build a Java HTTP backend that enforces order transitions, deduplicates retries and handles refunds.
 
 [Course](https://coders-hub.com/courses/java-spring-boot-enterprise) · [All 48 projects](https://github.com/jmimohsin/coders-hub-live-projects#project-directory)
 
-[Open the interactive lab on Coders Hub](https://coders-hub.com/courses/java-spring-boot-enterprise/projects/order-management-backend)
+[Open the project on Coders Hub](https://coders-hub.com/courses/java-spring-boot-enterprise/projects/order-management-backend)
 
 ## Download just this project
 
@@ -18,7 +18,39 @@ https://github.com/jmimohsin/coders-hub-live-projects/tree/main/java-spring-boot
 
 Open the [Coders Hub GitHub Branch & Subfolder Downloader](https://coders-hub.com/tools/dev-utils/github-branch-folder-downloader), paste the URL into **GitHub URL** and choose **Inspect repository**. Check that **Folder path** is `java-spring-boot-enterprise/order-management-backend`. Keep all files in this folder selected, click **Download selected ZIP** and extract the archive. Leave the token field empty for this public repository.
 
-## Run the examples
+## Run the full project
+
+Install JDK 17 or newer and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Compile the Java files from the project root. The separate browser model uses Node.js.
+
+```sh
+javac -d build build/App.java build/Api.java build/Orders.java build/Test.java
+java -cp build Test
+java -cp build App
+```
+
+The HTTP tests pass and the demo prints PAID, REFUND_DUE and REFUNDED.
+
+### Try it yourself
+
+In another terminal run curl -X POST -H "Event-Id: e1" http://127.0.0.1:8789/orders/o1/pay twice. Read http://127.0.0.1:8789/orders/o1 in a browser. Try ship with e2 and cancel with e3. Stop with Ctrl+C.
+
+```sh
+java -cp build App serve
+```
+
+### Follow the code
+
+1. **Orders.java** in `build/Order rules.mjs`. Define legal moves and reject shipment before payment. A paid cancellation requires a refund.
+2. **Orders.java** in `build/Retry ledger.mjs`. Associate each accepted event ID with its original response. Replaying payment after shipment must leave the order shipped.
+3. **Api.java** in `build/HTTP routes.mjs`. Expose read and transition routes on loopback. Conflicting changes return 409.
+4. **App.java** in `build/Client and server.mjs`. Run a temporary server and submit three requests. The final status is REFUNDED.
+5. **Test.java** in `build/HTTP checks.mjs`. Exercise two orders and retry an earlier event. The same ID cannot authorize another order.
+
+### Deployment boundary
+
+This single-process loopback API keeps state in memory. Restarting clears orders. It has no payment provider or public authentication.
+
+## Run the browser model locally
 
 Use Node.js 22 or newer. Open a terminal in the extracted folder beside `main.mjs` and `test.mjs`.
 

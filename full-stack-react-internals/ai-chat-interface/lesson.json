@@ -1,11 +1,11 @@
 {
-  "time": 25,
+  "time": 60,
   "level": "Intermediate",
   "chapter": [
     4,
     6
   ],
-  "goal": "Assemble a streaming chat reply from recorded token events. Stop cancelled requests from writing into the next conversation.",
+  "goal": "Build a React chat interface with cancellable streaming, turn history and offline replies.",
   "nodes": [
     "Chat turn",
     "Read chunks",
@@ -38,5 +38,46 @@
     "label": "MDN · AbortController",
     "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
     "experiment": "Insert a late chunk from the previous request, then cancel the current one. Identify the last chunk that should remain visible."
+  },
+  "build": {
+    "runtime": "Node.js 24",
+    "setup": "Install Node.js 24 and open the extracted project folder. Keep build/ beside main.mjs and test.mjs. Install the listed dependencies once from this folder.",
+    "command": "npm install --prefix build --no-save --ignore-scripts react@18.3.1 react-dom@18.3.1\nnode test.mjs\nnode --test build/test.mjs\nnode build/app.mjs demo",
+    "commands": "node build/app.mjs serve",
+    "instructions": "Open http://127.0.0.1:8788 and send the sample prompt. Stop midway and ask about retry. Check the earlier turn stays stopped. Use Ctrl+C to close the server.",
+    "expected": "The demo prints a recorded explanation of a cache.",
+    "scope": "The UI uses recorded text. No inference or remote chat service is involved. The loopback server serves only the bundled assets.",
+    "steps": [
+      [
+        "Local server",
+        "app",
+        "Serve the page and React from a fixed asset list.",
+        "Open the page without a CDN."
+      ],
+      [
+        "Reply selection",
+        "stream",
+        "Pick a recorded answer from the prompt.",
+        "Unknown topics get an offline explanation."
+      ],
+      [
+        "React view",
+        "chat",
+        "Render each question and partial reply as one turn.",
+        "Send two messages before the first finishes."
+      ],
+      [
+        "Cancellation",
+        "stream",
+        "Invalidate the old timer before scheduling another reply.",
+        "A late callback must leave the latest answer intact."
+      ],
+      [
+        "Race tests",
+        "test",
+        "Run the callbacks in a controlled order.",
+        "No word from an old turn reaches the new turn."
+      ]
+    ]
   }
 }
