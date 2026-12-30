@@ -1,0 +1,25 @@
+{
+  "title": "Trace a checkout test",
+  "steps": [
+    {
+      "action": "Original",
+      "state": "Passed",
+      "explanation": "The button is a direct child of main and the receipt updates."
+    },
+    {
+      "action": "Wrapper added",
+      "state": "Selector timeout",
+      "explanation": "The direct-child path fails before the click."
+    },
+    {
+      "action": "Role locator",
+      "state": "Passed",
+      "explanation": "A role and accessible name still find the button inside the wrapper."
+    },
+    {
+      "action": "Broken receipt",
+      "state": "Trace captured",
+      "explanation": "The click worked but the receipt stayed pending. Inspect the assertion in trace.zip."
+    }
+  ]
+}

@@ -18,15 +18,16 @@ final class Api {
           body = state.map(Enum::name).orElse("Unknown order");
         } else if (route.length == 4 && request.getRequestMethod().equals("POST")) {
           String key = request.getRequestHeaders().getFirst("Event-Id");
-          if (key != null && !key.isBlank() && !route[3].isBlank()) {
+          if (key != null && !key.isBlank() && java.util.Set.of("pay","cancel","ship","refund").contains(route[3])) {
             body = store.apply(route[2],new Orders.Event(key,route[3])).name();
             status = 200;
           }
         }
-      } catch (IllegalStateException e) { status=409; body=e.getMessage(); }
-        catch (IllegalArgumentException e) { status=400; body=e.getMessage(); }
+      } catch (IllegalStateException e) { status=409; body=java.util.Objects.requireNonNullElse(e.getMessage(), "Request rejected"); }
+        catch (IllegalArgumentException e) { status=400; body=java.util.Objects.requireNonNullElse(e.getMessage(), "Request rejected"); }
       byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
       request.getResponseHeaders().set("Content-Type","text/plain; charset=utf-8");
+      request.getResponseHeaders().set("Cache-Control","no-store");
       request.sendResponseHeaders(status,bytes.length);
       try (var out=request.getResponseBody()) { out.write(bytes); }
     });

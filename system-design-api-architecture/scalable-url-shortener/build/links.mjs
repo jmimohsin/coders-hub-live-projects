@@ -19,12 +19,12 @@ export function registry(memory = false) {
     if (!result.changes) throw Error("Alias taken");
     return alias;
   }
-  function visit(alias, now = Date.now()) {
+  function visit(alias, now = Date.now(), countHit = true) {
     return transaction(db, () => {
       const row = db.prepare("SELECT * FROM links WHERE alias=?").get(alias);
       if (!row) return { status: 404 };
       if (now >= row.expires) return { status: 410 };
-      db.prepare("UPDATE links SET hits=hits+1 WHERE alias=?").run(alias);
+      if (countHit) db.prepare("UPDATE links SET hits=hits+1 WHERE alias=?").run(alias);
       return { status: 302, location: row.target };
     });
   }

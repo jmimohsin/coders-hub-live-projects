@@ -1,0 +1,25 @@
+{
+  "title": "Follow one outage",
+  "steps": [
+    {
+      "action": "Healthy",
+      "state": "No alert",
+      "explanation": "Save the first healthy reading as a baseline."
+    },
+    {
+      "action": "Down",
+      "state": "1 alert",
+      "explanation": "The first failure delivers an outage message. Save down only after delivery."
+    },
+    {
+      "action": "Timeout",
+      "state": "1 alert",
+      "explanation": "The site is still down. The saved reading suppresses another alert."
+    },
+    {
+      "action": "Recovered",
+      "state": "2 alerts",
+      "explanation": "The service is healthy again. Deliver one recovery alert and update the saved state."
+    }
+  ]
+}

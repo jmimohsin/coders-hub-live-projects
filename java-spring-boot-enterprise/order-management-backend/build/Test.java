@@ -19,7 +19,9 @@ class Test {
       check(App.request(port,"z/pay","  ").statusCode()==400);
       check(App.request(port,"a/",null).statusCode()==400);
       check(App.request(port,"a",null).headers().firstValue("Content-Type").orElse("").equals("text/plain; charset=utf-8"));
-      System.out.println("15 HTTP checks passed");
+      check(App.request(port,"a/unknown","other").statusCode()==400);
+      check(App.request(port,"a",null).headers().firstValue("Cache-Control").orElse("").equals("no-store"));
+      System.out.println("17 HTTP checks passed");
     } finally { api.stop(0); }
   }
 }

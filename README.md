@@ -13,11 +13,11 @@ Pick a project, run its smallest working example, then change one input and see 
 | I want to… | Open a filtered view | First experiment |
 | --- | --- | --- |
 | Build a bot or automate a browser | [3 Python builds](https://coders-hub.com/projects?course=python-mastery) | Replay a Telegram outage offline and count alerts. |
-| Practise a release decision | [DevOps labs](https://coders-hub.com/projects?course=docker-kubernetes-modern-devops) | Turn off **Tests passed** on an approved build and check whether it can ship. |
+| Practice a release decision | [DevOps labs](https://coders-hub.com/projects?course=docker-kubernetes-modern-devops) | Turn off **Tests passed** on an approved build and check whether it can ship. |
 | Compare two algorithms | [DSA labs](https://coders-hub.com/projects?course=dsa-coding-interview-prep) | Trace an eviction in the LRU cache, then compare it with shortest-path selection. |
 | Debug an AI response | [Evaluation labs](https://coders-hub.com/projects?course=llm-evals-guardrails-engineering) | Move the evidence out of the top results and distinguish a retrieval miss from an incorrect citation. |
 
-## How to practise
+## How to practice
 
 1. **Predict** the result of one example before running it in the [interactive labs](https://coders-hub.com/projects?format=lab).
 2. **Repair** the starter on the project page. Check each change separately. Open the hint before revealing the solution.

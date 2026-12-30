@@ -67,6 +67,14 @@ def deliver(send, sleep=time.sleep):
     return False
 
 
+def load_status(state, url):
+    saved = json.loads(state.read_text()) if state.exists() else {}
+    if not isinstance(saved, dict) or saved.get("url") != url:
+        return None
+    status = saved.get("status")
+    return status if status in ("up", "down") else None
+
+
 def live():
     token, chat, url = (os.getenv(k) for k in ("BOT_TOKEN", "CHAT_ID", "MONITOR_URL"))
     if not all((token, chat, url)):
@@ -74,10 +82,9 @@ def live():
     target = urlsplit(url)
     if (target.scheme != "https" or not target.hostname or target.username is not None
             or target.query or target.fragment):
-        raise SystemExit("Use an HTTPS health URL without credentials, query or fragment.")
+        raise SystemExit("Use an HTTPS health URL without credentials, query or fragment to avoid storing URL tokens.")
     state = Path(__file__).resolve().with_name("monitor-state.json")
-    saved = json.loads(state.read_text()) if state.exists() else {}
-    previous = saved.get("status") if saved.get("url") == url else None
+    previous = load_status(state, url)
     while True:
         current = probe(target)
         message = alert(previous, current)

@@ -40,3 +40,25 @@ test("merge duplicates, retry, reject conflicts and refund once", (t) => {
   assert.throws(() => db.refund("x"), /No paid/);
   assert.deepEqual(db.report().stock, stock);
 });
+
+import { open as openDatabase, transaction as runTransaction } from "./store.mjs";
+test("automatic rollback preserves the original failure", () => {
+  const db = openDatabase(true);
+  const failure = new Error("original failure");
+  try {
+    assert.throws(
+      () =>
+        runTransaction(db, () => {
+          db.exec("ROLLBACK");
+          throw failure;
+        }),
+      (error) => error === failure,
+    );
+    assert.equal(
+      runTransaction(db, () => 42),
+      42,
+    );
+  } finally {
+    db.close();
+  }
+});

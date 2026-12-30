@@ -52,3 +52,13 @@ class MonitorTest(unittest.TestCase):
             response.read.return_value = b"<html>Bad gateway</html>"
             self.assertEqual(post_message("fake", 1, "test"), (502, {}))
             connection.return_value.close.assert_called_once()
+
+    def test_invalid_state_shape(self):
+        from main import load_status
+        from unittest.mock import Mock
+        state = Mock()
+        for value in ('[]', 'null', '"up"', '{"url":"test","status":[]}', '{"url":"old","status":"up"}'):
+            state.read_text.return_value = value
+            self.assertIsNone(load_status(state, "test"))
+        state.read_text.return_value = '{"url":"test","status":"down"}'
+        self.assertEqual(load_status(state, "test"), "down")

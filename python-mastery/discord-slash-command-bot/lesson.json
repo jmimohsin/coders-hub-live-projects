@@ -1,0 +1,25 @@
+{
+  "title": "Replay a vote change",
+  "steps": [
+    {
+      "action": "Open poll",
+      "state": "Yes 0 · No 0",
+      "explanation": "An empty ballot has no voter IDs."
+    },
+    {
+      "action": "Ada votes Yes",
+      "state": "Yes 1 · No 0",
+      "explanation": "Create one entry for Ada."
+    },
+    {
+      "action": "Lin votes No",
+      "state": "Yes 1 · No 1",
+      "explanation": "Lin has a different ID, so the total grows to two."
+    },
+    {
+      "action": "Ada switches",
+      "state": "Yes 0 · No 2",
+      "explanation": "Replace the choice at Ada’s ID. Two voters still own exactly two entries."
+    }
+  ]
+}

@@ -17,6 +17,15 @@ class FixtureTest(unittest.TestCase):
             page.get_by_role.assert_called_once_with("button", name="Place order", exact=True)
             page.get_by_role.return_value.click.assert_called_once_with(timeout=3000)
 
+    def test_trace_when_screenshot_fails(self):
+        from main import save_evidence
+        from tempfile import TemporaryDirectory
+        page, context = Mock(), Mock()
+        page.screenshot.side_effect = RuntimeError("closed")
+        with TemporaryDirectory() as tmp:
+            save_evidence(page, context, Path(tmp))
+            context.tracing.stop.assert_called_once_with(path=Path(tmp) / "trace.zip")
+
     def test_evidence_location(self):
         self.assertEqual(ARTIFACTS, Path(__file__).resolve().parent / "artifacts")
 

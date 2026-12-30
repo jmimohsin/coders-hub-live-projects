@@ -42,7 +42,7 @@ up No alert → down Outage detected → down No alert → up Service recovered
 
 Create a dedicated bot with @BotFather and start a private chat with it. Obtain your chat ID from a trusted local Bot API client. Set BOT_TOKEN, CHAT_ID and MONITOR_URL in your local environment. Use an HTTPS health endpoint you own, with no private values in its URL. Start with python main.py --live. Stop with Ctrl+C.
 
-Run one worker and keep `monitor-state.json` beside `main.py` on persistent storage. Missing or invalid retry delays default to 30 seconds. A delay over five minutes stops the worker so you can review it before restarting. Each check waits 60 seconds after the previous cycle. A delivery error stops the worker so a supervisor can flag it. A crash after delivery but before saving can repeat an alert. Test restarts before using a real service.
+The first live check creates `monitor-state.json` automatically after any required alert succeeds. Offline replay never writes it. Run one worker and keep `monitor-state.json` beside `main.py` on persistent storage. Missing or invalid retry delays default to 30 seconds. A delay over five minutes stops the worker so you can review it before restarting. Each check waits 60 seconds after the previous cycle. A delivery error stops the worker so a supervisor can flag it. A crash after delivery but before saving can repeat an alert. Test restarts before using a real service.
 
 Keep tokens out of source, screenshots and logs. If startup fails, verify the environment variable names and permissions without printing credentials. Rotate any exposed token.
 

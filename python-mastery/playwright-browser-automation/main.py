@@ -31,6 +31,16 @@ def visit(page, scenario):
     page.get_by_role("button", name="Place order", exact=True).click(timeout=3000)
 
 
+def save_evidence(page, context, folder=ARTIFACTS):
+    for name, capture in (("failure.png", page.screenshot), ("trace.zip", context.tracing.stop)):
+        try:
+            folder.mkdir(exist_ok=True)
+            capture(path=folder / name)
+            print("Saved", folder / name)
+        except Exception as error:
+            print("Could not save", name, type(error).__name__)
+
+
 def run(scenario, channel=None):
     from playwright.sync_api import expect, sync_playwright
     with sync_playwright() as engine:
@@ -42,10 +52,7 @@ def run(scenario, channel=None):
             visit(page, scenario)
             expect(page.get_by_role("status")).to_have_text("Order confirmed", timeout=3000)
         except Exception:
-            ARTIFACTS.mkdir(exist_ok=True)
-            page.screenshot(path=ARTIFACTS / "failure.png")
-            context.tracing.stop(path=ARTIFACTS / "trace.zip")
-            print("Check failure.png and trace.zip in", ARTIFACTS)
+            save_evidence(page, context)
             raise
         else:
             context.tracing.stop()

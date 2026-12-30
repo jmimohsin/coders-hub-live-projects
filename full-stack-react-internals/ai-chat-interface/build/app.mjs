@@ -50,11 +50,18 @@ if (process.argv[2] === "serve") {
  </style>
  <div id="chat"></div><script src="/react"></script><script src="/react-dom"></script><script type="module" src="/chat.mjs"></script>`;
   const server = createServer((req, res) => {
-    const script = assets.get(req.url);
-    res.writeHead(script || req.url === "/" ? 200 : 404, {
+    res.setHeader("Cache-Control", "no-store");
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.writeHead(405, { Allow: "GET, HEAD" });
+      return res.end();
+    }
+    const path = (req.url ?? "/").split("?", 1)[0];
+    const script = assets.get(path);
+    res.writeHead(script || path === "/" ? 200 : 404, {
       "Content-Type": script ? "text/javascript" : "text/html; charset=utf-8",
     });
-    res.end(script ?? (req.url === "/" ? html : "Missing"));
+    if (req.method === "HEAD") return res.end();
+    res.end(script ?? (path === "/" ? html : "Missing"));
   });
   const port = Number(process.env.PORT ?? 8788);
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
