@@ -3,7 +3,7 @@ from zipfile import ZipFile
 from pathlib import Path
 import os
 from main import run, visit, ARTIFACTS
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 
 class FixtureTest(unittest.TestCase):
@@ -27,7 +27,9 @@ class FixtureTest(unittest.TestCase):
         page, context = Mock(), Mock()
         page.screenshot.side_effect = RuntimeError("closed")
         with TemporaryDirectory() as tmp:
-            save_evidence(page, context, Path(tmp))
+            with patch("builtins.print") as log:
+                save_evidence(page, context, Path(tmp))
+            log.assert_any_call("Could not save", "failure.png", "RuntimeError")
             context.tracing.stop.assert_called_once_with(path=Path(tmp) / "trace.zip")
 
     def test_evidence_location(self):

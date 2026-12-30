@@ -20,11 +20,12 @@ export function chatServer(assets, html) {
   });
 }
 if (process.argv[2] === "serve") {
-  const resolve = createRequire(import.meta.url).resolve;
+  const moduleUrl = import.meta.url;
+  const resolve = createRequire(moduleUrl).resolve;
   const assets = new Map(
     ["/chat.mjs", "/stream.mjs"].map((name) => [
       name,
-      readFileSync(new URL("." + name, import.meta.url)),
+      readFileSync(new URL("." + name, moduleUrl)),
     ]),
   );
   try {

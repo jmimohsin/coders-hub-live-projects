@@ -1,6 +1,7 @@
 {
   "level": "Beginner",
   "time": 60,
+  "companion": "Run test_main.py offline to check that repeated failures produce one outage alert and recovery produces one follow-up.",
   "title": "Follow one outage",
   "steps": [
     {

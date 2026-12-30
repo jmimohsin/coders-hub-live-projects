@@ -1,6 +1,7 @@
 {
   "level": "Intermediate",
   "time": 50,
+  "companion": "Use test_main.py to check that changing a vote replaces the previous choice without adding another voter.",
   "title": "Replay a vote change",
   "steps": [
     {

@@ -1,6 +1,7 @@
 {
   "level": "Intermediate",
   "time": 55,
+  "companion": "Run test_main.py to compare a successful checkout with a broken one. Open the failure trace to find the step that failed.",
   "title": "Trace a checkout test",
   "steps": [
     {
