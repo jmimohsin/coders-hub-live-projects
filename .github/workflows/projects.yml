@@ -1,0 +1,36 @@
+name: Project tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  projects:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install the PDF reader
+        working-directory: generative-ai-llm-engineering/chat-with-your-pdfs
+        run: npm install --prefix build --no-save --ignore-scripts pdfjs-dist@5.4.624
+      - name: Prepare Chromium for the offline checkout fixture
+        run: |
+          python -m pip install -r python-mastery/playwright-browser-automation/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Run all project tests
+        env:
+          RUN_BROWSER_TESTS: '1'
+        run: python .github/test_projects.py

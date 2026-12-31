@@ -46,6 +46,23 @@ This repository is public. Leave the token field empty. A project URL contains `
 
 ## Quick start
 
+[Project tests on GitHub Actions](https://github.com/jmimohsin/coders-hub-live-projects/actions/workflows/projects.yml) run on pushes and pull requests. They cover 45 Node.js labs, 14 Node.js builds, three Python suites and the Java Orders API.
+
+<details>
+<summary>Run all 63 suites from a full checkout</summary>
+
+Use Node.js 24, Python 3.12 in a virtual environment and JDK 17. From the repository root, prepare the PDF reader and Chromium.
+
+```sh
+npm install --prefix generative-ai-llm-engineering/chat-with-your-pdfs/build --no-save --ignore-scripts pdfjs-dist@5.4.624
+python -m pip install -r python-mastery/playwright-browser-automation/requirements.txt
+python -m playwright install chromium
+```
+
+Set `RUN_BROWSER_TESTS=1` with `export RUN_BROWSER_TESTS=1` on macOS or Linux, or `$env:RUN_BROWSER_TESTS="1"` in PowerShell. Then run `python .github/test_projects.py`. Without the variable, the two Chromium tests are skipped. CI includes both.
+
+</details>
+
 | If you want to… | Start here | What you need |
 | :--- | :--- | :--- |
 | Build a bot without creating an account | [Telegram Alert Bot](./python-mastery/telegram-alert-bot) | Python 3.11+ |

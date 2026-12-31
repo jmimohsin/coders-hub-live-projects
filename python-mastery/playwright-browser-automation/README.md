@@ -51,7 +51,7 @@ In CI, install Chromium with its system dependencies, run the tests and keep fai
 
 If Chromium is missing, run the browser install command using the same virtual environment.
 
-[Official reference](https://playwright.dev/python-mastery/docs/intro)
+[Official reference](https://playwright.dev/python/docs/intro)
 
 ### Diagnose a failed CI run
 
